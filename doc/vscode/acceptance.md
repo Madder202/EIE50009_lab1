@@ -1,6 +1,6 @@
 # A.1/A.2 功能验收（2026-11-16）
 
-范围：扩展 API 与真实 VSCode Extension Development Host。未进行 GUI 自动化、未取得 Explorer/Outline 点击截图，A.3 视觉证据仍待后续完成。
+范围：扩展 API 与真实 VSCode Extension Development Host。本文件先记录 API 验收；后续经用户明确授权完成真实 GUI 演示，五张截图及定位前提见 [A.3 演示](README.md)。
 
 ## 结果
 
@@ -41,3 +41,6 @@ npm run test:host
 test:host 使用已安装 code 命令，隔离第三方扩展，编译后删除旧聚合报告并启动真实测试宿主；最多等待 60 秒，必须读取新报告 passed=true 才成功，失败或超时退出非零。VSCode 会创建测试窗口，测试过程无需操作 GUI。不要同时启动多个使用相同隔离目录的宿主测试。
 
 根目录运行 npm test 检查 CLI。CLI 源码、构建配置和 final 标签均未修改；本轮仅普通本地提交，不推送。
+
+
+A.3 补充结果：真实开发宿主 Explorer 标记、点击定位第 3 行、未保存更新、不完整 XML 清空和修复恢复均已目视检查并保存原始 JPEG。截图不替代上述自动化边界测试。

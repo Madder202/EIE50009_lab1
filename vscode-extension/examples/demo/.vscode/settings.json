@@ -1,0 +1,9 @@
+{
+  "editor.minimap.enabled": false,
+  "explorer.decorations.badges": true,
+  "outline.collapseItems": "alwaysExpand",
+  "workbench.startupEditor": "none",
+  "workbench.editorAssociations": {
+    "*.svg": "default"
+  }
+}

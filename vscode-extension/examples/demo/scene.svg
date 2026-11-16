@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="220">
+  <g id="flow">
+    <rect id="start" x="30" y="60" width="120" height="60" fill="#4a90d9"/>
+    <g id="labels">
+      <text x="45" y="95">开始</text>
+    </g>
+    <path id="link" d="M150 90 L280 90" stroke="black"/>
+  </g>
+</svg>

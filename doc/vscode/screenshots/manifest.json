@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-16",
+  "source": "Actual VSCode Extension Development Host, captured with @oai/sky get_window_state",
+  "processing": "Raw returned JPEG bytes saved without image editing; extension corrected after signature check",
+  "files": {
+    "01-file-badges.jpg": {
+      "bytes": 78458,
+      "sha256": "9da3ab017d9fcb956e47845dda29479652308099e4766392bf4a4c7eb0b3ea9a"
+    },
+    "02-outline-navigation.jpg": {
+      "bytes": 78333,
+      "sha256": "1d73700adda900b84f5ec65cb714a9ac2f1d5bd188c9354bf038389b480080b2"
+    },
+    "03-unsaved-update.jpg": {
+      "bytes": 79448,
+      "sha256": "d2a1990e051d3097319ae6cd3d8dc61b0419dd5b24c51d02cbebccf25bc21ebc"
+    },
+    "04-incomplete-xml.jpg": {
+      "bytes": 75723,
+      "sha256": "434521bb5f8349fe2b921f540f166d14ef55185fea67228431113dc2ea2fadfe"
+    },
+    "05-repaired-outline.jpg": {
+      "bytes": 78422,
+      "sha256": "47781ca9ed19ae52b099bd3b3ba43a26e8938c7efb8dd5b6ac7669870bfa332c"
+    }
+  }
+}

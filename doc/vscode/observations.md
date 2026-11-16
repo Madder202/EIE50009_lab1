@@ -56,3 +56,12 @@ test/fileDecorationHost.cjs 在 VSCode 1.146.0 Extension Development Host 内运
 新增 editingHost 真实宿主场景：通过增量 WorkspaceEdit 插入嵌套树、删除节点、改 ID；未保存的混合大小写 SVG 查询返回最新名称/层级；中文、emoji、CRLF 和多行标签范围均匹配。五种错误输入逐个清空并修复恢复，随后 12 次连续编辑仍正确。通过实际注册选择器验证 .txt 文档不会被 SVG Provider 处理。allHost 串行运行 A.1、Outline 和编辑套件，全部通过；原 CLI 45 项回归通过。
 
 新增命令行宿主测试入口以核验新报告，避免将 code 启动器返回误当测试通过。未使用 GUI 自动化，未拍摄截图；证据与边界见 acceptance.md。
+
+
+## 2026-11-16：A.3 真实演示与材料
+
+用户明确允许 computer-use 后，在隔离的 Extension Development Host 运行专用 examples/demo/scene.svg。实际目视并保存五张原始截图：Explorer []、Outline 点击 rect#start 到第 3 行、未保存 start-updated 更新、缺少根闭标签后无符号、修复后层级恢复。演示使用编辑器选中样例全文再输入相应版本，最后恢复有效内容并保存。截图文件未做图像修改，hash 记录见 screenshots/manifest.json。
+
+真实发现：默认 Image Preview 会影响从 Outline 进入源码。仅在 demo 工作区设置 *.svg 使用 default 文本编辑器，之后点击定位正常；没有修改全局设置或扩展生产算法。文档与 F5 配置使用同一演示目录，明确本轮实际宿主通过 CLI 启动，未虚构 F5 按键验证。
+
+A.3 完成宿主/插件职责、注册回调、Decorator 的区别、独立 Adapter 角色与调用链、Phase 1 实际复用和不复用原因；CLI 文档保留。仅普通本地提交，不推送、不变更 final 或创建 p2。

@@ -252,7 +252,7 @@ XML 使用 saxes 严格解析库（已检查随包 README 和类型定义）；�
 
 综合运行 npm test：45 项测试全部通过，包含 TypeScript 编译、领域、CLI、历史、结构、真实文件 IO、原文案例与架构检查；npm run check 单独检查类型。详细逐项结果见 [验收记录](acceptance/README.md)，涵盖 A01—A22；A23 的推送与标签通过远程 Git 引用核验；提交截止时间未提供，因此不能确认是否早于课程截止时间。
 
-原文第 6 节及 6.1 版本 A 已从输入逐行提取并通过真实 CLI 进程回放，输出日志、demo.svg、flowchart.svg 及 PNG 预览已保留。语义断言确认位置、尺寸、文字、ID、父级、节点数量和顺序，固定错误与预期一致。使用本地 resvg 渲染器生成图片并看图检查中文、布局和连线；并非浏览器截图。PNG 的预览字体设置不修改 SVG 本身。
+原文第 6 节及 6.1 版本 A 已从输入逐行提取并通过真实 CLI 进程回放，输出日志、demo.svg、flowchart.svg 及 JPEG 预览已保留。语义断言确认位置、尺寸、文字、ID、父级、节点数量和顺序，固定错误与预期一致。使用本地 resvg 渲染器生成图片并看图检查中文、布局和连线；并非浏览器截图。JPEG 的预览字体设置不修改 SVG 本身。
 
 验证并非仅依赖测试数量：逐类型遍历 set 白名单、各编辑执行→撤销→重做完整快照比较、错误后 redo 继续可用、故障注入、真实文件覆盖失败和默认路径保持、SVG 特殊字符往返共同提供证据。编译、静态依赖审查、人工抽查与原文案例作为互补手段。限制及重现命令详见验收记录。
 
@@ -289,3 +289,18 @@ DocumentSymbolAdapter 将专用源节点和源码偏移适配成 VSCode Document
 扩展测试 12 项、真实宿主三套场景、原 CLI 45 项回归均通过。真实文档符号查询覆盖未保存增量增删/改 ID、多行与 UTF-16 定位、五种 XML 错误逐个修复、连续版本及非 SVG 隔离；文件标记宿主测试同时复跑。补上 DocumentSymbolProvider 范围适配后的取消/版本复核，并用故障注入验证解析/适配期间异常和状态变化不会逃逸或发布过时结果。新增 test:host 入口，等待新报告而非仅检查启动器成功。
 
 逐项结果和证据在 [A.1/A.2 验收矩阵](vscode/acceptance.md)。本轮遵循不用 GUI 自动化的偏好，未声称像素显示、鼠标点击或 UI 自动刷新延迟已目视检查；A.3 截图仍待后续。CLI 与 final 不变，本轮只创建普通本地提交。
+
+
+## VSCode A.3：分析与演示材料（2026-11-16）
+
+完整真实截图和逐步复现见 [VSCode A.3 演示](vscode/README.md)，安装/F5/测试/体验步骤见 [扩展 README](../vscode-extension/README.md)。专用示例为 vscode-extension/examples/demo/scene.svg，同目录 plain.txt、folder.svg 用于排除误标记。已保存五张未经图像编辑的真实开发宿主截图：文件标记、点击第 3 行定位、未保存更新、不完整 XML 清空和修复恢复。
+
+**宿主职责与回调：** VSCode 加载 manifest 的 main 并调用 activate，管理 Explorer、TextDocument、Outline 和导航。Extension 注册 FileDecorationProvider 和 DocumentSymbolProvider 并持有 Disposable；VSCode 按可见 URI/文档及编辑变化请求 Provider。文件提供者读取 stat 返回 [] 元数据，变化后发失效事件；大纲提供者读取当前文本、解析并返回嵌套符号。UI 绘制和点击使用 selectionRange 的导航由宿主完成。释放时 Extension 逆序注销并清理 watcher/event。
+
+**Decorator 与文件装饰：** 都可附加表现而不改 SVG 内容，但本提供者没有持有被包装的文件 Component、实现相同文件接口并转发操作。VSCode 将其元数据与 Git 等显示信息组合，不能把名为“装饰”的 API 直接等同经典 Decorator。Provider 将 FileStat/文件规则转为 FileDecoration，具有接口适配作用，宿主负责最终合成。
+
+**Adapter：** DocumentSymbolAdapter 是明确的对象适配器。Client 为 SvgDocumentSymbolProvider，Adaptee 为 SvgOutlineNode 源树及 UTF-16 偏移，Target 为 DocumentSymbol/Range。Provider → Parser → Adapter.convert → TextDocument.positionAt → DocumentSymbol[] → VSCode Outline；完整 range 与开标签 selectionRange 由适配器转换，不在其中混入解析或几何业务。
+
+**实际复用：** 复用 saxes 库、事件解析/栈和树递归思路；扩展独立声明运行依赖。不引用 Phase 1 SvgCodec（六类型/属性限制、自动补 ID、画布要求、无位置），不引用内部 XmlElement（缺范围）或 Shape/SvgDocument（几何与唯一 ID 语义）。新建带源范围的节点和 Adapter，保留无 ID/未知标签原貌，未改 CLI 源码。
+
+**真实过程与修正：** 本轮经用户允许开始 UI 自动化。初次 Outline 点击受默认图片预览关联影响，未进入源码；在专用 demo 工作区设置 *.svg 为 default 文本编辑器后重新点击，确认 Ln 3, Col 6。未改全局设置，运行说明保留此前提。修改样例 ID 后未保存时大纲更新，去掉根闭标签后清空，修复后在同宿主恢复，无需重启。最终保存有效示例；未声称通过 UI 按 F5 完整验证（实际用 CLI 启动同一开发宿主）。早期阶段“尚无 GUI 截图”记录是当时状态，当前以上述 A.3 证据为准。

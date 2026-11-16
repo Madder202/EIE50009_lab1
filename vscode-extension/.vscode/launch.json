@@ -7,7 +7,7 @@
       "request": "launch",
       "args": [
         "--extensionDevelopmentPath=${workspaceFolder}",
-        "${workspaceFolder}/examples"
+        "${workspaceFolder}/examples/demo"
       ],
       "outFiles": [
         "${workspaceFolder}/dist/**/*.js"
