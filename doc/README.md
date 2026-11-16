@@ -255,3 +255,12 @@ XML 使用 saxes 严格解析库（已检查随包 README 和类型定义）；�
 原文第 6 节及 6.1 版本 A 已从输入逐行提取并通过真实 CLI 进程回放，输出日志、demo.svg、flowchart.svg 及 PNG 预览已保留。语义断言确认位置、尺寸、文字、ID、父级、节点数量和顺序，固定错误与预期一致。使用本地 resvg 渲染器生成图片并看图检查中文、布局和连线；并非浏览器截图。PNG 的预览字体设置不修改 SVG 本身。
 
 验证并非仅依赖测试数量：逐类型遍历 set 白名单、各编辑执行→撤销→重做完整快照比较、错误后 redo 继续可用、故障注入、真实文件覆盖失败和默认路径保持、SVG 特殊字符往返共同提供证据。编译、静态依赖审查、人工抽查与原文案例作为互补手段。限制及重现命令详见验收记录。
+
+
+## Phase 2：VSCode 扩展实践（2026-11-16，工程搭建阶段）
+
+本次仅承担 A.1—A.3 的 VSCode 部分，当前完成独立 TypeScript 扩展脚手架、F5 配置、原生 Outline 观察和真实宿主激活验证。详细操作见 [扩展运行说明](../vscode-extension/README.md)，事实记录见 [原生 Outline 观察](vscode/observations.md)。文件标记和 SVG 大纲功能、异常输入测试及最终截图待后续阶段实现，不将工程启动等同于全部验收。
+
+本轮职责规划：Extension 为组合根；文件装饰 Provider 面向 Explorer；Outline Provider 协调解析和适配；纯 XML parser/node 保留源码范围；DocumentSymbolAdapter 转换为 VSCode 接口。生产类逐个同名文件，字段封装；CLI 与扩展独立构建。Phase 1 SvgCodec 的六类型/白名单、补 ID 行为和无源码位置不适合直接复用到大纲，保留 XML 库和遍历经验的复用空间。
+
+实际观察到 TypeScript 类/字段/方法层级、点击 updateTitle 跳到第 7 行、未保存改名更新和撤销恢复。用户随后要求尽量不用 GUI，后续验证转为 CLI 测试宿主，扩展激活与命令注册均通过；未宣称 F5 按键和功能截图已验收。保留既有 807df0a 提交，final 不变；CLI 文件与根构建配置未改动。

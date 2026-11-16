@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200">
+  <g id="scene">
+    <rect id="start" x="20" y="40" width="100" height="50" fill="#4a90d9"/>
+    <g id="labels">
+      <text x="30" y="70">开始</text>
+    </g>
+  </g>
+</svg>

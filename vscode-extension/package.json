@@ -1,0 +1,35 @@
+{
+  "name": "eie50009-svg-tools",
+  "displayName": "EIE50009 SVG Tools",
+  "description": "SVG Explorer decorations and native Outline (Phase 2 practice).",
+  "version": "0.1.0",
+  "publisher": "eie50009-lab",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/Extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "eie50009Svg.showStatus",
+        "title": "SVG Tools: Show Extension Status"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -w -p .",
+    "check": "tsc -p . --noEmit"
+  },
+  "devDependencies": {
+    "@types/vscode": "~1.100.0",
+    "@types/node": "^24.0.0",
+    "typescript": "~5.9.3"
+  }
+}

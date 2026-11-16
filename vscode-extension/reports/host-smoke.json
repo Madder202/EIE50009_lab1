@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "vscode": "1.146.0",
+  "checks": [
+    "extension discovered",
+    "activate completed",
+    "isActive true",
+    "status command registered"
+  ]
+}

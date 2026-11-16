@@ -1,0 +1,1 @@
+Ordinary file: no SVG badge should appear in the later implementation.
