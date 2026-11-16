@@ -85,6 +85,9 @@ scene.svg 右侧显示 []；plain.txt、folder.svg 目录和 demo 父目录没�
 
 首次打开 SVG 时 VSCode 默认使用 Image Preview。改为文本后点击 Outline 曾再次打开图片预览，属于宿主编辑器关联行为，之前仅用 API 的范围测试没覆盖。为可复现演示，仅在 examples/demo/.vscode/settings.json 设置 workbench.editorAssociations 的 *.svg 为 default，再点击 rect#start 后定位第 3 行正常。运行说明明确了该前提；不隐瞒首次失败或声称修改过 Provider 算法。
 
-本轮用户明确允许 computer-use，之后才进行实际 UI 演示；早期不使用 GUI 的阶段记录保留其当时事实。五张截图证明实际 UI 标记、导航和未保存更新/异常恢复；12 项自动测试和三套真实宿主报告补充取消、文件失败等难以截图覆盖的情况。未提供异常后每个边界的截图，不能用这五张图代替所有测试。
+本轮用户明确允许 computer-use，之后才进行实际 UI 演示；早期不使用 GUI 的阶段记录保留其当时事实。五张截图证明实际 UI 标记、导航和未保存更新/异常恢复；14 项自动测试和三套真实宿主报告补充取消、文件失败等难以截图覆盖的情况。未提供异常后每个边界的截图，不能用这五张图代替所有测试。
 
 重现方式：按扩展 README 的 F5 步骤进入 demo，逐项执行体验步骤。实际本轮启动通过 CLI --extensionDevelopmentPath 而非 UI F5 按键完成；F5 配置同样指向此目录，但没有伪称该按键路径已截图验收。
+
+
+最终干净安装、架构/F5 配置、宿主与 CLI 复核结果见 [最终验收](final-review.md)。

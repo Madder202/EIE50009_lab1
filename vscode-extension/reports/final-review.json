@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-16",
+  "scope": "VSCode A.1-A.3",
+  "cleanInstall": {
+    "cli": true,
+    "extension": true
+  },
+  "tests": {
+    "cli": 45,
+    "extension": 14,
+    "hostSuites": [
+      "fileDecorationHost",
+      "outlineHost",
+      "editingHost"
+    ]
+  },
+  "typecheck": {
+    "cli": true,
+    "extension": true
+  },
+  "f5": "configuration/task/main/sourceMap checks; actual host via CLI, no UI F5 run",
+  "screenshots": "five original JPEG hashes match manifest",
+  "firstHostAttempt": "timeout due to reused profile; fixed unique profile and rerun passed",
+  "finalCommitUnchanged": "565584a3e4bc025920c0ed82414e4cb1a9ab8638"
+}

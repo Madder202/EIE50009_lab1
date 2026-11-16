@@ -44,9 +44,9 @@ npm run check
 npm run test:host
 ```
 
-npm test 编译并执行 12 项纯解析、Provider 边界和文件装饰测试。test:host 使用已安装 code 命令，隔离第三方扩展，串行执行真实 fileDecorationHost、outlineHost、editingHost；删除旧聚合报告并等待新报告，60 秒超时或失败返回非零。可能出现短暂测试窗口，但无需操作 GUI。不要与同隔离目录的测试同时运行。结果位于 reports/，不能仅以 code 启动器 exit 0 判断通过。
+npm test 编译并执行 14 项纯解析、Provider 边界和文件装饰测试。test:host 使用已安装 code 命令，隔离第三方扩展，串行执行真实 fileDecorationHost、outlineHost、editingHost；删除旧聚合报告并等待新报告，60 秒超时或失败返回非零。可能出现短暂测试窗口，但无需操作 GUI。每次创建独立的 .test-host-profiles/<随机值> 配置目录，避免与演示窗口冲突；报告路径仍共享，不要同时运行多个测试任务。结果位于 reports/，不能仅以 code 启动器 exit 0 判断通过。
 
-根目录 npm test 可运行原 CLI 45 项回归。本阶段此前已全部通过；本轮为文档和演示材料，未改变生产功能代码。真实 GUI 的五张原始 JPEG 见 ../doc/vscode/screenshots/，与自动测试报告分开留存。
+根目录 npm test 可运行原 CLI 45 项回归。本次最终验收从 npm ci 开始重新执行并全部通过；生产功能代码保持不变。真实 GUI 的五张原始 JPEG 见 ../doc/vscode/screenshots/，与自动测试报告分开留存。
 
 ## 类职责和生命周期
 
@@ -68,3 +68,8 @@ range 覆盖完整元素，selectionRange 覆盖开标签名并位于 range 内�
 VSCode 负责 UI、文档及请求生命周期，扩展注册提供者并返回元数据。FileDecorationProvider 为宿主回调接口，提供的是显示上的附加信息；它不包装原文件对象并转发相同接口，不能直接等同经典 Decorator。DocumentSymbolAdapter 则明确把专用源树/偏移适配为宿主 DocumentSymbol/Range，使用对象组合。
 
 实际复用 saxes 库选择与事件/栈/递归遍历思路，未导入 Phase 1 SvgCodec、XmlElement 或几何模型。CLI 编解码限制六类型/属性、补 ID、要求尺寸且无源码范围，不符合编辑器大纲的保真和定位需求。具体角色及逐模块评估见 A.3 演示材料。
+
+
+## 最终交付验收
+
+对照 A.1—A.3 的逐项结果、已知限制和本轮修正见 [最终复核](../doc/vscode/final-review.md)。新增架构和调试配置测试检查六个生产类的字段封装、同名文件、依赖方向，以及 F5 的 compile 任务、main/sourceMap、示例目录及文本关联。F5 配置已静态验证，实际宿主加载通过 CLI 验证，未声称用 UI 按 F5 走完调试流程。
