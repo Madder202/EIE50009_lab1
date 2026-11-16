@@ -1,6 +1,6 @@
 # SVG Tools：VSCode 扩展实践
 
-当前阶段：独立工程与 A.1 文件标记已实现；A.2 SVG 大纲提供者尚未实现。此时看到的 SVG 大纲可能来自其他已安装扩展，不代表本扩展能力。
+当前阶段：独立工程与 A.1 文件标记已实现；A.2 原生 SVG 大纲已实现。验收时可用隔离宿主排除其他 XML/SVG 扩展的大纲干扰。
 
 ## 安装与 F5 启动
 
@@ -39,10 +39,10 @@ VSCode 可能短暂创建测试窗口，测试无需点击。该命令可能在�
 |---|---|---|
 | Extension | 组合根，注册功能、集中释放 Disposable | 已实现状态命令、文件装饰注册及释放 |
 | SvgFileDecorationProvider | 实现 FileDecorationProvider，判断文件类型并提供 []；目录排除 | 已实现 |
-| SvgOutlineParser | 对当前文本文档构建带偏移的 XML 元素树，不依赖 vscode | 待实现 |
-| SvgOutlineNode | 私有字段保存标签、可选 ID、范围、子节点；维护节点行为 | 待实现 |
-| DocumentSymbolAdapter | 将偏移和节点转换为 VSCode Range/DocumentSymbol | 待实现 |
-| SvgDocumentSymbolProvider | 宿主回调入口，协调解析、取消处理和适配，异常返回空大纲 | 待实现 |
+| SvgOutlineParser | 对当前文本文档构建带偏移的 XML 元素树，不依赖 vscode | 已实现 |
+| SvgOutlineNode | 私有字段保存标签、可选 ID、范围、子节点；维护节点行为 | 已实现 |
+| DocumentSymbolAdapter | 将偏移和节点转换为 VSCode Range/DocumentSymbol | 已实现 |
+| SvgDocumentSymbolProvider | 宿主回调入口，协调解析、取消处理和适配，异常返回空大纲 | 已实现 |
 
 依赖方向：Extension → providers → parser/adapter；adapter → node、VSCode API；parser/node 不依赖 VSCode 或 CLI。每个生产类独占同名文件。activate 为 VSCode 要求的导出函数，仅构造 Extension，不承载业务逻辑。
 
@@ -75,3 +75,22 @@ npm run check
 真实开发宿主验证：将前面命令行检查的 extensionTestsPath 改为 `$PWD/test/fileDecorationHost.cjs`。执行前删除旧的 reports/file-decoration-host.json（若存在），执行后确认新报告 passed=true，不能依赖启动器返回码。测试会用真实文件系统创建项目内临时样例，调用真实 VSCode 注册 API，通过 WorkspaceEdit 重命名/删除，检查装饰和刷新事件，并自动清理样例。报告保留在 reports/file-decoration-host.json。
 
 2026-11-16 结果：4 项模拟 API 测试全部通过，类型检查通过，VSCode 1.146.0 真实宿主的激活、注册、文件类型、内容哈希、重命名、删除、取消与释放检查通过。本轮按用户要求未使用 GUI 自动化；API 验证不能证明 Explorer 已实际绘制标记，未进行目视或截图验收，A.3 真实截图留到后续演示阶段。
+
+
+## A.2 原生 SVG Outline
+
+F5 启动后，在开发宿主把 examples/nested.svg 打开为文本（若默认进入预览，使用“重新打开编辑器→文本编辑器”），在 Explorer 下方展开“大纲”。应显示 svg → g#scene → rect#start、g#labels → text。单击 rect#start 应定位到第 4 行的 rect 开始标签。修改 id 后无需保存，大纲应更新；未闭合的 XML 暂时清空，补齐后恢复。
+
+本扩展注册 DocumentSymbolProvider，使用 `**/*.[sS][vV][gG]` 文件模式，不依赖编辑器将 SVG 识别成 xml 还是 plaintext。当前读取 TextDocument.getText，不读取磁盘或改写源码。节点有非空 id 时使用 tag#id，否则只显示 tag；重复 ID 仍按源码显示，不自动生成或校验全局唯一 ID。未知 SVG 元素及属性也保留为大纲节点。
+
+SvgOutlineParser 使用 saxes XML 事件构造 SvgOutlineNode，有完整范围和标签名选择范围。开标签开始事件只用字符串定位当前 `<`，XML 的引号/注释/实体/嵌套校验均由解析器承担，不使用正则解析整份 XML。偏移采用 UTF-16 字符串位置，适配器使用 document.positionAt 转换，因此支持中文、emoji 和 CRLF。DocumentSymbolAdapter 构建嵌套 children，range 从 `<` 到闭标签或自闭合标签结束，selectionRange 覆盖开始标签名，位于 range 内。宿主自行完成树显示、点击导航及文档变化后的重新请求。
+
+遇到不完整 XML、重复属性、未定义实体或非 SVG 根时返回空大纲，不向用户弹出持续错误；修复后下一次请求重建。支持 XML 声明、单双引号属性、多行标签、注释、CDATA、自闭合元素；本功能不是完整 SVG 校验器，DTD 为不支持项。同步解析中检查取消，返回前复核文档版本和取消状态，避免发布过时结果。超大文件仍同步解析，后续可按实测加入后台处理。
+
+自动测试：npm test（目前 8 项）及 npm run check。真实宿主验证使用前述 CLI 启动命令，将 extensionTestsPath 改为 `$PWD/test/outlineHost.cjs`，检查新生成的 reports/outline-host.json。测试通过 vscode.executeDocumentSymbolProvider 验证实际注册、嵌套层级、无 ID/未知标签、未保存 ID 更新、错误 XML 清空及修复；验证完整范围，并用返回的 selectionRange 设置真实编辑器 selection/revealRange 到正确行。未模拟鼠标点击，没有视觉点击截图；仍需后续 A.3 人工演示取证。
+
+## 实际复用与模式分析
+
+没有导入 Phase 1 的 SvgCodec、SvgDocument 或 Shape。原因是 CLI 编解码器会限制图形/属性、补 ID、要求画布尺寸，且缺少源码位置；CLI 领域模型描述可编辑几何而非任意源元素。XmlElement 也未直接复用，因为没有范围字段、位于 CLI 的 IO 内部。实际复用是同一个 saxes 库及其事件驱动解析方案、栈维护嵌套和树递归遍历思路；扩展独立声明运行依赖，未抽取共享包或改动 CLI。新增的是 Outline 专用位置模型与转换器。
+
+DocumentSymbolAdapter 的 Target 为 VSCode DocumentSymbol/Range，Adaptee 为 SvgOutlineNode 的树和 UTF-16 偏移，Client 为 SvgDocumentSymbolProvider；Adapter 组合节点和 TextDocument 的位置转换能力，输出宿主需要的接口对象。VSCode 管理原生视图与请求时机，Provider 是注册后的回调实现，Extension 是生命周期组合根。此设计不需要额外 TreeView/Webview。

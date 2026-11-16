@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "vscode": "1.146.0",
+  "checks": [
+    "registered native DocumentSymbolProvider returns root, nested g, path#id and id-less text from unsaved buffer",
+    "full element ranges and tag-name selectionRange verified; editor selection/reveal reaches expected source line",
+    "document-symbol command reflects unsaved ID edit without disk read",
+    "incomplete XML clears outline and repair restores it in same extension host",
+    "cancelled and non-SVG documents yield no symbols"
+  ],
+  "visualOutlineClick": false
+}

@@ -29,8 +29,11 @@
     "test": "npm run compile && node --test test/*.test.cjs"
   },
   "devDependencies": {
-    "@types/vscode": "~1.100.0",
     "@types/node": "^24.0.0",
+    "@types/vscode": "~1.100.0",
     "typescript": "~5.9.3"
+  },
+  "dependencies": {
+    "saxes": "^6.0.0"
   }
 }

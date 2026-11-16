@@ -1,3 +1,4 @@
+import { SvgDocumentSymbolProvider } from './SvgDocumentSymbolProvider';
 import { SvgFileDecorationProvider } from './SvgFileDecorationProvider';
 import * as vscode from 'vscode';
 
@@ -5,10 +6,13 @@ import * as vscode from 'vscode';
 export class Extension implements vscode.Disposable {
   readonly #registrations: vscode.Disposable[] = [];
   constructor(context: vscode.ExtensionContext) {
+    this.#registrations.push(vscode.languages.registerDocumentSymbolProvider(
+      { pattern: '**/*.[sS][vV][gG]' }, new SvgDocumentSymbolProvider(), { label: 'SVG Tools' },
+    ));
     const decorations = new SvgFileDecorationProvider();
     this.#registrations.push(decorations, vscode.window.registerFileDecorationProvider(decorations));
     this.#registrations.push(vscode.commands.registerCommand('eie50009Svg.showStatus', () => {
-      void vscode.window.showInformationMessage('SVG Tools: extension activated; SVG Explorer badges enabled.');
+      void vscode.window.showInformationMessage('SVG Tools: extension activated; SVG Explorer badges and native Outline enabled.');
     }));
     context.subscriptions.push(this);
   }

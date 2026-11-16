@@ -13,11 +13,11 @@ function fixture() {
  }
  const signal=()=>{const callbacks=[];const event=fn=>{callbacks.push(fn);const d=new Disposable();disposables.push(d);return d;};signals.push(()=>callbacks.forEach(fn=>fn()));return event;};
  const watcher={onDidCreate:signal(),onDidDelete:signal(),dispose(){this.disposed=true;}};
- const vscode={EventEmitter,FileType:{File:1,Directory:2},FileDecoration:class {constructor(badge,tooltip){this.badge=badge;this.tooltip=tooltip;}},
+ const vscode={languages:{registerDocumentSymbolProvider:()=>new Disposable()},EventEmitter,FileType:{File:1,Directory:2},FileDecoration:class {constructor(badge,tooltip){this.badge=badge;this.tooltip=tooltip;}},
  workspace:{createFileSystemWatcher:()=>watcher,onDidCreateFiles:signal(),onDidDeleteFiles:signal(),onDidRenameFiles:signal(),fs:{stat:async()=>{stats++;return {type:1};}}},
  window:{registerFileDecorationProvider:provider=>{const disposable=new Disposable();registrations.push({provider,disposable});return disposable;},showInformationMessage:()=>Promise.resolve()},
  commands:{registerCommand:()=>new Disposable()}};
- const load=file=>{const exports={};vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../dist',file),'utf8'),{exports,require:name=>name==='vscode'?vscode:load('SvgFileDecorationProvider.js')});return exports;};
+ const load=file=>{const exports={};vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../dist',file),'utf8'),{exports,require:name=>name==='vscode'?vscode:name==='saxes'?require('saxes'):load(name.replace('./','')+'.js')});return exports;};
  const Provider=load('SvgFileDecorationProvider.js').SvgFileDecorationProvider;
  return {vscode,signals,disposables,watcher,registrations,load,Provider,stats:()=>stats};
 }

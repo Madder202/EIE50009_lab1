@@ -273,3 +273,12 @@ XML 使用 saxes 严格解析库（已检查随包 README 和类型定义）；�
 实际验证：扩展 compile/check 通过；4 项模拟 API 测试通过；VSCode 1.146.0 真实 Extension Development Host 测试通过，覆盖激活、注册、文件判断、内容哈希、WorkspaceEdit 重命名/删除、失效通知与释放。详见 [观察记录](vscode/observations.md) 和 [宿主报告](../vscode-extension/reports/file-decoration-host.json)。本轮不使用 GUI 自动化，因此未宣称 Explorer 已完成目视或截图验收；运行说明提供人工演示步骤。CLI 及 final 保持不变，仅创建普通本地提交。
 
 职责分析（当前实现）：VSCode 持有 Explorer 的文件显示及回调时机，扩展只提供 FileDecoration 元数据，并用事件通知失效。这里的“装饰”没有包装文件对象并转发同接口方法，不能直接等同经典 Decorator；文件元信息转为宿主 FileDecoration 契约具有适配作用。大纲源码位置到 DocumentSymbol 的独立适配关系将在 A.2 实现后结合实际代码补全。
+
+
+### 2026-11-16：VSCode A.2 原生大纲
+
+新增独立的源结构 SvgOutlineNode、saxes 事件解析器 SvgOutlineParser、DocumentSymbolAdapter 及 SvgDocumentSymbolProvider，注册原生 Outline。节点标签名/id 来自当前 TextDocument，保留任意 SVG 元素及属性，不补 ID。range 覆盖整个源元素，selectionRange 覆盖开始标签名，支持未保存编辑、多行、单双引号、注释、自闭合、中文和 UTF-16 位置。异常返回空结果，后续修复自动恢复；不使用 TreeView/Webview。
+
+DocumentSymbolAdapter 将专用源节点和源码偏移适配成 VSCode DocumentSymbol/Range，是对象组合式 Adapter。Provider 协调解析和适配，VSCode 负责层级显示、点击定位及重新请求；组合根负责注册释放。Phase 1 的解析思路/库和递归遍历经验复用，实际不导入 CLI 模型/编解码模块，以免限制合法源元素、补 ID 或丢失位置。详细理由与调用角色见 [扩展说明](../vscode-extension/README.md)。
+
+验证证据见 [Outline 宿主报告](../vscode-extension/reports/outline-host.json) 与 [过程记录](vscode/observations.md)。本轮单元测试共 8 项通过；宿主测试通过原生文档符号命令检验注册、嵌套、范围、未保存变化与异常恢复，并用 selectionRange 验证真实编辑器定位。首次宿主测试暴露测试自身对空聚合结果的错误假设，已按 VSCode 可能返回 undefined 的行为修正断言。尚未进行 GUI 点击或截图验收，后续 A.3 演示补齐。
