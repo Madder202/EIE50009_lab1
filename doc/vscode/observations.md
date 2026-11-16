@@ -47,3 +47,12 @@ test/fileDecorationHost.cjs 在 VSCode 1.146.0 Extension Development Host 内运
 本轮继续无 GUI 自动化；宿主 API 验证真实 provider 注册、原生符号命令结果及其用于编辑器定位的 selectionRange，不宣称已经鼠标点击 Outline 或取得截图。A.3 视觉证据仍待人工演示。
 
 复跑后的真实宿主报告 outline-host.json 为 passed=true：通过原生文档符号查询验证根/嵌套/path/无 ID text、未保存修改、完整范围和 selectionRange、错误清空及修复、取消与非 SVG 排除；实际编辑器 selection/reveal 定位至预期第 6 行。
+
+
+## 2026-11-16：A.1/A.2 更新、异常与隔离验收
+
+新增 Provider 边界测试，实际注入解析/适配抛错、取消和文档版本变化。检查发现范围转换后的最终校验可补强，已在适配后再次验证 token 和 version；既有同步解析仍保持同步。扩展测试由 8 项增为 12 项，全部通过。
+
+新增 editingHost 真实宿主场景：通过增量 WorkspaceEdit 插入嵌套树、删除节点、改 ID；未保存的混合大小写 SVG 查询返回最新名称/层级；中文、emoji、CRLF 和多行标签范围均匹配。五种错误输入逐个清空并修复恢复，随后 12 次连续编辑仍正确。通过实际注册选择器验证 .txt 文档不会被 SVG Provider 处理。allHost 串行运行 A.1、Outline 和编辑套件，全部通过；原 CLI 45 项回归通过。
+
+新增命令行宿主测试入口以核验新报告，避免将 code 启动器返回误当测试通过。未使用 GUI 自动化，未拍摄截图；证据与边界见 acceptance.md。

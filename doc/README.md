@@ -282,3 +282,10 @@ XML 使用 saxes 严格解析库（已检查随包 README 和类型定义）；�
 DocumentSymbolAdapter 将专用源节点和源码偏移适配成 VSCode DocumentSymbol/Range，是对象组合式 Adapter。Provider 协调解析和适配，VSCode 负责层级显示、点击定位及重新请求；组合根负责注册释放。Phase 1 的解析思路/库和递归遍历经验复用，实际不导入 CLI 模型/编解码模块，以免限制合法源元素、补 ID 或丢失位置。详细理由与调用角色见 [扩展说明](../vscode-extension/README.md)。
 
 验证证据见 [Outline 宿主报告](../vscode-extension/reports/outline-host.json) 与 [过程记录](vscode/observations.md)。本轮单元测试共 8 项通过；宿主测试通过原生文档符号命令检验注册、嵌套、范围、未保存变化与异常恢复，并用 selectionRange 验证真实编辑器定位。首次宿主测试暴露测试自身对空聚合结果的错误假设，已按 VSCode 可能返回 undefined 的行为修正断言。尚未进行 GUI 点击或截图验收，后续 A.3 演示补齐。
+
+
+### 2026-11-16：VSCode A.1/A.2 功能验收
+
+扩展测试 12 项、真实宿主三套场景、原 CLI 45 项回归均通过。真实文档符号查询覆盖未保存增量增删/改 ID、多行与 UTF-16 定位、五种 XML 错误逐个修复、连续版本及非 SVG 隔离；文件标记宿主测试同时复跑。补上 DocumentSymbolProvider 范围适配后的取消/版本复核，并用故障注入验证解析/适配期间异常和状态变化不会逃逸或发布过时结果。新增 test:host 入口，等待新报告而非仅检查启动器成功。
+
+逐项结果和证据在 [A.1/A.2 验收矩阵](vscode/acceptance.md)。本轮遵循不用 GUI 自动化的偏好，未声称像素显示、鼠标点击或 UI 自动刷新延迟已目视检查；A.3 截图仍待后续。CLI 与 final 不变，本轮只创建普通本地提交。

@@ -87,10 +87,23 @@ SvgOutlineParser 使用 saxes XML 事件构造 SvgOutlineNode，有完整范围�
 
 遇到不完整 XML、重复属性、未定义实体或非 SVG 根时返回空大纲，不向用户弹出持续错误；修复后下一次请求重建。支持 XML 声明、单双引号属性、多行标签、注释、CDATA、自闭合元素；本功能不是完整 SVG 校验器，DTD 为不支持项。同步解析中检查取消，返回前复核文档版本和取消状态，避免发布过时结果。超大文件仍同步解析，后续可按实测加入后台处理。
 
-自动测试：npm test（目前 8 项）及 npm run check。真实宿主验证使用前述 CLI 启动命令，将 extensionTestsPath 改为 `$PWD/test/outlineHost.cjs`，检查新生成的 reports/outline-host.json。测试通过 vscode.executeDocumentSymbolProvider 验证实际注册、嵌套层级、无 ID/未知标签、未保存 ID 更新、错误 XML 清空及修复；验证完整范围，并用返回的 selectionRange 设置真实编辑器 selection/revealRange 到正确行。未模拟鼠标点击，没有视觉点击截图；仍需后续 A.3 人工演示取证。
+自动测试：npm test（目前 12 项）及 npm run check。真实宿主验证使用前述 CLI 启动命令，将 extensionTestsPath 改为 `$PWD/test/outlineHost.cjs`，检查新生成的 reports/outline-host.json。测试通过 vscode.executeDocumentSymbolProvider 验证实际注册、嵌套层级、无 ID/未知标签、未保存 ID 更新、错误 XML 清空及修复；验证完整范围，并用返回的 selectionRange 设置真实编辑器 selection/revealRange 到正确行。未模拟鼠标点击，没有视觉点击截图；仍需后续 A.3 人工演示取证。
 
 ## 实际复用与模式分析
 
 没有导入 Phase 1 的 SvgCodec、SvgDocument 或 Shape。原因是 CLI 编解码器会限制图形/属性、补 ID、要求画布尺寸，且缺少源码位置；CLI 领域模型描述可编辑几何而非任意源元素。XmlElement 也未直接复用，因为没有范围字段、位于 CLI 的 IO 内部。实际复用是同一个 saxes 库及其事件驱动解析方案、栈维护嵌套和树递归遍历思路；扩展独立声明运行依赖，未抽取共享包或改动 CLI。新增的是 Outline 专用位置模型与转换器。
 
 DocumentSymbolAdapter 的 Target 为 VSCode DocumentSymbol/Range，Adaptee 为 SvgOutlineNode 的树和 UTF-16 偏移，Client 为 SvgDocumentSymbolProvider；Adapter 组合节点和 TextDocument 的位置转换能力，输出宿主需要的接口对象。VSCode 管理原生视图与请求时机，Provider 是注册后的回调实现，Extension 是生命周期组合根。此设计不需要额外 TreeView/Webview。
+
+
+## A.1/A.2 完整功能验收入口
+
+```powershell
+npm test
+npm run check
+npm run test:host
+```
+
+test:host 在 Windows PowerShell 中运行，使用本机 code 命令和隔离的真实 Extension Development Host，串行执行文件标记、Outline、增量编辑三套宿主测试。自动清除旧聚合报告，等待新报告并对失败/超时返回错误，不依赖启动器退出码。不要与其他同隔离目录的宿主测试同时运行。
+
+当前 12 项自动化测试和 3 套真实宿主场景均通过；原 CLI 45 项回归通过。覆盖新增/删除元素、改 ID、未保存文本、五种错误 XML 修复恢复、12 次连续版本、取消和版本校验、非 SVG 选择器隔离。详见 [验收矩阵](../doc/vscode/acceptance.md)。这仍不代替 A.3 人工界面截图。

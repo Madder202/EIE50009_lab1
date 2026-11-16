@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "vscode": "1.146.0",
+  "checks": [
+    "mixed-case SVG selector; CRLF, multiline, single quote, Chinese, emoji, unknown and id-less elements have correct ranges",
+    "incremental insert nested subtree, delete unknown element and rename ID update native symbols without saving",
+    "five incomplete/malformed buffers each clear symbols; each repair recovers in the same live extension host",
+    "12 successive buffer versions return current IDs and ranges",
+    "registered selector leaves non-SVG text unmodified and without SVG symbols; SVG queries still work"
+  ],
+  "visualInspection": false
+}

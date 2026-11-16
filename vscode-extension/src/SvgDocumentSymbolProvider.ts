@@ -11,7 +11,10 @@ export class SvgDocumentSymbolProvider implements vscode.DocumentSymbolProvider 
     try {
       const nodes = this.#parser.parse(document.getText(), () => token.isCancellationRequested);
       if (token.isCancellationRequested || document.version !== version) return [];
-      return this.#adapter.convert(nodes, document);
+      const symbols = this.#adapter.convert(nodes, document);
+      // Range conversion must also belong to the same document version.
+      if (token.isCancellationRequested || document.version !== version) return [];
+      return symbols;
     } catch { return []; }
   }
 }
