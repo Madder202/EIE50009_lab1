@@ -1,6 +1,6 @@
 # SVG Tools：VSCode 扩展实践
 
-当前阶段：独立工程和启动验证已完成。A.1 文件标记和 A.2 SVG 大纲提供者尚未实现；此时看到的 SVG 大纲可能来自其他已安装扩展，不代表本扩展能力。
+当前阶段：独立工程与 A.1 文件标记已实现；A.2 SVG 大纲提供者尚未实现。此时看到的 SVG 大纲可能来自其他已安装扩展，不代表本扩展能力。
 
 ## 安装与 F5 启动
 
@@ -37,8 +37,8 @@ VSCode 可能短暂创建测试窗口，测试无需点击。该命令可能在�
 
 | 类 | 职责 | 当前状态 |
 |---|---|---|
-| Extension | 组合根，注册功能、集中释放 Disposable | 已实现状态命令和释放逻辑 |
-| SvgFileDecorationProvider | 实现 FileDecorationProvider，判断文件类型并提供 []；目录排除 | 下一阶段 |
+| Extension | 组合根，注册功能、集中释放 Disposable | 已实现状态命令、文件装饰注册及释放 |
+| SvgFileDecorationProvider | 实现 FileDecorationProvider，判断文件类型并提供 []；目录排除 | 已实现 |
 | SvgOutlineParser | 对当前文本文档构建带偏移的 XML 元素树，不依赖 vscode | 待实现 |
 | SvgOutlineNode | 私有字段保存标签、可选 ID、范围、子节点；维护节点行为 | 待实现 |
 | DocumentSymbolAdapter | 将偏移和节点转换为 VSCode Range/DocumentSymbol | 待实现 |
@@ -50,8 +50,28 @@ VSCode 可能短暂创建测试窗口，测试无需点击。该命令可能在�
 
 examples/nested.svg 包含根、两层 g、rect 和无 ID text；plain.txt 为非 SVG，directory.svg 是目录，后续用于验证不能按后缀误标目录。outline-baseline.ts 是原生 TypeScript 大纲观察用例。
 
-先完成文件标记，再完成源码位置解析与原生大纲，然后验证未保存编辑、错误 XML 清空/恢复及位置准确性。真实 A.1/A.2 截图、Decorator/Adapter 分析和复用结论在功能实现后补齐，不能将本阶段启动验证当作 A.1—A.3 全部通过。
+文件标记已完成 API 与真实宿主验证；后续完成源码位置解析与原生大纲，再验证未保存编辑、错误 XML 清空/恢复及位置准确性。真实 A.1/A.2 截图、Decorator/Adapter 分析和复用结论在功能实现后补齐，不能将本阶段启动验证当作 A.1—A.3 全部通过。
 
 ## Phase 1 复用评估（初步）
 
 现有 SvgCodec 限制六类型/属性、自动补 ID 且不保留源码范围，不直接用于 Outline。可借鉴 saxes XML 解析及遍历方法、复用示例思路；大纲专用解析节点须保留原始 ID 和位置，允许一般 SVG 标签。CLI 领域模型不依赖 VSCode，扩展也不导入 CLI 内部实现。本轮未增加解析库依赖。
+
+
+## A.1 文件标记：体验与验证
+
+按前述 F5 步骤打开开发宿主后，在 Explorer 展开 examples：nested.svg 右侧应显示 []；plain.txt、outline-baseline.ts 及 directory.svg 目录不显示该标记。标记不修改名称、内容或父目录。支持大写 .SVG。设置 explorer.decorations.badges 应为开启；Git 等其他扩展也可能提供自己的装饰，可在隔离宿主中排除干扰。
+
+将 SVG 重命名为 .txt 后本扩展不再提供标记，改回 .svg 后恢复；删除后旧 URI 不再提供装饰。文件类型使用 workspace.fs.stat 判断，符号链接仅在宿主返回的 FileType 带 File 标志且不带 Directory 时允许；无法识别的特殊项不给标记。不存在、无权限或文件系统不可用均返回 undefined，不弹错误。取消请求和扩展释放后，迟到的 stat 结果也不会生成装饰。
+
+SvgFileDecorationProvider 持有事件发射器、文件监听器和订阅；创建/删除/重命名后通知 VSCode 刷新装饰。监听整个工作区的路径变化以覆盖父目录重命名，当前采用全量失效，超大工作区可后续优化为定向刷新。内容变化不影响后缀或类型，因此不监听内容修改。provideFileDecoration 每次重新 stat，不缓存过期状态。Extension 统一注册并按逆序释放宿主注册、命令和提供者；dispose 可重复调用。
+
+运行自动化测试：
+
+```powershell
+npm test
+npm run check
+```
+
+真实开发宿主验证：将前面命令行检查的 extensionTestsPath 改为 `$PWD/test/fileDecorationHost.cjs`。执行前删除旧的 reports/file-decoration-host.json（若存在），执行后确认新报告 passed=true，不能依赖启动器返回码。测试会用真实文件系统创建项目内临时样例，调用真实 VSCode 注册 API，通过 WorkspaceEdit 重命名/删除，检查装饰和刷新事件，并自动清理样例。报告保留在 reports/file-decoration-host.json。
+
+2026-11-16 结果：4 项模拟 API 测试全部通过，类型检查通过，VSCode 1.146.0 真实宿主的激活、注册、文件类型、内容哈希、重命名、删除、取消与释放检查通过。本轮按用户要求未使用 GUI 自动化；API 验证不能证明 Explorer 已实际绘制标记，未进行目视或截图验收，A.3 真实截图留到后续演示阶段。

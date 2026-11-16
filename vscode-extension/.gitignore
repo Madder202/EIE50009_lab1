@@ -4,3 +4,4 @@ dist/
 .test-user-data/
 .test-extensions/
 .vscode-test/
+.test-fixtures-*/

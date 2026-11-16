@@ -264,3 +264,12 @@ XML 使用 saxes 严格解析库（已检查随包 README 和类型定义）；�
 本轮职责规划：Extension 为组合根；文件装饰 Provider 面向 Explorer；Outline Provider 协调解析和适配；纯 XML parser/node 保留源码范围；DocumentSymbolAdapter 转换为 VSCode 接口。生产类逐个同名文件，字段封装；CLI 与扩展独立构建。Phase 1 SvgCodec 的六类型/白名单、补 ID 行为和无源码位置不适合直接复用到大纲，保留 XML 库和遍历经验的复用空间。
 
 实际观察到 TypeScript 类/字段/方法层级、点击 updateTitle 跳到第 7 行、未保存改名更新和撤销恢复。用户随后要求尽量不用 GUI，后续验证转为 CLI 测试宿主，扩展激活与命令注册均通过；未宣称 F5 按键和功能截图已验收。保留既有 807df0a 提交，final 不变；CLI 文件与根构建配置未改动。
+
+
+### 2026-11-16：VSCode A.1 文件装饰
+
+实现独立 SvgFileDecorationProvider，并在 Extension 注册原生 FileDecorationProvider。文件系统类型检查排除普通非 SVG 文件、目录（含 directory.svg）及不存在文件；[] 不向父目录传播，不更改名称与内容。异步 stat 后重新检查取消/释放状态，异常返回无装饰；创建/删除/重命名触发全量刷新，所有事件、监听器及宿主注册统一释放。
+
+实际验证：扩展 compile/check 通过；4 项模拟 API 测试通过；VSCode 1.146.0 真实 Extension Development Host 测试通过，覆盖激活、注册、文件判断、内容哈希、WorkspaceEdit 重命名/删除、失效通知与释放。详见 [观察记录](vscode/observations.md) 和 [宿主报告](../vscode-extension/reports/file-decoration-host.json)。本轮不使用 GUI 自动化，因此未宣称 Explorer 已完成目视或截图验收；运行说明提供人工演示步骤。CLI 及 final 保持不变，仅创建普通本地提交。
+
+职责分析（当前实现）：VSCode 持有 Explorer 的文件显示及回调时机，扩展只提供 FileDecoration 元数据，并用事件通知失效。这里的“装饰”没有包装文件对象并转发同接口方法，不能直接等同经典 Decorator；文件元信息转为宿主 FileDecoration 契约具有适配作用。大纲源码位置到 DocumentSymbol 的独立适配关系将在 A.2 实现后结合实际代码补全。

@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "vscode": "1.146.0",
+  "checks": [
+    "development extension activated in actual VSCode host",
+    "SVG returns [] without file name/content changes; no parent propagation",
+    "ordinary file, SVG-suffix directory, parent and absent file excluded; uppercase accepted",
+    "actual workspace rename invalidates old/new badges and preserves content",
+    "deleted file returns no decoration",
+    "cancellation and idempotent disposal complete without errors"
+  ],
+  "visualInspection": false
+}

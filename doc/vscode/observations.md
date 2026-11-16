@@ -21,3 +21,14 @@
 起始 main 为 807df0a（用户后续添加项目地址的提交），沿用并保留；final 仍指向 565584a。仅增加扩展工程及文档，不改动 CLI 源码、根 package 配置或既有标签。本阶段创建普通提交，不推送，不创建 p2 标签。
 
 原 CLI 回归 npm test：45 项测试全部通过；相对 final 的 src、根 package.json 和 package-lock.json 无差异。
+
+
+## 2026-11-16：A.1 文件标记阶段（无 GUI 自动化）
+
+新增 SvgFileDecorationProvider，通过 workspace.fs.stat 区分文件和目录，仅对 .svg（大小写不敏感）文件返回 []，propagate=false。异常、取消、删除文件或释放后的请求返回 undefined。事件监听覆盖工作区创建/删除、VSCode 创建/删除/重命名，并统一触发全量装饰刷新；不修改文件。
+
+Extension 注册原生 FileDecorationProvider，保存提供者和注册句柄，逆序释放。4 项模拟 API 测试验证文件标志、目录/特殊项、缺失/权限异常、取消及异步迟到、事件刷新与释放、组合根注册与销毁；全部通过。compile 与 check 通过。
+
+test/fileDecorationHost.cjs 在 VSCode 1.146.0 Extension Development Host 内运行，通过真实注册 API、真实 workspace.fs、WorkspaceEdit 的重命名和删除验证；结果 reports/file-decoration-host.json 为 passed=true。核对 SVG 内容 SHA-256 和名称列表，确认装饰未改文件；.svg→.txt→.svg 时返回值及刷新事件正确，删除后旧 URI 无装饰，后缀为 .svg 的目录不标记。临时目录均已清理。
+
+本轮遵从用户“别用 computer-use，尽量不用 gui”，使用命令行启动测试宿主，未操作界面或捕获截图。实际宿主 API 验证通过，但 Explorer 像素显示尚未目视检查，不将其写成已完成截图验收。下一阶段继续 A.2；A.3 截图待真实演示。
