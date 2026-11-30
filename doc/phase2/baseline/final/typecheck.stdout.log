@@ -1,0 +1,4 @@
+
+> eie50009-lab1@0.1.0 check
+> tsc -p tsconfig.json --noEmit
+

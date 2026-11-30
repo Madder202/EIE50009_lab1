@@ -1,0 +1,131 @@
+{
+  "date": "2026-11-30",
+  "ref": "final",
+  "commit": "565584a3e4bc025920c0ed82414e4cb1a9ab8638",
+  "source": "git archive of resolved commit, independent npm ci/build/test",
+  "node": "v24.12.0",
+  "steps": [
+    {
+      "name": "install",
+      "command": "npm ci --no-audit --no-fund",
+      "exitCode": 0
+    },
+    {
+      "name": "tests",
+      "command": "npm test",
+      "exitCode": 0
+    },
+    {
+      "name": "typecheck",
+      "command": "npm run check",
+      "exitCode": 0
+    }
+  ],
+  "runs": [
+    {
+      "name": "section6",
+      "command": "node <final-build>/dist/src/bootstrap/Main.js",
+      "cwd": "isolated replay directory with other.svg",
+      "exitCode": 0
+    },
+    {
+      "name": "section6_1a",
+      "command": "node <final-build>/dist/src/bootstrap/Main.js",
+      "cwd": "isolated replay directory with other.svg",
+      "exitCode": 0
+    },
+    {
+      "name": "all-commands",
+      "command": "node <final-build>/dist/src/bootstrap/Main.js",
+      "cwd": "isolated replay directory with other.svg",
+      "exitCode": 0
+    }
+  ],
+  "cliOutput": "raw stdout/stderr bytes; no trimming, prompt removal or newline normalization",
+  "files": {
+    "all-commands.input.txt": {
+      "bytes": 721,
+      "sha256": "08a53618addd122d02538ae8d2bcfbb285c4ca708e30bf0800d89a89b645f83c"
+    },
+    "all-commands.other.svg": {
+      "bytes": 464,
+      "sha256": "40e5573dc8b0be334d258c46969299300ecec5d7778ea9573f396d0957d81ec9"
+    },
+    "all-commands.saved.svg": {
+      "bytes": 465,
+      "sha256": "8741ad7a3a14f5abbcedfceaaa0cbc210de45cb3e7e0778cf743adaa076d9d60"
+    },
+    "all-commands.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "all-commands.stdout.log": {
+      "bytes": 2868,
+      "sha256": "0f3199994a089f173db83665a01264e8c4fad55a67627bd4b3de81ca039ce76e"
+    },
+    "install.stderr.log": {
+      "bytes": 211,
+      "sha256": "275589d6f8521ef6f7ab8a707b77f6913f3041f063d2a0e176aff2f5a7368cd4"
+    },
+    "install.stdout.log": {
+      "bytes": 25,
+      "sha256": "9332207d91ac00eab391cb30819be6f105770bdad16f7e3fc68cce2a38251f86"
+    },
+    "section6.demo.svg": {
+      "bytes": 410,
+      "sha256": "9c11dd34f4e2454415d1f28b49cd2b4daf3bb8381e211a345f5c9545130a565e"
+    },
+    "section6.input.txt": {
+      "bytes": 334,
+      "sha256": "8442e13d47aa08c2d4aad76f06765718ca38f1eef43b6a11ebf67dfc11260317"
+    },
+    "section6.other.svg": {
+      "bytes": 464,
+      "sha256": "40e5573dc8b0be334d258c46969299300ecec5d7778ea9573f396d0957d81ec9"
+    },
+    "section6.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "section6.stdout.log": {
+      "bytes": 1275,
+      "sha256": "a12b7de8044d25de92851a52dc4552e820de2c3c8a4a17dc9ae731d76272b9b5"
+    },
+    "section6_1a.flowchart.svg": {
+      "bytes": 542,
+      "sha256": "35db59cc2687df30e1a43fa8cf87377a90f3000789a36c13759f9846d522e0a0"
+    },
+    "section6_1a.input.txt": {
+      "bytes": 453,
+      "sha256": "3bb885af661bbec328f3cd6b7908fd4986711bebeef94563ae2c670b8838c5ec"
+    },
+    "section6_1a.other.svg": {
+      "bytes": 464,
+      "sha256": "40e5573dc8b0be334d258c46969299300ecec5d7778ea9573f396d0957d81ec9"
+    },
+    "section6_1a.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "section6_1a.stdout.log": {
+      "bytes": 971,
+      "sha256": "837e02a53a45a9a8d9933e9a0174bec656990ca48402336695bcb3668cc0bc5c"
+    },
+    "tests.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tests.stdout.log": {
+      "bytes": 4318,
+      "sha256": "f6efe5a2c2a28862e00be0e2fc38fbdb62d9660249c83ae53293b04ccb4ff136"
+    },
+    "typecheck.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "typecheck.stdout.log": {
+      "bytes": 62,
+      "sha256": "b0f30bb2a272536882bd00f88f9ed7f5c87539fa2be02d56497b149a3346c8f9"
+    }
+  }
+}

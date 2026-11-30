@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"><g id="scene"><ellipse id="e" cx="60" cy="60" rx="5" ry="10"></ellipse><line id="l" x1="0" y1="0" x2="20" y2="20" stroke="black"></line><circle id="c" cx="101" cy="100" r="20" fill="red"></circle><g id="inner"><rect id="r" x="23" y="36" width="60" height="80" fill="#ffffff"></rect></g></g><text id="t" x="5" y="6">after read</text></svg>

@@ -1,0 +1,46 @@
+# Phase 1 compatibility: all commands, queries, history and failures
+help
+tree
+init
+canvas
+create g scene
+create g inner in scene
+create rect r 1.5 -2 30 40 #ffffff in inner
+create circle c 50 50 10 red in scene
+create ellipse e 60 60 5 10
+create line l 0 0 20 20 black
+create text t 5 6 "中文 & text"
+show r
+tree scene
+move inner 10 20
+scale scene 2
+set t text "changed"
+undo
+redo
+set r bogus x
+create rect r 0 0 1 1
+group pair e l
+addto scene pair
+front inner
+back pair
+ungroup pair
+delete inner
+undo
+redo
+undo
+scale r 0
+create box b
+canvas 400 300
+undo
+move c 1 0
+undo
+redo
+save saved.svg
+undo
+read saved.svg
+tree
+set t text "after read"
+save
+redo
+read missing.svg
+tree

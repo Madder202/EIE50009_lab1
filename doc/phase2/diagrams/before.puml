@@ -1,0 +1,22 @@
+@startuml
+package "bootstrap/Main" as H
+package "application + commands" as A
+package "domain/factory + six definitions" as F
+package "domain/model + six concrete shapes" as M
+package "presentation" as P
+package "infrastructure" as I
+H --> A
+H --> F
+H --> P
+H --> I
+P --> A
+P --> M
+A --> F
+A --> M
+I --> A
+I --> F
+I --> M
+F --> M
+note bottom of A : Dispatcher directly imports 19 commands
+note bottom of F : Factory directly imports six definitions
+@enduml

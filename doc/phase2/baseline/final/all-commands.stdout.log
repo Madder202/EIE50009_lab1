@@ -1,0 +1,97 @@
+svg-editor 0.1 — type 'help' for commands
+svg> svg> Available commands:
+  read <file.svg>
+  save [file.svg]
+  canvas [w h]
+  init [w] [h]
+  create <type> <id> [params] [in <containerId>]
+  move <id> <dx> <dy>
+  scale <id> <factor>
+  set <id> <attr> <value>
+  delete <id>
+  group <newGid> <id1> <id2>…
+  ungroup <gid>
+  addto <gid> <id>
+  front <id>
+  back <id>
+  undo
+  redo
+  tree [id]
+  show <id>
+  help
+Create parameters (after type and id):
+  rect x y w h [fill]
+  circle cx cy r [fill]
+  ellipse cx cy rx ry [fill]
+  line x1 y1 x2 y2 [stroke]
+  text x y "content"
+  g
+All types support: in <containerId>
+EOF exits the editor.
+svg> error: no document. use 'init' or 'read' first
+svg> canvas 800x600 created
+svg> canvas 800x600
+svg> g#scene created
+svg> g#inner created in g#scene
+svg> rect#r created in g#inner
+svg> circle#c created in g#scene
+svg> ellipse#e created
+svg> line#l created
+svg> text#t created
+svg> rect#r  parent=g#inner
+  x=1.5
+  y=-2
+  width=30
+  height=40
+  fill=#ffffff
+svg> g#scene
+├── g#inner
+│   └── rect#r  x=1.5 y=-2 width=30 height=40 fill=#ffffff
+└── circle#c  cx=50 cy=50 r=10 fill=red
+svg> g#inner moved by (10,20)
+svg> g#scene scaled by 2
+svg> text#t updated: text="changed"
+svg> undone: text#t updated: text="changed"
+svg> redone: text#t updated: text="changed"
+svg> error: unknown attribute: bogus
+svg> error: id already exists: r
+svg> g#pair created with 2 children
+svg> g#pair moved into g#scene
+svg> g#inner moved to front
+svg> g#pair moved to back
+svg> g#pair ungrouped
+svg> g#inner deleted
+svg> undone: g#inner deleted
+svg> redone: g#inner deleted
+svg> undone: g#inner deleted
+svg> error: scale factor must be positive
+svg> error: unknown shape type: box (is the plugin loaded?)
+svg> canvas 400x300 resized
+svg> error: undo not allowed after io command
+svg> circle#c moved by (1,0)
+svg> undone: circle#c moved by (1,0)
+svg> redone: circle#c moved by (1,0)
+svg> saved to saved.svg (7 elements)
+svg> error: undo not allowed after io command
+svg> read saved.svg (7 elements)
+svg> svg (400x300)
+├── g#scene
+│   ├── ellipse#e  cx=60 cy=60 rx=5 ry=10
+│   ├── line#l  x1=0 y1=0 x2=20 y2=20 stroke=black
+│   ├── circle#c  cx=101 cy=100 r=20 fill=red
+│   └── g#inner
+│       └── rect#r  x=23 y=36 width=60 height=80 fill=#ffffff
+└── text#t  x=5 y=6 "changed"
+svg> text#t updated: text="after read"
+svg> saved to saved.svg (7 elements)
+svg> error: undo not allowed after io command
+svg> error: cannot read file: missing.svg
+svg> svg (400x300)
+├── g#scene
+│   ├── ellipse#e  cx=60 cy=60 rx=5 ry=10
+│   ├── line#l  x1=0 y1=0 x2=20 y2=20 stroke=black
+│   ├── circle#c  cx=101 cy=100 r=20 fill=red
+│   └── g#inner
+│       └── rect#r  x=23 y=36 width=60 height=80 fill=#ffffff
+└── text#t  x=5 y=6 "after read"
+svg> 

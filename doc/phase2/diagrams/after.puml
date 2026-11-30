@@ -1,0 +1,19 @@
+@startuml
+package "packages/core/public + domain" as C
+package "packages/core/runtime + registries" as R
+package "packages/core/render + codec" as V
+package "packages/builtins" as B
+package "packages/host (composition + loader + Node IO)" as H
+package "plugins/* (independent packages)" as P
+R --> C
+V --> C
+B --> C
+P --> C
+H --> C
+H --> R
+H --> V
+H --> B
+H ..> P : instantiate or dynamic import
+note bottom of C : No imports from builtins, host or plugins
+note bottom of H : Same activation transaction for code/config
+@enduml

@@ -311,3 +311,67 @@ DocumentSymbolAdapter 将专用源节点和源码偏移适配成 VSCode Document
 [最终逐项验收](vscode/final-review.md) 已核对需求、六个生产类、示例、截图和过程记录。根工程与扩展均从锁文件干净安装；CLI 45 项、扩展 14 项（含新增架构及 F5 配置检查）、真实宿主三套测试和类型检查通过。五张原始 JPEG 的签名与 SHA-256 保持一致，截图来自此前真实 GUI 演示。
 
 本轮发现并修复演示宿主占用测试配置目录造成的超时，改为每次独立用户配置目录后复测通过。安装/F5/测试/体验说明可复现；未声称 UI 按 F5 流程已实际执行，相关配置与真实入口加载分别验证。最终按用户授权推送普通提交，保留 Phase 1 final，不创建代表整个小组 Phase 2 的 p2。其余 CLI/dsh 工作仍由小组另行完成。
+
+
+## Phase 2 第二部分：CLI 插件式重构——阶段 1（2026-11-30）
+
+当前仅完成需求、方案、六条 ADR 与 final 基线，尚无插件/接口生产实现。详细入口为 [CLI Phase 2 方案](phase2/README.md)，[27 项验收清单](phase2/requirements.md) 全部实现项标为待完成；[四扩展点清单](phase2/architecture.md) 给出设计接口、计划调用文件/函数、公开上下文、缺省和契约错误，后续必须按实际源码更新，不能把计划路径作为实现交付。
+
+包边界选为 core（公开抽象/领域/事务/注册表/泛型渲染与编解码）、builtins（六类型和19条命令）、host（组合根/加载器/Node IO）、plugins（独立包）。内核不导入具体实现；插件只依赖 core/public 和自身能力。Command 参数及 help 来自注册项；ContainerShape 能力替代具体 Group 判断。保留 Command+Memento，属性处理器在候选事务内执行，多命中拒绝；box 通过通用结构校验保护部件，读回缺插件降级普通 g；dirty 采用内容保存点比较并向祖先传播；注册清单校验和回滚统一代码/配置装配。
+
+决策、取舍和测试计划分别见 ADR-001 至 ADR-006。重构前后依赖图如下（均为设计源，未渲染；原 Phase 1 图保持不变）。
+
+```plantuml
+@startuml
+package "bootstrap/Main" as H
+package "application + commands" as A
+package "domain/factory + six definitions" as F
+package "domain/model + six concrete shapes" as M
+package "presentation" as P
+package "infrastructure" as I
+H --> A
+H --> F
+H --> P
+H --> I
+P --> A
+P --> M
+A --> F
+A --> M
+I --> A
+I --> F
+I --> M
+F --> M
+note bottom of A : Dispatcher directly imports 19 commands
+note bottom of F : Factory directly imports six definitions
+@enduml
+```
+
+```plantuml
+@startuml
+package "packages/core/public + domain" as C
+package "packages/core/runtime + registries" as R
+package "packages/core/render + codec" as V
+package "packages/builtins" as B
+package "packages/host (composition + loader + Node IO)" as H
+package "plugins/* (independent packages)" as P
+R --> C
+V --> C
+B --> C
+P --> C
+H --> C
+H --> R
+H --> V
+H --> B
+H ..> P : instantiate or dynamic import
+note bottom of C : No imports from builtins, host or plugins
+note bottom of H : Same activation transaction for code/config
+@enduml
+```
+
+### 本轮实际过程和验证
+
+从 final=565584a 独立 git archive 导出源码，在项目内 .phase2-work 隔离安装 npm ci、npm test、npm run check，均 exit 0，45 项测试通过。第6节、第6.1节版本A及覆盖全部命令的补充会话在独立 cwd 回放，完整原始 stdout/stderr（不去提示符/不 trim）和 SVG/输入哈希冻结在 [基线目录](phase2/baseline/README.md)。基线采集脚本可重现过程，已有 manifest 时拒绝覆盖；.gitattributes 保持证据字节不受换行转换影响。
+
+metrics 口径及脚本设计在 [采集计划](phase2/metrics-plan.md)，尚未实现采集工具或手填数字；计划从 Git 历史按 core/assembly/plugins 分组，VSCode 单列，排除依赖/产物。未来没有 p2 时只比较 final→候选提交，不虚构 p2 结果。
+
+用户在本轮中发送后续重构指令后又明确“先完成第一阶段”，已遵循最新要求，没有开始生产代码重构。VSCode 部分、CLI 源码及 final 均不改，普通本地提交，不推送、不创建 p2。后续按新方案先落实框架与失败边界，再接入正式插件及 A/B 独立差异证明。
