@@ -1,102 +1,98 @@
-# Phase 2 CLI 架构方案（阶段 1，尚未实现）
+# CLI 重构架构：阶段 2 实际实现
 
-状态：2026-11-30 设计决策；后续实现必须用测试验证。需求来自第二部分 §1—§6 和统一交付 §7。本轮不新增插件或接口生产源码。TypeScript、OO、字段封装、一类一文件、Command/Composite 延续；VSCode 不纳入 CLI 改动。
+2026-11-30。作业明确要求四扩展点、内核依赖抽象、内置实现可注册、Command/Composite 和封装；包划分、同步能力上下文、冲突及回滚策略是本项目设计决策，见六条 ADR。本轮没有正式可选插件或动态加载器。阶段 1 的原始取证与 ADR 保留；以下以当前源码为准。
 
-## 现状与待重构点
+## 模块职责与依赖
 
-当前 HEAD 为 3d44e0f，final 为 565584a。CommandDispatcher 导入 19 个具体命令，ShapeFactory 导入六个 Definition；SvgDocument.container 依赖具体 Group，SvgCodec 只知道普通标签且不接受 data-kind。TreeRenderer 无扩展标签链，EditorSession 无文档事件。候选文档 + Memento 已具备失败隔离，继续保留；document() 返回副本的封装不能退化。
-
-## 模块边界和迁移目标
-
-| 路径（规划） | 职责 | 可以依赖 |
+| 路径 | 实际职责 | 允许依赖 |
 |---|---|---|
-| packages/core/src/public | 插件唯一公开导出入口、四个扩展点、只读视图、上下文和领域抽象 | core/domain 及纯值契约 |
-| packages/core/src/domain | Shape/ContainerShape 抽象、Canvas、SvgDocument、样式/数值规则和 Memento；通用结构校验 | core 内部领域抽象 |
-| packages/core/src/runtime | 注册表、分发、会话、事务/历史、属性路由、事件通知 | core/public、domain |
-| packages/core/src/render、codec | 泛型 tree/显示和 SVG XML 编解码；按注册表恢复类型 | core/public/domain；允许纯 XML 库，不允许 Node 文件 IO |
-| packages/builtins/src | 六种具体图形和 ShapeProvider、19 条既有命令及元数据；普通 g 在此提供 | core 的 public 入口 |
-| packages/host/src | Main/REPL、Node IO、代码组合根、动态加载器和配置解析 | core 公开装配入口、builtins；仅组合根可静态导入可选插件 |
-| plugins/stats、dir、shape-box、tree-star | 独立 package.json、默认导出插件类、contributes、独立测试 | core/public、自身代码及声明的第三方依赖；不得导入 core 内部、host 或其他插件 |
-| tests、scripts/phase2、docs/metrics | 测试、Git 证据、指标采集 | 被测接口/工具；不算生产运行逻辑 |
+| packages/core/src/public | 唯一公开入口 index.ts；四接口、只读值契约、能力上下文导出及宿主装配 API | core 内部抽象及实现的显式公开导出 |
+| packages/core/src/domain | Shape、ContainerShape、Canvas、SvgDocument、Memento、索引、不变量、DocumentReadContext | core 内部领域和注入端口，不导入任何具体形状 |
+| packages/core/src/runtime | ExtensionRegistry、ShapeRegistry、AttributeRouter、CommandDispatcher、EditorSession、History、DocumentEvents | core/public、领域；无宿主、builtins 或插件导入 |
+| packages/core/src/render、codec | 通用属性/树渲染、标签链、XML 源树、注册类型读回、转义序列化 | core；只有 codec 可用 saxes，内核没有 Node IO |
+| packages/builtins/src/domain、shapes | 六具体图形；六 Definition 均为 ShapeProvider 类，通用读回由 BuiltinShapeProvider 提供 | @svgframe/core 唯一 exports 入口 |
+| packages/builtins/src/commands | 原19个已准备命令类，EditCommand 子类实现候选编辑 | @svgframe/core；参数校验仍封装在具体命令类 |
+| packages/builtins/src/BuiltinShapes、BuiltinCommands | 内置注册清单，CommandRegistration 封装 name/syntax/effect/requiresDocument/prepare | core 公开注册契约及本包实现 |
+| packages/host/src/Runtime.ts | 唯一组合根，创建注册表、注入创建普通分组/属性路由服务、装配端口与默认实现 | core、builtins 的公开入口 |
+| packages/host/src/Main、Repl、NodeDocumentStore | Node 进程输入输出、单行错误边界和原子文件 IO | core 公共装配能力；不在 core 访问文件系统 |
+| src/bootstrap/Main.ts | 保持原 CLI 运行入口的薄转发文件 | @svgframe/host |
+| tests/fixtures | 四类测试实现、受保护复合类型与 IO 替身 | 测试专用，未装入生产 CLI |
 
-采用根 npm workspaces 链接本地包并保持 npm run cli 入口。公开包名规划 @svgframe/core、@svgframe/builtins、@svgframe/host，插件独立命名。package exports 只公开稳定入口；禁止跨包相对路径钻入内部。现有测试迁移导入但保留行为断言，字节基线不可改。路径是实现目标，不声称当前已经存在。
+npm workspaces 链接 @svgframe/core、@svgframe/builtins、@svgframe/host；每包 package.json 只导出 `.`，拒绝跨包相对路径和包内部子路径导入。core/builtins 编译不启用 Node 全局类型；依赖方向由 AST 测试检查。vscode-extension 不加入 CLI workspace，不更改其文件或独立安装方式。
 
-内核不得出现具体命令/类型/插件枚举；只按注册名查表。普通 group 命令借注册的 g Provider 创建容器；文档仅判断 ContainerShape 能力，不再导入 Group。XML 解析先构建通用源树，再委托 Provider 读回；序列化走 Shape.emit 多态，不按 box 分支。
+CommandRegistry 并非额外重复表：ExtensionRegistry 私有四个 Map，command(name) 为唯一命令分派；同一有序注册集合生成 help。参数规则通过注册项的 prepare 委托到具体命令构造器，避免内核重述19条语法。图形帮助来自 Provider.syntax。普通 group 的创建由注入 DocumentServices.createGroup 提供，SvgDocument 不知道 Group 类或图形注册名。
 
-重构前图：[before.puml](diagrams/before.puml)；重构后图：[after.puml](diagrams/after.puml)。图为源码依赖图，虚线表示宿主加载，尚未渲染图片。
+## 四接口与真实调用清单
 
-## 四个接口设计草案
-
-以下 TypeScript 为设计契约，尚未落地到源码；上下文类型的字段和权限在后表定义，不作为已编译接口。
+接口定义各一文件，完整可编译签名以 `packages/core/src/public` 为准。
 
 ```ts
 interface ShapeProvider {
   readonly name: string;
-  readonly syntax: string; // create 参数帮助也由类型自身提供
-  create(request: CreateRequest, context: ShapeBuildContext): Shape;
+  readonly syntax: string;
+  create(id: string, args: readonly string[], context: ShapeBuildContext): Shape;
   read(request: ShapeReadRequest, context: ShapeBuildContext): Shape;
 }
 interface Command {
   readonly name: string;
   readonly syntax: string;
-  readonly requiresDocument: boolean;
   readonly effect: 'query' | 'edit' | 'document' | 'history';
-  prepare(tokens: readonly Token[]): PreparedCommand; // 解析验证，不改状态
-  execute(prepared: PreparedCommand, context: CommandContext): CommandResult;
+  readonly requiresDocument: boolean;
+  prepare(tokens: readonly CommandToken[]): PreparedCommand;
+}
+interface PreparedCommand { execute(context: CommandContext): string; }
+interface AttributeHandler {
+  readonly name: string;
+  handles(shape: ShapeView, attr: string): boolean;
+  apply(id: string, attr: string, value: string, context: AttributeEditContext): void;
 }
 interface TreeDecorator {
   readonly name: string;
-  decorate(line: TreeLine, context: ReadContext): string | undefined;
-  onDocumentEvent(event: DocumentEvent): void;
-}
-interface AttributeHandler {
-  readonly name: string;
-  handles(shape: ShapeReadView, attr: string): boolean;
-  apply(targetId: string, attr: string, value: string,
-        context: AttributeEditContext): void;
+  decorate(line: TreeLine, document: DocumentSnapshot): string | undefined;
+  onDocumentEvent?(event: DocumentEvent): void;
 }
 ```
 
-Command 的 PreparedCommand 为插件封装的已校验参数对象；生产实现以类落地，不把领域行为降为公共数据袋。CommandResult 区分文本/查询、候选编辑、文档 IO、历史请求，由 effect 对应的能力上下文约束。框架统一管理事务，插件不能自行提交会话或改历史；dir/stats 是 query，query context 不暴露修改方法。初期执行同步；动态 import 仅在启动时 await，完成装配后再接 REPL。
-
-| 公开上下文 | 可用能力 | 禁止/约束 |
-|---|---|---|
-| ReadContext / ShapeReadView | 冻结节点、id、type/kind、SVG tag、isContainer、父级、子顺序、属性/文本、画布；稳定文档顺序遍历 | 不暴露可变节点/Map、会话或文件句柄；type 与 SVG tag 区分，box 的 tag=g |
-| ShapeBuildContext | 通过注册表构建子形状、读取必要的源节点；返回未挂接 Shape 子树 | 不修改现有文档；不能直接借用既有节点引用 |
-| CommandContext | effect 限定的查询/候选编辑/文档 IO 请求/undo-redo 能力；cwd 的只读快照 | 未初始化时只有 requiresDocument=false 命令可执行；不能 process.chdir 或自行推进历史 |
-| AttributeEditContext | 查询候选目标及子部件、调用候选文档的默认属性方法 setDefaultAttribute、多节点编辑 | setDefaultAttribute 仍校验形状白名单；不递归触发属性处理器、不产生嵌套历史，不允许修改 ID |
-| PluginActivationContext | 暂存四类注册、只读 options；注册默认通过 PluginManager 激活事务 | 不提供活动文档或任意 IO；activate 不应编辑文档或发布外部副作用 |
-| DocumentEvent | 成功 init/read/save/canvas/edit/undo/redo 的冻结前后视图、顺序号、操作类型 | 仅成功操作通知；无修改历史权限；失败操作不发事件 |
-
-内核公开 Shape/ContainerShape、Style/Numbers 等构建所需抽象；插件可自行实现模板叶子类，不依赖 builtins 的内部 Rectangle/TextShape。box 自带实现或通过构建上下文请求默认类型，独立测试可用替身。clone 必须保持实际子类、kind 和结构保护策略，不能将插件对象克隆成普通 g。
-
-## 扩展点清单：调用目标和缺省行为
-
-下列文件/函数为**规划位置**，不是已交付实现；阶段 2 必须用真实代码更新路径，新增正式插件后填写验证提交。
-
-| 接口 | 计划内核调用位置 | 当前/目标实现 | 缺省及契约错误 |
+| 扩展点 | 实际内核调用 | 当前实现 | 缺省/契约失败 |
 |---|---|---|---|
-| ShapeProvider | core/runtime/ShapeRegistry.ts:create/read；core/codec/SvgCodec.ts:decode | 当前无；目标 builtins 六类型、shape-box | 未知类型保持 Phase 1 错误；重复注册拒绝；非法返回/重复子树 ID/结构不完整整条失败 |
-| Command | core/runtime/CommandDispatcher.ts:dispatch/help | 当前有旧 Command 非注册扩展；目标 builtins 19、stats、dir | 缺命令报 unknown command；help 从同一有序注册项生成；query 无编辑能力，命令抛错不提交 |
-| TreeDecorator | core/render/TreeRenderer.ts:renderLine；core/runtime/DocumentEvents.ts:publish | 当前无；目标 modified-star、box-type-label | 无装饰时逐字节保持原行；返回非字符串/带换行或抛错按 ADR-006 处理 |
-| AttributeHandler | core/runtime/AttributeRouter.ts:set（候选事务内） | 当前无；目标 box-attributes | 无命中走原白名单；多命中拒绝；handles/apply 抛错整体失败，不回落默认处理 |
+| ShapeProvider | runtime/ShapeRegistry.create、read；codec/SvgCodec.decode 调用 read | builtins 六 Definition；测试 SampleProvider + GuardedCluster | 未知类型沿用 Phase 1 错误；拒绝非 Shape、错误ID、自身克隆、类/kind 退化、错误恢复 tag、不合法子树 |
+| Command | runtime/CommandDispatcher.dispatch、help → registration.prepare → PreparedCommand.execute | builtins/CommandRegistration + 19命令；SampleCommand | 无匹配 unknown command；参数错误在执行前；非法 prepared/result、越权或多次修改请求拒绝并回滚 |
+| AttributeHandler | domain/SvgDocument.setAttribute → 注入服务 → runtime/AttributeRouter.set | 当前无正式处理器；SampleHandler 测试 | 零命中默认白名单；多命中拒绝；handles 须返回 boolean；apply 须返回 void；故障不回落 |
+| TreeDecorator | render/TreeRenderer.decorate；runtime/DocumentEvents.publish | 当前无正式装饰器；SampleDecorator 测试 | 零实现输出逐字节保持；后缀按注册顺序；查询抛错/非字符串/换行清空整个查询结果；通知错误隔离并停用该实例 |
 
-shape.read 的请求包含 tag、可选 kind、完整属性、文本和已解析子树。data-kind 的解析在通用框架中完成，插件无需改 XML 适配器；未知 kind 的 g 由注册的普通 g Provider 读回。普通未知 tag 继续报错。具体异常见 ADR。
+ExtensionRegistry.stage 在四个 Map 的副本上暂存，校验接口方法、命令元数据及同类重复名后整体发布；跨类别可同名。抛错、重复、非法契约或返回 Promise 均不发布任何本次注册。保留先前成功项。暂存 RegistrationContext 用后关闭。禁止嵌套注册事务，插件即使捕获某次注册异常，本次事务也不会发布。同步接口误返回Promise时报告契约错误并观察拒绝，避免未处理拒绝使进程退出。这里是下一阶段加载器可调用的统一事务入口，尚未实现 manifest/contributes 对账、options、动态模块解析、配置错误恢复或 A/B 装配证明。
 
-## 层级不变量与事件准备
+## 公开上下文与事务
 
-所有编辑在独立候选文档执行，修改后全树校验：ID 唯一、单父级、无环、每个 Shape.validateStructure(readContext) 成功，再生成前后快照、下一历史及不可变事件。一次输入只产生一个历史单元，失败保留文档、读入路径、两栈和 dirty 状态。叶子默认结构校验拒绝子节点，容器默认容许任意合法子树，插件通过多态加约束。
+- ShapeBuildContext 仅能按注册名创建独立子树；ShapeReadRequest 含 tag、可选 kind、分配后的ID、冻结属性/已解析子树、文本。源请求冻结，不提供活动文档。
+- ShapeView 递归冻结，含 id/tag/kind/isContainer/attributes/text/children，保留原顺序。DocumentSnapshot 含画布尺寸及有序树。父级可通过 DocumentReadContext.parentId 或文档查询获得；父级不冗余塞进每个节点。
+- CommandContext 不提供活动 EditorSession 或历史。document() 返回副本；cwd 是宿主构造时固定的字符串。按 effect 在运行时拒绝越权修改，每条命令最多一次修改请求，用后关闭。query 可以查询或修改自己的副本，不能发布；canvas 无参数始终仅查询。
+- edit 通过 context.executeEdit(EditCommand) 提交一次候选请求；多节点改变写在同一 apply(document) 内。AttributeEditContext 只能查询候选、设置默认属性，不能递归路由、改ID或推进历史，用后关闭。
+- DocumentReadContext 只含冻结快照查询方法。Shape.validateStructure 接收它，不能获得可变文档。整条候选修改完成后重新索引并校验所有存活节点，保护规则由类型多态提供。
 
-文档删除祖先/整个 box 时，删除的对象不在候选树里，因此可合法删除整棵复合树；仅删/移走必要部件、group 重新收编部件、ungroup 普通外层造成复合不变量破坏时，仍存活的 box 校验失败，整条回滚。box.canUngroup=false 通过泛型能力拒绝，错误文本保留 Phase 1 定义。必要部件直接更改自身合法几何/文字可允许，ID/类型/直属归属不得变。
+EditorSession.executeEdit 使用候选克隆 + SvgDocument.transaction：暂缓中间复合不变量校验，最后校验整树；通过后记录一个前后 Memento。CommandDispatcher 还通过 runCommand 包住整个 execute：若命令请求编辑后再抛错，或返回非法结果，恢复文档、两栈、默认路径及待发事件。生命周期事件等命令整体成功后才发出。参数准备不提供会话，不能先改文档。
 
-## dir 的适配器预留
+已成功 init/read/save/canvas修改/edit/undo/redo 发送冻结前后快照及递增序号；失败/查询不发事件。观察者提交后抛错不撤销成功操作：输出成功反馈再追加单行 error 诊断，停用该装饰器，继续通知其他实例（ADR-006）。这是成功命令的观察者诊断，不冒充失败命令已回滚。插件与内核同步协作，不是任意 JS 副作用或恶意代码沙箱；插件自行 IO 不在事务保证内。
 
-DirectoryReader 接口放在 dir 插件包内（read(path) 返回条目），NodeDirectoryReader 将 Node fs.Dirent 转为端口条目；DirCommand 为 Client。cwd 来自公开查询上下文的进程启动目录快照；不依赖 SVG 路径，不改变进程 cwd。目录、文件各按 UTF-16 字符串升序比较，不用 localeCompare 的机器区域设置顺序；符号链接/特殊项输出 [OTHER]  归入第三组且不跟随目标。测试替身与真实适配器使用同一端口，新增 dir 不需要扩展 core。
+## Composite、读回与变化点
 
-## 提交顺序与防返工
+ContainerShape 承担所有权、递归 move/scale、遍历及克隆；叶子与容器统一继承 Shape。SvgDocument 只按 Canvas/ContainerShape 领域能力判断；无六类型 switch。结构校验覆盖 ID、单父级、环和每个具体类型 validateStructure。不允许拆解的类型覆盖 canUngroup=false。测试 GuardedCluster 要求两个有序 circle 子项：删除/移出/分组/重排必要部件或加入额外子项失败；删除整容器/祖先允许，undo/redo 恢复类型、结构和顺序。
 
-先建立上述通用接口和不变量/事件机制，再完成注册事务及动态加载器，后接 stats、dir、box、标签。框架冻结时记录 commit。box 方式 A/B 从同一框架基点分别接入同一插件源码：A 只改一个顶层代码装配文件；B 不改既有运行源码，只改配置。保存两个可达演示分支/提交与精确 C^→C 差异，再整合主线。不得先在内核添加 box 特判再声称插件接入零改动。增加标签同理不能修改 renderer/core。
+Shape.kind 与 SVG tag 分离；默认 kind=tag，自定义 kind 序列化为 data-kind。SvgCodec 先预留全部显式ID，再按源树顺序分配缺失ID，递归读子树后调用 Provider.read。已安装类型必须满足模板，否则整个读入失败；未知 kind 只有 g 可降级普通容器，警告并保留 kind 元数据，避免再次保存抹除类型信息。未知普通标签继续拒绝。通用框架没有 box 判断。
 
-## 明确的当前限制
+新增形状只实现 Provider 与 Shape/ContainerShape；新增命令注册元数据和准备类；新增属性处理器不改 set；新增后缀不改 renderer。dirty 的内容保存点比较、祖先传播、两个正式标签及其状态机属于后续插件，本轮只提供足够的只读事件和类型信息。未来 dir 的 DirectoryReader/NodeDirectoryReader 适配器仍位于独立插件包，core 无需新增 Node 端口。
 
-仅完成设计与 final 取证，接口/注册表/metrics 采集工具尚未实现；本轮新增的是基线采集辅助脚本。VSCode 的 14 项测试与三套宿主属于此前阶段，未在本轮重跑，不写成本轮新增证据。后续需优先验证公开接口能支撑所有原命令、样式继承和复合子部件保护。
+## 与阶段 1 草案的细化
+
+1. 草案 CreateRequest 收敛为独立 id/args；Command 的 execute 由 PreparedCommand 实例承载，避免两个对象重复保存已解析参数。
+2. 草案区分 CommandResult 联合类型，实际沿用原有字符串成功反馈和 effect 能力请求；用运行时能力校验和整体事务保证 query 无发布权限。这样保留全部 Phase 1 输出与 Command 类。
+3. 结构校验显式接收 DocumentReadContext；不把候选可变 SvgDocument 泄漏给校验器。
+4. 只提供同步 stage 注册事务；未来 PluginManager 再加清单、选项及加载诊断。不声称阶段 2 已交付加载器。
+
+以上是实现选择，不是作业另加的硬性规定；六 ADR 的冲突、事务、降级、dirty 语义未改变。
+
+## 验证与限制
+
+原45项行为断言保留，测试导入切换到公共入口/组合根；新增14项 CLI/框架测试，合计59项，加2项 metrics 工具测试。冻结三会话 stdout/stderr/SVG 均原始字节相同。AST 审计覆盖所有生产文件的一类一文件、字段/构造器参数字段封装、包边界、禁止 switch；XML标签/tag与kind恢复分派只在编解码/注册表，领域的 instanceof 仅识别抽象容器/根。
+
+当前采用整树多次克隆及整树校验，优先保障原子性，尚无大文档性能优化。脚本 metrics 计数接口/格式调整会增加 LOC，不能把复杂度增量当作性能或覆盖率证明。真实日志、复现实验和未完成项见 stage2-report.md。动态加载器和正式 box/stats/dir/标签及 A/B 零内核修改证明留给后续阶段。

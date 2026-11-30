@@ -1,0 +1,47 @@
+{
+  "base": "50b5513225d70275cdb679136117a6ae05f916aa",
+  "note": "working-tree verification before implementation commit",
+  "steps": [
+    {
+      "name": "install",
+      "command": "npm ci --no-audit --no-fund",
+      "exitCode": 0
+    },
+    {
+      "name": "tests",
+      "command": "npm test",
+      "exitCode": 0
+    },
+    {
+      "name": "typecheck",
+      "command": "npm run check",
+      "exitCode": 0
+    }
+  ],
+  "files": {
+    "install.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "install.stdout.log": {
+      "bytes": 25,
+      "sha256": "8ca2a557829ff11470c428cc5677353bc0790c2c5ce7b19379acab63ca5bf703"
+    },
+    "tests.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tests.stdout.log": {
+      "bytes": 6312,
+      "sha256": "fb01d3ce8c849b4233f55bed2135e489e47dfb84b78ae893b0488b1be9fe973f"
+    },
+    "typecheck.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "typecheck.stdout.log": {
+      "bytes": 434,
+      "sha256": "7bc048344bf7839f2cf6fbed5e4f219fa53fd593d145a965851d56ccb38edf22"
+    }
+  }
+}

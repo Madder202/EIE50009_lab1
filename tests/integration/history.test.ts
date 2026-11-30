@@ -1,14 +1,14 @@
+import { createShapes, createCodec, createSession, createDispatcher } from '@svgframe/host';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { EditorSession } from '../../src/application/EditorSession.js';
-import { CommandDispatcher } from '../../src/application/CommandDispatcher.js';
-import { ShapeFactory } from '../../src/domain/factory/ShapeFactory.js';
-import { TextDocumentDisplay } from '../../src/presentation/TextDocumentDisplay.js';
-import { Repl } from '../../src/presentation/Repl.js';
-import { EditCommand } from '../../src/application/commands/EditCommand.js';
-import type { SvgDocument } from '../../src/domain/model/SvgDocument.js';
+import { EditorSession } from '@svgframe/core';
+import { CommandDispatcher } from '@svgframe/core';
+import { TextDocumentDisplay } from '@svgframe/core';
+import { Repl } from '@svgframe/host';
+import { EditCommand } from '@svgframe/core';
+import type { SvgDocument } from '@svgframe/core';
 const setup = () => {
- const session=new EditorSession(); const repl=new Repl(new CommandDispatcher(new ShapeFactory(),new TextDocumentDisplay()),session);
+ const session=createSession(); const repl=new Repl(createDispatcher(),session);
  const run=(line:string) => { const result=repl.evaluate(line)!;assert.doesNotMatch(result,/^error:/,line);return result; };
  run('init');return {session,repl,run,snapshot:()=>JSON.stringify([session.document().width,session.document().height,session.document().tree()])};
 };

@@ -1,3 +1,5 @@
+> 当前 CLI 结构已在 Phase 2 拆分为 core/builtins/host；本文前面的 Phase 1 源码路径与原图保留作阶段历史。最新实际接口、依赖和验证见文末阶段2记录及 [CLI架构](phase2/architecture.md)。VSCode部分保持完整。
+
 # Lab1 Phase 1 项目文档
 
 本项目实现 TypeScript 面向对象的 CLI SVG 编辑器。当前完成领域模型、基础 CLI 和编辑历史（create/move/scale/set/delete/undo/redo）；结构编辑、SVG 文件 IO 与 canvas 命令均已接入；已完成本阶段功能综合验收，最终交付按本次检查后的 main 提交与 final 标签进行。所有工程产物位于 EIE50009_lab1 内，需求和验收矩阵见 [requirements.md](requirements.md)。
@@ -286,7 +288,7 @@ DocumentSymbolAdapter 将专用源节点和源码偏移适配成 VSCode Document
 
 ### 2026-11-16：VSCode A.1/A.2 功能验收
 
-扩展测试 12 项、真实宿主三套场景、原 CLI 45 项回归均通过。真实文档符号查询覆盖未保存增量增删/改 ID、多行与 UTF-16 定位、五种 XML 错误逐个修复、连续版本及非 SVG 隔离；文件标记宿主测试同时复跑。补上 DocumentSymbolProvider 范围适配后的取消/版本复核，并用故障注入验证解析/适配期间异常和状态变化不会逃逸或发布过时结果。新增 test:host 入口，等待新报告而非仅检查启动器成功。
+扩展测试 14 项、真实宿主三套场景、原 CLI 45 项回归均通过。真实文档符号查询覆盖未保存增量增删/改 ID、多行与 UTF-16 定位、五种 XML 错误逐个修复、连续版本及非 SVG 隔离；文件标记宿主测试同时复跑。补上 DocumentSymbolProvider 范围适配后的取消/版本复核，并用故障注入验证解析/适配期间异常和状态变化不会逃逸或发布过时结果。新增 test:host 入口，等待新报告而非仅检查启动器成功。
 
 逐项结果和证据在 [A.1/A.2 验收矩阵](vscode/acceptance.md)。本轮遵循不用 GUI 自动化的偏好，未声称像素显示、鼠标点击或 UI 自动刷新延迟已目视检查；A.3 截图仍待后续。CLI 与 final 不变，本轮只创建普通本地提交。
 
@@ -375,3 +377,44 @@ note bottom of H : Same activation transaction for code/config
 metrics 口径及脚本设计在 [采集计划](phase2/metrics-plan.md)，尚未实现采集工具或手填数字；计划从 Git 历史按 core/assembly/plugins 分组，VSCode 单列，排除依赖/产物。未来没有 p2 时只比较 final→候选提交，不虚构 p2 结果。
 
 用户在本轮中发送后续重构指令后又明确“先完成第一阶段”，已遵循最新要求，没有开始生产代码重构。VSCode 部分、CLI 源码及 final 均不改，普通本地提交，不推送、不创建 p2。后续按新方案先落实框架与失败边界，再接入正式插件及 A/B 独立差异证明。
+
+## Phase 2 CLI：阶段 2 注册式内核实现（2026-11-30）
+
+本轮按阶段1方案迁移生产代码到三个独立TypeScript workspace。内核仅依赖公开领域抽象和扩展契约，六具体图形及19条命令位于builtins，由host/Runtime组合注册；旧启动路径保留薄转发。命令名、参数prepare和help来自同一有序注册项。领域业务仍在图形、容器、文档及具体Command类中，未集中到分发函数。
+
+四扩展点、公开能力、真实调用位置、契约失败和阶段1草案细化见 [实际架构表](phase2/architecture.md)。事务覆盖整条命令和候选多部件编辑，失败恢复文档、历史、路径及待发事件。结构校验拿只读快照，通用validateStructure/canUngroup/kind支持未来复合类型；无box分支。树行装饰按注册顺序，事件在整体成功后通知，观察者故障按ADR-006停用并附诊断。保留Command、Composite、Memento、字段封装和一类一文件。
+
+实际依赖图：[stage2.puml](phase2/diagrams/stage2.puml)。阶段1的before/after图分别是旧依赖与完整目标，不把尚未实现的loader画成已交付。
+
+```plantuml
+@startuml
+package "core public contracts" as API
+package "core domain\nShape / ContainerShape / SvgDocument" as D
+package "core runtime\nregistries / transactions / history / events" as R
+package "core codec / render" as V
+package "builtins\n6 providers + 19 prepared commands" as B
+package "host Runtime / Main / Repl / Node IO" as H
+package "legacy Main shim" as S
+R --> API
+R --> D
+D --> API : service / sink contracts
+V --> API
+V --> D
+B --> API : only package public entry
+H --> API : exported composition APIs
+H --> B : register defaults
+S --> H
+note bottom of R : No imports from builtins / host / plugins
+note bottom of H : Dynamic loader and formal optional plugins remain future work
+@enduml
+```
+
+### 本阶段一致性自查与质量保证
+
+实际AST审计扫描src转发和三个包全部生产文件，检查类名/文件名、字段及参数字段访问级别、包导入边界、唯一exports入口与switch禁令。core/builtins不启用Node全局类型；XML解析保留saxes。普通容器的创建由注入端口提供，SvgDocument不依赖Group。类型分派只在注册表和SVG根/元数据读回处，树渲染只遍历通用ShapeView。
+
+原45项回归保留断言、迁移导入；新增14项框架/基线/生命周期测试，CLI合计59项，加2项metrics测试。三份冻结会话stdout/stderr及保存SVG全部逐字节一致。clean npm ci、npm test、npm run check的真实日志和复现入口见 [阶段2报告](phase2/stage2-report.md)。没有重复运行VSCode宿主，不把此前截图/测试当作本轮新证据。
+
+实际发现并修正：初次编译发现可选属性的undefined与严格类型不匹配；拆分后移除调度器残留的具体实现导入；补上“编辑成功后命令再抛错”的外层事务与延迟通知；将结构校验的可变文档参数改成只读快照；基线测试显式创建隔离目录，避免干净检出依赖本机临时目录；拒绝返回原对象或退化类的克隆、恢复tag不一致。上述过程由源码、测试及本地日志支持，没有虚构GUI或正式插件观察。
+
+metrics工具从Git已提交树读取源码，职责表显式覆盖旧/新路径，按core/assembly/plugins及独立vscode生成文件清单、LOC、每函数圈复杂度和增量；先代码提交再指标提交，不伪造自引用目标哈希。正式插件、动态加载器、dirty状态机和双装配接入证明留待后续。遵守本轮不推送、不创建标签，final和VSCode文件不改。

@@ -1,15 +1,15 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { SvgDocument } from '../../src/domain/model/SvgDocument.js';
-import { Rectangle } from '../../src/domain/model/Rectangle.js';
-import { Circle } from '../../src/domain/model/Circle.js';
-import { Ellipse } from '../../src/domain/model/Ellipse.js';
-import { Line } from '../../src/domain/model/Line.js';
-import { TextShape } from '../../src/domain/model/TextShape.js';
-import { Group } from '../../src/domain/model/Group.js';
-import { Canvas } from '../../src/domain/model/Canvas.js';
-import { DocumentMemento } from '../../src/domain/model/DocumentMemento.js';
-import type { Shape } from '../../src/domain/model/Shape.js';
+import { SvgDocument } from '@svgframe/core';
+import { Rectangle } from '@svgframe/builtins';
+import { Circle } from '@svgframe/builtins';
+import { Ellipse } from '@svgframe/builtins';
+import { Line } from '@svgframe/builtins';
+import { TextShape } from '@svgframe/builtins';
+import { Group } from '@svgframe/builtins';
+import { Canvas } from '@svgframe/core';
+import { DocumentMemento } from '@svgframe/core';
+import type { Shape } from '@svgframe/core';
 const snapshot = (d: SvgDocument) => JSON.stringify([d.width, d.height, d.tree()]);
 
 test('canvas dimension validation is atomic', () => {

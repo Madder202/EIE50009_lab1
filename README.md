@@ -102,3 +102,11 @@ read 对缺失或空 ID 自动分配标签名加序号，先预留所有显式 I
 - [第 6.1 节版本 A flowchart.svg](examples/acceptance/flowchart.svg) / [PNG 预览](doc/acceptance/flowchart.png)
 
 测试会重新生成案例日志与预览；字体差异可能导致不同系统的 PNG 不完全相同。SVG 可直接在浏览器打开。
+
+## CLI 注册式架构（Phase 2 阶段 2）
+
+在项目根运行 `npm ci`、`npm test`、`npm run cli`。workspaces 会链接并依次编译 core、builtins、host；不需要分别安装三个包。VSCode 扩展仍按其独立 README 安装和启动。
+
+当前 CLI 默认只注册六种图形和19条原命令，未加载正式 box/stats/dir 或标签插件，输入 stats/dir 会报 unknown command。体验命令及SVG预览步骤继续适用。实现职责、公开接口、事务及后续范围见 [架构](doc/phase2/architecture.md)，真实测试与首次历史指标见 [阶段2记录](doc/phase2/stage2-report.md)。
+
+复验：`python scripts/phase2/verify-stage2.py .phase2-work/my-stage2-check`；该脚本从 `npm ci` 开始，保存原始测试和类型检查日志，已有输出目录会拒绝覆盖。`npm test` 包括原45项回归、扩展契约和逐字节基线比较，以及metrics工具测试。

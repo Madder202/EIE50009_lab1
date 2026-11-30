@@ -1,15 +1,15 @@
+import { createShapes, createCodec, createSession, createDispatcher } from '@svgframe/host';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { spawnSync } from 'node:child_process';
-import { EditorSession } from '../../src/application/EditorSession.js';
-import { CommandDispatcher } from '../../src/application/CommandDispatcher.js';
-import { ShapeFactory } from '../../src/domain/factory/ShapeFactory.js';
-import { TextDocumentDisplay } from '../../src/presentation/TextDocumentDisplay.js';
-import { CommandLineParser } from '../../src/presentation/CommandLineParser.js';
-import { Repl } from '../../src/presentation/Repl.js';
+import { EditorSession } from '@svgframe/core';
+import { CommandDispatcher } from '@svgframe/core';
+import { TextDocumentDisplay } from '@svgframe/core';
+import { CommandLineParser } from '@svgframe/core';
+import { Repl } from '@svgframe/host';
 const setup = () => {
- const session = new EditorSession();
- return { session, repl: new Repl(new CommandDispatcher(new ShapeFactory(),new TextDocumentDisplay()),session) };
+ const session = createSession();
+ return { session, repl: new Repl(createDispatcher(),session) };
 };
 test('quoted text, escapes, ordinary Windows slashes and colors survive tokenization',()=>{
  const p=new CommandLineParser();

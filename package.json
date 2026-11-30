@@ -4,10 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "check": "tsc -p tsconfig.json --noEmit",
-    "test": "npm run build && node --test dist/tests/domain/*.test.js dist/tests/integration/*.test.js",
-    "cli": "npm run build --silent && node dist/src/bootstrap/Main.js"
+    "build": "npm run build --workspace @svgframe/core && npm run build --workspace @svgframe/builtins && npm run build --workspace @svgframe/host && tsc -p tsconfig.json",
+    "check": "npm run build && tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test dist/tests/domain/*.test.js dist/tests/integration/*.test.js && node --test scripts/phase2/metrics.test.mjs",
+    "cli": "npm run build --silent && node dist/src/bootstrap/Main.js",
+    "metrics": "node scripts/phase2/metrics.mjs"
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",
@@ -16,5 +17,8 @@
   },
   "dependencies": {
     "saxes": "^6.0.0"
-  }
+  },
+  "workspaces": [
+    "packages/*"
+  ]
 }

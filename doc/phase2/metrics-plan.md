@@ -1,4 +1,4 @@
-# metrics 采集工具计划（未实现）
+# metrics 采集工具口径（阶段 2 已实现）
 
 目标脚本 scripts/phase2/metrics.mjs，通过本地 TypeScript AST 分析 git show 得到的源码。拟运行：node scripts/phase2/metrics.mjs --base final --target <commit> --out docs/metrics/<commit>。target 先解析 commit；没有 p2 时不打印 final→p2。脚本/版本/完整输入哈希一并写入报告，不从工作树临时文件读生产代码。
 
@@ -19,3 +19,14 @@ Phase 1 分类：src/bootstrap 与 src/infrastructure/NodeDocumentStore 属 asse
 ## 工具验收
 
 固定 fixture 验证分支计数、嵌套函数不重复、接口零复杂度、末尾换行 LOC；固定历史 commit 重跑除生成时间外数据一致。目录/文件缺失、无匹配范围或职责未覆盖必须失败。最终 p2 先创建明确候选代码/文档提交，报告据该候选生成后再提交指标；要对实际 p2 重新核算，用可重现脚本比较生产代码哈希（报告本身不计生产指标）并说明报告提交与候选间无运行代码差异，避免自引用哈希伪造。
+
+## 阶段2落地
+
+工具 `scripts/phase2/metrics.mjs`，职责清单 `scripts/phase2/file-responsibilities.json`，fixture 测试 `scripts/phase2/metrics.test.mjs`。先提交实现，再用其提交哈希生成 docs/metrics/stage2，最后独立提交指标与结果，避免自引用哈希。产物包含两个完整提交、脚本/职责清单哈希、全部受跟踪文件类别/排除原因、每个生产文件SHA256/职责/LOC、每函数CC及分组增量；无生成时间，固定输入可逐字节重现。
+
+```powershell
+npm run metrics -- --base final --target <已提交的代码哈希> --out docs/metrics/stage2
+node --test scripts/phase2/metrics.test.mjs
+```
+
+脚本通过 git ls-tree/git show 读取已提交源代码；目标提交中的职责表必须覆盖两端所有生产文件。未知源码路径或缺职责直接失败。VSCode单列，测试/工具/文档/构建配置不计CLI生产LOC。旧 Repl 在Phase1统一口径归core，新版移至host归assembly；薄Main入口保持assembly，旧ShapeFactory/Dispatcher的硬编码装配债务在报告说明。新核心增加注册、事件、事务和契约，格式展开也改变LOC，解释增量时不可隐瞒。

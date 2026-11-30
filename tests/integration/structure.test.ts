@@ -1,12 +1,12 @@
+import { createShapes, createCodec, createSession, createDispatcher } from '@svgframe/host';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { EditorSession } from '../../src/application/EditorSession.js';
-import { CommandDispatcher } from '../../src/application/CommandDispatcher.js';
-import { ShapeFactory } from '../../src/domain/factory/ShapeFactory.js';
-import { TextDocumentDisplay } from '../../src/presentation/TextDocumentDisplay.js';
-import { Repl } from '../../src/presentation/Repl.js';
+import { EditorSession } from '@svgframe/core';
+import { CommandDispatcher } from '@svgframe/core';
+import { TextDocumentDisplay } from '@svgframe/core';
+import { Repl } from '@svgframe/host';
 const setup = (lines: readonly string[]) => {
- const session=new EditorSession();const repl=new Repl(new CommandDispatcher(new ShapeFactory(),new TextDocumentDisplay()),session);
+ const session=createSession();const repl=new Repl(createDispatcher(),session);
  const run=(line:string)=>{const output=repl.evaluate(line)!;assert.doesNotMatch(output,/^error:/,line);return output;};
  run('init');lines.forEach(run);
  const snapshot=()=>JSON.stringify([session.document().width,session.document().height,session.document().tree()]);

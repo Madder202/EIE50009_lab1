@@ -1,16 +1,15 @@
+import { createShapes, createCodec, createSession, createDispatcher } from '@svgframe/host';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { Resvg } from '@resvg/resvg-js';
-import { SvgCodec } from '../../src/infrastructure/SvgCodec.js';
-import { EditorSession } from '../../src/application/EditorSession.js';
-import { CommandDispatcher } from '../../src/application/CommandDispatcher.js';
-import { ShapeFactory } from '../../src/domain/factory/ShapeFactory.js';
-import { TextDocumentDisplay } from '../../src/presentation/TextDocumentDisplay.js';
-import { Repl } from '../../src/presentation/Repl.js';
-const setup=()=>{const session=new EditorSession();const repl=new Repl(new CommandDispatcher(new ShapeFactory(),new TextDocumentDisplay()),session);return {session,repl};};
+import { EditorSession } from '@svgframe/core';
+import { CommandDispatcher } from '@svgframe/core';
+import { TextDocumentDisplay } from '@svgframe/core';
+import { Repl } from '@svgframe/host';
+const setup=()=>{const session=createSession();const repl=new Repl(createDispatcher(),session);return {session,repl};};
 test('original sections 6 and 6.1 A replay through actual CLI with semantic assertions',()=>{
  const cwd=resolve('examples/acceptance');mkdirSync('doc/acceptance',{recursive:true});
  for(const name of ['section6','section6_1a']){
@@ -24,7 +23,7 @@ test('original sections 6 and 6.1 A replay through actual CLI with semantic asse
    assert.match(result.stdout,/saved to demo.svg \(5 elements\)/);assert.match(result.stdout,/warning: assigned id rect1 to unnamed <rect>/);assert.match(result.stdout,/read other.svg \(7 elements\)/);
   }else assert.match(result.stdout,/saved to flowchart.svg \(8 elements\)/);
  }
- const codec=new SvgCodec();const demo=codec.decode(readFileSync(resolve(cwd,'demo.svg'),'utf8')).document;
+ const codec=createCodec();const demo=codec.decode(readFileSync(resolve(cwd,'demo.svg'),'utf8')).document;
  assert.equal(demo.describe('c1').attributes.cx,'130');assert.equal(demo.describe('title').text,'My Diagram');assert.equal(demo.parentId('box'),'markers');assert.deepEqual(demo.describe('markers').children.map(c=>c.id),['c1','box']);
  const flow=codec.decode(readFileSync(resolve(cwd,'flowchart.svg'),'utf8')).document;
  assert.equal(flow.describe('process').attributes.y,'100');assert.equal(flow.describe('process-label').attributes.y,'135');assert.equal(flow.describe('process-label').text,'处理数据 v2');assert.equal(flow.size,8);

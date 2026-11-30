@@ -1,0 +1,20 @@
+@startuml
+package "core public contracts" as API
+package "core domain\nShape / ContainerShape / SvgDocument" as D
+package "core runtime\nregistries / transactions / history / events" as R
+package "core codec / render" as V
+package "builtins\n6 providers + 19 prepared commands" as B
+package "host Runtime / Main / Repl / Node IO" as H
+package "legacy Main shim" as S
+R --> API
+R --> D
+D --> API : service / sink contracts
+V --> API
+V --> D
+B --> API : only package public entry
+H --> API : exported composition APIs
+H --> B : register defaults
+S --> H
+note bottom of R : No imports from builtins / host / plugins
+note bottom of H : Dynamic loader and formal optional plugins remain future work
+@enduml

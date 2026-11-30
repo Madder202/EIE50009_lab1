@@ -1,24 +1,23 @@
+import { createShapes, createCodec, createSession, createDispatcher } from '@svgframe/host';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { mkdtempSync, readFileSync, writeFileSync, readdirSync, rmSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { SvgCodec } from '../../src/infrastructure/SvgCodec.js';
-import { NodeDocumentStore } from '../../src/infrastructure/NodeDocumentStore.js';
-import { EditorSession } from '../../src/application/EditorSession.js';
-import { CommandDispatcher } from '../../src/application/CommandDispatcher.js';
-import { ShapeFactory } from '../../src/domain/factory/ShapeFactory.js';
-import { TextDocumentDisplay } from '../../src/presentation/TextDocumentDisplay.js';
-import { Repl } from '../../src/presentation/Repl.js';
+import { NodeDocumentStore } from '@svgframe/host';
+import { EditorSession } from '@svgframe/core';
+import { CommandDispatcher } from '@svgframe/core';
+import { TextDocumentDisplay } from '@svgframe/core';
+import { Repl } from '@svgframe/host';
 const svg=(body:string,extra='')=>`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" ${extra}>${body}</svg>`;
 const setup=()=>{
- const session=new EditorSession(new NodeDocumentStore(),new SvgCodec());
- const repl=new Repl(new CommandDispatcher(new ShapeFactory(),new TextDocumentDisplay()),session);
+ const session=createSession(new NodeDocumentStore());
+ const repl=new Repl(createDispatcher(),session);
  const run=(line:string)=>{const result=repl.evaluate(line)!;assert.doesNotMatch(result,/^error:/,line);return result;};
  const snap=()=>JSON.stringify([session.document().width,session.document().height,session.document().tree()]);
  return {session,repl,run,snap};
 };
 test('auto IDs reserve future explicit IDs, report warnings and count groups',()=>{
- const codec=new SvgCodec();const {document,warnings}=codec.decode(svg('<rect/><g><rect/><text>中文 &amp; test</text></g><rect id="rect1"/><g id="g1"/>'));
+ const codec=createCodec();const {document,warnings}=codec.decode(svg('<rect/><g><rect/><text>中文 &amp; test</text></g><rect id="rect1"/><g id="g1"/>'));
  assert.deepEqual(warnings,['warning: assigned id rect2 to unnamed <rect>','warning: assigned id g2 to unnamed <g>','warning: assigned id rect3 to unnamed <rect>','warning: assigned id text1 to unnamed <text>']);
  assert.equal(document.size,6);assert.equal(document.parentId('rect3'),'g2');assert.equal(document.describe('text1').text,'中文 & test');
  assert.throws(()=>codec.decode(svg('<rect id="x"/><circle id="x"/>')),/id already exists: x/);
@@ -29,14 +28,14 @@ test('codec roundtrip preserves all six types, ordering, styles, text and whites
  const document=session.document();
  document.setAttribute('t','text',' \t<&>"\'中文😀\r\n ');
  document.setAttribute('r','fill','a&"<>\t\n');
- const codec=new SvgCodec(),source=codec.encode(document);
+ const codec=createCodec(),source=codec.encode(document);
  assert.match(source,/&amp;/);assert.match(source,/&lt;/);assert.match(source,/&quot;/);assert.match(source,/&#13;/);
  const decoded=codec.decode(source);assert.deepEqual(decoded.document.tree(),document.tree());assert.deepEqual(decoded.warnings,[]);
  assert.equal(decoded.document.width,400);assert.equal(decoded.document.height,300);
  assert.equal(decoded.document.parentId('t'),'g');
 });
 test('malformed or unsupported SVG is rejected instead of silently dropping data',()=>{
- const codec=new SvgCodec();
+ const codec=createCodec();
  for(const source of [svg('<rect transform="translate(1,2)"/>'),svg('<path/>'),svg('<text font-size="12">x</text>'),svg('<text><g/></text>'),svg('<g xmlns="wrong"/>'),svg('<rect width="10px"/>'),svg('<rect/>','viewBox="1 0 400 300"'),svg('<g>'),svg('<rect id="a" id="b"/>'),'<!DOCTYPE svg>'+svg(''),svg('<svg/>'),svg('<text text="not-content"/>'),svg('<rect/>')+svg('')])assert.throws(()=>codec.decode(source),source);
  assert.equal(codec.decode(svg('<!-- comment --><text id="t"><![CDATA[<&中文]]></text>')).document.describe('t').text,'<&中文');
 });
@@ -48,8 +47,8 @@ test('save read roundtrip with spaced path, default read path and explicit save 
   run(`save "${path}"`);assert.equal(repl.evaluate('undo'),'error: undo not allowed after io command');
   assert.equal(repl.evaluate('save'),'error: no default path. use save <file.svg>');
   run(`read "${path}"`);assert.equal(snap(),before);run('move r 1 0');run(`save "${other}"`);run('move r 1 0');run('save');
-  assert.equal(new SvgCodec().decode(readFileSync(path,'utf8')).document.describe('r').attributes.x,'3');
-  assert.equal(new SvgCodec().decode(readFileSync(other,'utf8')).document.describe('r').attributes.x,'2');
+  assert.equal(createCodec().decode(readFileSync(path,'utf8')).document.describe('r').attributes.x,'3');
+  assert.equal(createCodec().decode(readFileSync(other,'utf8')).document.describe('r').attributes.x,'2');
   assert.equal(session.document().parentId('r'),'g');run('init');assert.equal(repl.evaluate('save'),'error: no default path. use save <file.svg>');
  } finally {rmSync(dir,{recursive:true,force:true});}
 });
@@ -63,7 +62,7 @@ test('read/write failures preserve full state, default path and redo; no warning
   assert.match(repl.evaluate(`read "${bad}"`)!,/^error: invalid SVG:/);assert.doesNotMatch(repl.evaluate(`read "${bad}"`)!,/warning:/);
   assert.equal(repl.evaluate(`save "${blocked}"`),'error: cannot write file: '+blocked);
   assert.equal(snap(),before);assert.deepEqual(readdirSync(dir).sort(),['bad.svg','directory','valid.svg']);
-  run('redo');assert.equal(snap(),after);run('save');assert.equal(new SvgCodec().decode(readFileSync(valid,'utf8')).document.describe('r').attributes.x,'3');
+  run('redo');assert.equal(snap(),after);run('save');assert.equal(createCodec().decode(readFileSync(valid,'utf8')).document.describe('r').attributes.x,'3');
  } finally {rmSync(dir,{recursive:true,force:true});}
 });
 test('canvas query preserves redo while successful resize sets barrier; failures preserve history',()=>{
