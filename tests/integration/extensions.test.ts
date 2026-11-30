@@ -12,7 +12,8 @@ import { SampleProvider } from '../fixtures/SampleProvider.js';
 import { SampleDecorator } from '../fixtures/SampleDecorator.js';
 import { GuardedCluster } from '../fixtures/GuardedCluster.js';
 const setup=(activate?:(context:RegistrationContext)=>void)=>{
- const runtime=new Runtime(undefined,'fixed-cwd',activate),repl=new Repl(runtime.dispatcher,runtime.session);
+ const runtime=new Runtime(undefined,'fixed-cwd'),repl=new Repl(runtime.dispatcher,runtime.session);
+ if(activate)runtime.registry.stage(activate);
  const run=(line:string)=>{const result=repl.evaluate(line)!;assert.doesNotMatch(result,/^error:/,line);return result;};
  const state=()=>JSON.stringify([runtime.session.document().width,runtime.session.document().height,runtime.session.document().tree()]);
  return {runtime,repl,run,state};
@@ -130,7 +131,7 @@ test('a command throwing after a successful edit rolls back document, both stack
 
 test('read/save lifecycle follows successful IO only and preserves barriers after failed IO',()=>{
  const store=new MemoryStore(),events:DocumentEvent[]=[];
- const runtime=new Runtime(store,'.',ctx=>ctx.decorator(new SampleDecorator('record',()=>undefined,event=>{events.push(event);})));
+ const runtime=new Runtime(store,'.');runtime.registry.stage(ctx=>ctx.decorator(new SampleDecorator('record',()=>undefined,event=>{events.push(event);})));
  const repl=new Repl(runtime.dispatcher,runtime.session);
  const run=(line:string)=>{const text=repl.evaluate(line)!;assert.doesNotMatch(text,/^error:/);return text;};
  run('init');run('create circle c 1 2 3');run('save file.svg');run('move c 1 2');run('read file.svg');

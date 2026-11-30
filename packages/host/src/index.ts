@@ -16,3 +16,10 @@ export function createSession(store?: DocumentStore) {
 export function createDispatcher() {
     return new Runtime().dispatcher;
 }
+export { PluginManager } from './PluginManager.js';
+export { CodePlugin } from './CodePlugin.js';
+export { CodeAssembly } from './CodeAssembly.js';
+export { ConfigAssembly } from './ConfigAssembly.js';
+export { PluginConfig } from './PluginConfig.js';
+export { PluginResolver } from './PluginResolver.js';
+export { FrozenOptions } from './FrozenOptions.js';

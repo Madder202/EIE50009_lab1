@@ -13,7 +13,8 @@
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
+    "@svgframe/builtins": "0.2.0",
     "@svgframe/core": "0.2.0",
-    "@svgframe/builtins": "0.2.0"
+    "import-meta-resolve": "4.2.0"
   }
 }

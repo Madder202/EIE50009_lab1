@@ -39,3 +39,6 @@ export { AttributeRouter } from '../runtime/AttributeRouter.js';
 export { DocumentEvents } from '../runtime/DocumentEvents.js';
 export { CommandContext } from '../runtime/CommandContext.js';
 export { DocumentReadContext } from '../domain/DocumentReadContext.js';
+export type { JsonValue } from './JsonValue.js';
+export type { PluginActivationContext } from './PluginActivationContext.js';
+export type { Plugin, PluginDefinition } from './Plugin.js';

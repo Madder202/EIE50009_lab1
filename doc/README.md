@@ -420,3 +420,48 @@ note bottom of H : Dynamic loader and formal optional plugins remain future work
 metrics工具从Git已提交树读取源码，职责表显式覆盖旧/新路径，按core/assembly/plugins及独立vscode生成文件清单、LOC、每函数圈复杂度和增量；先代码提交再指标提交，不伪造自引用目标哈希。正式插件、动态加载器、dirty状态机和双装配接入证明留待后续。遵守本轮不推送、不创建标签，final和VSCode文件不改。
 
 首次实际指标已从final到d9d48c9生成：[历史指标报告](../docs/metrics/stage2/README.md)。五个报告文件重复生成逐字节一致；指标修正/报告提交没有改变056ad8f的CLI生产源码。VSCode单列增量来自此前阶段，非本轮修改。
+
+## Phase2 CLI 阶段3：共同插件装配与加载器（2026-11-30）
+
+本轮只完成装配/加载通用能力，未接入正式业务插件。Main选择代码或配置方式，CodeAssembly与ConfigAssembly最终都调用PluginManager.activate：真实package.json → 冻结options → registry.stage暂存 → 同步实例激活 → 四类contributes对账 → 整体发布。任何当前插件失败丢弃其所有暂存，保留之前成功插件并继续；原文四条加载错误及duplicate、invalid config文本均有实际断言。
+
+详细配置、默认发现、路径/ESM包名解析、options契约、具体调用位置和诊断表见 [装配文档](phase2/assembly.md)，ADR-004更新为已验证，新增 [ADR-007](phase2/adr/007-module-resolution.md)。入口先解析后求值，内部依赖的ERR_MODULE_NOT_FOUND不会误报顶层plugin not found。加载器位于host，无业务插件导入、名称映射或分支；只增加core公开Plugin/Context/JSON协议，未修改内核运行逻辑。移除Runtime旧裸activate回调，代码方式不能用该旧入口绕过清单。
+
+实际依赖图：
+
+```plantuml
+@startuml
+package "core public SDK" as SDK
+package "core registry / domain / runtime" as CORE
+package "builtins (6 + 19)" as BUILTINS
+package "host Main / Runtime" as MAIN
+package "host CodeAssembly" as A
+package "host ConfigAssembly / PluginConfig" as B
+package "host PluginLoader / PluginResolver" as L
+package "host PluginManager / PluginManifest / ContributionSet" as M
+package "external plugin module" as P
+MAIN --> BUILTINS : register defaults
+MAIN --> A : code entries
+MAIN --> B : config entries
+A --> M : actual package.json + definition
+B --> L : ordered enabled entries
+L ..> P : generic resolved import
+L --> M : actual package.json + default
+M --> SDK
+M --> CORE : same registry.stage
+P --> SDK
+BUILTINS --> SDK
+note bottom of CORE : No dependency on host or concrete plugins
+note bottom of M : Compare four sets before publishing; rollback current plugin only
+@enduml
+```
+
+### 阶段3真实过程与质量保证
+
+独立测试包tests/plugins/sample只用core公开接口，提供四扩展点；原生ESM文件便于测试真实Node加载，每类单文件。standalone注册替身测试不依赖host/builtins，另有TypedPlugin检查代码装配的TS类型。A/B真实进程使用同一实现、顺序、options、输入和cwd，原始stdout/stderr与保存SVG逐字节一致，证据位于 [assembly](phase2/verification/stage3/assembly/manifest.json)，日志放在cwd之外。
+
+实际修正：最初故障fixture换行转义使模块先发生SyntaxError，已修为真正activate/求值抛错并断言单行reason；不再错误要求属性处理器出现在命令help中，改断言其修改结果。解析实现补上相对目录的ESM self-reference，覆盖只有import exports而无main的包，避免仅依赖require解析。Promise default/activate/延迟注册均捕获拒绝，不残留未处理异常。四类别重复与当前四集合回滚、插件名只成功后占用均有测试。
+
+从干净npm ci开始，最终71项CLI/框架、2项metrics工具、1项独立插件测试全部通过，npm run check通过；原45项及三份冻结final原始字节比较继续通过。真实完整日志在 [clean验证](phase2/verification/stage3/clean/manifest.json)。AST结构审计继续检查所有生产类字段/参数字段封装、一类一文件、唯一exports、跨包依赖和switch限制；实际源码人工检查确认通用解析分支只依据路径/模块协议/清单类别，没有具体插件名。
+
+本轮未再操作VSCode或取新截图；此前CLI/VSCode文档和final不变。正式box/stats/dir/dirty标签及其A/B接入提交判据仍待后续。metrics在代码提交后按确定Git版本采集，再单独提交报告，不创建p2，不推送。

@@ -110,3 +110,9 @@ read 对缺失或空 ID 自动分配标签名加序号，先预留所有显式 I
 当前 CLI 默认只注册六种图形和19条原命令，未加载正式 box/stats/dir 或标签插件，输入 stats/dir 会报 unknown command。体验命令及SVG预览步骤继续适用。实现职责、公开接口、事务及后续范围见 [架构](doc/phase2/architecture.md)，真实测试与首次历史指标见 [阶段2记录](doc/phase2/stage2-report.md)。
 
 复验：`python scripts/phase2/verify-stage2.py .phase2-work/my-stage2-check`；该脚本从 `npm ci` 开始，保存原始测试和类型检查日志，已有输出目录会拒绝覆盖。`npm test` 包括原45项回归、扩展契约和逐字节基线比较，以及metrics工具测试。
+
+## CLI 插件装配（阶段3）
+
+`npm run cli`默认读cwd下可选的plugins.config.json，当前提交为空集合；也可`npm run cli -- --config <文件>`。无配置仍是六图形/19命令。代码和配置装配共用清单核验及回滚；详细格式、代码入口和测试插件体验见 [装配说明](doc/phase2/assembly.md)。
+
+验证仍为`npm test`和`npm run check`，包含独立测试插件。代码装配演示可运行`node tests/plugins/code-entry.mjs`（先构建）；该演示只加载fixture，不含正式业务插件。再次保存A/B真实输出：`node scripts/phase2/capture-assembly-evidence.mjs .phase2-work/my-assembly-evidence`。

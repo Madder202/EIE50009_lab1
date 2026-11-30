@@ -1,0 +1,43 @@
+{
+  "source": "two actual Node CLI processes; same cwd, input, plugin package, options and registration order",
+  "equal": [
+    "stdout",
+    "stderr",
+    "svg"
+  ],
+  "normalization": "none; raw Buffer comparison",
+  "files": {
+    "assembly-input.txt": {
+      "bytes": 177,
+      "sha256": "398e7dbba8631f15e553314965acc622ba39acccef2bd998cf36a9597a6856ae"
+    },
+    "assembly-config.json": {
+      "bytes": 171,
+      "sha256": "e30475ed3d61be737d2c5f858f71bf3a8ec0657db78aa81637e2229d7a0d95b4"
+    },
+    "assembly-A.stdout.log": {
+      "bytes": 1330,
+      "sha256": "f53a1cc4873012a71eead15462e5985a86fcaf80804e2ea982c03871f5bbbf14"
+    },
+    "assembly-A.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "assembly-A.svg": {
+      "bytes": 195,
+      "sha256": "1738bff1cab2ba1af8c3a6e9c96da7d3fd3c140985fd9aaf706c3c31e91314d4"
+    },
+    "assembly-B.stdout.log": {
+      "bytes": 1330,
+      "sha256": "f53a1cc4873012a71eead15462e5985a86fcaf80804e2ea982c03871f5bbbf14"
+    },
+    "assembly-B.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "assembly-B.svg": {
+      "bytes": 195,
+      "sha256": "1738bff1cab2ba1af8c3a6e9c96da7d3fd3c140985fd9aaf706c3c31e91314d4"
+    }
+  }
+}

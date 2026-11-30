@@ -1,5 +1,5 @@
 import { ExtensionRegistry, ShapeRegistry, AttributeRouter, DocumentEvents, SvgCodec, TextDocumentDisplay, CommandDispatcher, EditorSession, ContainerShape } from '@svgframe/core';
-import type { SvgDocument, DocumentStore, DocumentServices, RegistrationContext } from '@svgframe/core';
+import type { SvgDocument, DocumentStore, DocumentServices } from '@svgframe/core';
 import { BuiltinShapes, BuiltinCommands } from '@svgframe/builtins';
 /** The only composition root; optional registrations use exactly the public contracts. */
 export class Runtime {
@@ -10,7 +10,7 @@ export class Runtime {
     readonly #codec: SvgCodec;
     readonly #dispatcher: CommandDispatcher;
     readonly #session: EditorSession;
-    constructor(store?: DocumentStore, cwd = '.', activate?: (context: RegistrationContext) => void) {
+    constructor(store?: DocumentStore, cwd = '.') {
         const services: DocumentServices = Object.freeze({
             createGroup: (id: string) => {
                 const shape = this.#shapes.create('g', id, []);
@@ -28,9 +28,6 @@ export class Runtime {
             BuiltinShapes.register(context);
             BuiltinCommands.register(context, this.#shapes, display, () => this.#dispatcher.help());
         });
-        if (activate) {
-            this.#registry.stage(activate);
-        }
         this.#session = new EditorSession(store, this.#codec, services, this.#events);
     }
     get registry(): ExtensionRegistry {

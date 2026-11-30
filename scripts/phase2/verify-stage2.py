@@ -1,4 +1,4 @@
-"""Run stage-2 clean install, tests and typecheck; capture real raw logs inside repo.
+"""Run CLI clean install, tests and typecheck; capture real raw logs inside repo.
 Usage: python scripts/phase2/verify-stage2.py <new-output-directory>
 Refuses to overwrite prior evidence. This does not install/retest VSCode.
 """
@@ -15,6 +15,9 @@ inputs={}
 for folder in ['src','packages','tests','scripts/phase2']:
     for path in sorted((ROOT/folder).rglob('*')):
         if path.is_file() and not any(part in ['dist','node_modules','__pycache__'] for part in path.parts):inputs[path.relative_to(ROOT).as_posix()]=hashlib.sha256(path.read_bytes()).hexdigest()
+for name in ['package.json','package-lock.json','tsconfig.json','plugins.config.json','.gitattributes']:
+    path=ROOT/name
+    if path.exists():inputs[name]=hashlib.sha256(path.read_bytes()).hexdigest()
 steps=[]
 for label,command in [('install','npm ci --no-audit --no-fund'),('tests','npm test'),('typecheck','npm run check')]:
     result=subprocess.run(['powershell','-NoProfile','-Command',command+'; exit $LASTEXITCODE'],cwd=ROOT,env=env,capture_output=True)

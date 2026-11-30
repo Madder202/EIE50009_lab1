@@ -1,0 +1,13 @@
+fixture-echo "中文会话"
+init 320 240
+create g group
+create fixture-dot point 1.5 in group
+set point double-x 4
+tree
+undo
+tree
+redo
+save result.svg
+read result.svg
+tree
+help

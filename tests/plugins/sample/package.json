@@ -1,0 +1,29 @@
+{
+  "name": "@eie/fixture-sample",
+  "private": true,
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    "import": "./index.mjs"
+  },
+  "scripts": {
+    "test": "node --test standalone.test.mjs"
+  },
+  "peerDependencies": {
+    "@svgframe/core": "0.2.0"
+  },
+  "contributes": {
+    "shapes": [
+      "fixture-dot"
+    ],
+    "commands": [
+      "fixture-echo"
+    ],
+    "decorators": [
+      "fixture-suffix"
+    ],
+    "attributes": [
+      "fixture-double"
+    ]
+  }
+}

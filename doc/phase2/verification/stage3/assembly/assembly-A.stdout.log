@@ -1,0 +1,51 @@
+svg-editor 0.1 — type 'help' for commands
+svg> 已加载:中文会话
+svg> canvas 320x240 created
+svg> g#group created
+svg> fixture-dot#point created in g#group
+svg> fixture-dot#point updated: double-x="4"
+svg> svg (320x240) [fixture]
+└── g#group [fixture]
+    └── fixture-dot#point  x=8 [fixture]
+svg> undone: fixture-dot#point updated: double-x="4"
+svg> svg (320x240) [fixture]
+└── g#group [fixture]
+    └── fixture-dot#point  x=1.5 [fixture]
+svg> redone: fixture-dot#point updated: double-x="4"
+svg> saved to result.svg (2 elements)
+svg> read result.svg (2 elements)
+svg> svg (320x240) [fixture]
+└── g#group [fixture]
+    └── fixture-dot#point  x=8 [fixture]
+svg> Available commands:
+  read <file.svg>
+  save [file.svg]
+  canvas [w h]
+  init [w] [h]
+  create <type> <id> [params] [in <containerId>]
+  move <id> <dx> <dy>
+  scale <id> <factor>
+  set <id> <attr> <value>
+  delete <id>
+  group <newGid> <id1> <id2>…
+  ungroup <gid>
+  addto <gid> <id>
+  front <id>
+  back <id>
+  undo
+  redo
+  tree [id]
+  show <id>
+  help
+  fixture-echo <word>
+Create parameters (after type and id):
+  rect x y w h [fill]
+  circle cx cy r [fill]
+  ellipse cx cy rx ry [fill]
+  line x1 y1 x2 y2 [stroke]
+  text x y "content"
+  g
+  fixture-dot x
+All types support: in <containerId>
+EOF exits the editor.
+svg> 

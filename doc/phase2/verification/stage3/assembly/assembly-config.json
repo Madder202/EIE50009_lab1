@@ -1,0 +1,11 @@
+{
+  "plugins": [
+    {
+      "module": "../../tests/plugins/sample",
+      "options": {
+        "prefix": "已加载:",
+        "suffix": " [fixture]"
+      }
+    }
+  ]
+}

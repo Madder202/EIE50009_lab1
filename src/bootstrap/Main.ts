@@ -1,2 +1,2 @@
 import { Main } from '@svgframe/host';
-Main.run();
+void Main.run();

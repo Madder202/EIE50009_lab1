@@ -20,7 +20,7 @@ test('production architecture: class files, encapsulation, package boundaries an
    if(spec.startsWith('.')) {const boundary=pkg==='bootstrap'?resolve('src'):resolve('packages',pkg!);assert.ok(!relative(boundary,resolve(dirname(path),spec)).startsWith('..'),`${path} crosses boundary -> ${spec}`);}
    else if(pkg==='core')assert.equal(spec,'saxes',`${path} -> ${spec}`);
    else if(pkg==='builtins')assert.equal(spec,'@svgframe/core',`${path} -> ${spec}`);
-   else assert.ok(spec.startsWith('node:')||['@svgframe/core','@svgframe/builtins','@svgframe/host'].includes(spec),`${path} -> ${spec}`);
+   else assert.ok(spec.startsWith('node:')||['@svgframe/core','@svgframe/builtins','@svgframe/host','import-meta-resolve'].includes(spec),`${path} -> ${spec}`);
   }}
   assert.doesNotMatch(source,/\bswitch\s*\(/,path);
  }

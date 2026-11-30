@@ -1,6 +1,6 @@
-# CLI 重构架构：阶段 2 实际实现
+# CLI 重构架构：阶段2骨架及阶段3装配
 
-2026-11-30。作业明确要求四扩展点、内核依赖抽象、内置实现可注册、Command/Composite 和封装；包划分、同步能力上下文、冲突及回滚策略是本项目设计决策，见六条 ADR。本轮没有正式可选插件或动态加载器。阶段 1 的原始取证与 ADR 保留；以下以当前源码为准。
+2026-11-30。作业明确要求四扩展点、内核依赖抽象、内置实现可注册、Command/Composite 和封装；包划分、同步能力上下文、冲突及回滚策略是本项目设计决策，见六条 ADR。阶段3已实现通用动态加载器，仍无正式业务插件；当前装配入口见 [assembly.md](assembly.md)。阶段 1 的原始取证与 ADR 保留；以下以当前源码为准。
 
 ## 模块职责与依赖
 
@@ -60,7 +60,7 @@ interface TreeDecorator {
 | AttributeHandler | domain/SvgDocument.setAttribute → 注入服务 → runtime/AttributeRouter.set | 当前无正式处理器；SampleHandler 测试 | 零命中默认白名单；多命中拒绝；handles 须返回 boolean；apply 须返回 void；故障不回落 |
 | TreeDecorator | render/TreeRenderer.decorate；runtime/DocumentEvents.publish | 当前无正式装饰器；SampleDecorator 测试 | 零实现输出逐字节保持；后缀按注册顺序；查询抛错/非字符串/换行清空整个查询结果；通知错误隔离并停用该实例 |
 
-ExtensionRegistry.stage 在四个 Map 的副本上暂存，校验接口方法、命令元数据及同类重复名后整体发布；跨类别可同名。抛错、重复、非法契约或返回 Promise 均不发布任何本次注册。保留先前成功项。暂存 RegistrationContext 用后关闭。禁止嵌套注册事务，插件即使捕获某次注册异常，本次事务也不会发布。同步接口误返回Promise时报告契约错误并观察拒绝，避免未处理拒绝使进程退出。这里是下一阶段加载器可调用的统一事务入口，尚未实现 manifest/contributes 对账、options、动态模块解析、配置错误恢复或 A/B 装配证明。
+ExtensionRegistry.stage 在四个 Map 的副本上暂存，校验接口方法、命令元数据及同类重复名后整体发布；跨类别可同名。抛错、重复、非法契约或返回 Promise 均不发布任何本次注册。保留先前成功项。暂存 RegistrationContext 用后关闭。禁止嵌套注册事务，插件即使捕获某次注册异常，本次事务也不会发布。同步接口误返回Promise时报告契约错误并观察拒绝，避免未处理拒绝使进程退出。这里已由阶段3的PluginManager共用；manifest/contributes对账、options、动态解析、配置恢复和测试插件A/B字节一致均已验证，具体调用与错误表见assembly.md。
 
 ## 公开上下文与事务
 
@@ -95,6 +95,12 @@ Shape.kind 与 SVG tag 分离；默认 kind=tag，自定义 kind 序列化为 da
 
 原45项行为断言保留，测试导入切换到公共入口/组合根；新增14项 CLI/框架测试，合计59项，加2项 metrics 工具测试。冻结三会话 stdout/stderr/SVG 均原始字节相同。AST 审计覆盖所有生产文件的一类一文件、字段/构造器参数字段封装、包边界、禁止 switch；XML标签/tag与kind恢复分派只在编解码/注册表，领域的 instanceof 仅识别抽象容器/根。
 
-当前采用整树多次克隆及整树校验，优先保障原子性，尚无大文档性能优化。脚本 metrics 计数接口/格式调整会增加 LOC，不能把复杂度增量当作性能或覆盖率证明。真实日志、复现实验和未完成项见 stage2-report.md。动态加载器和正式 box/stats/dir/标签及 A/B 零内核修改证明留给后续阶段。
+当前采用整树多次克隆及整树校验，优先保障原子性，尚无大文档性能优化。脚本 metrics 计数接口/格式调整会增加 LOC，不能把复杂度增量当作性能或覆盖率证明。真实日志、复现实验和未完成项见 stage2-report.md。动态加载器已在阶段3完成；正式box/stats/dir/标签及正式接入的A/B零内核修改提交证明留待后续。
 
 原文件到新包的逐项路径对应见 [migrations.md](migrations.md)，五处职责拆分显式标注；不把Command旧执行接口与新注册接口混为一谈。
+
+## 阶段3当前装配入口
+
+Main.run → CodeAssembly.load或ConfigAssembly.load；后者经PluginConfig.read、PluginLoader.load、PluginResolver.resolve得到真实清单和default；两者共用PluginManager.activate → ExtensionRegistry.stage，在发布前比较ContributionSet。公开PluginActivationContext只包装四个暂存方法并提供冻结options。核心运行源码未为加载修改，仅增加三份公开协议及导出；去掉Runtime旧activate回调，核心单测直接用registry.stage。
+
+当前四扩展点清单与契约报错、模块解析及A/B例子详见 [装配表](assembly.md)，实际依赖图为 [stage3.puml](diagrams/stage3.puml)。既有stage2图保留为历史，不表示当前缺少loader。注册名仅按框架四类别分派，加载器没有具体业务插件分支。

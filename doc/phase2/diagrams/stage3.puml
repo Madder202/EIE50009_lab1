@@ -1,0 +1,24 @@
+@startuml
+package "core public SDK" as SDK
+package "core registry / domain / runtime" as CORE
+package "builtins (6 + 19)" as BUILTINS
+package "host Main / Runtime" as MAIN
+package "host CodeAssembly" as A
+package "host ConfigAssembly / PluginConfig" as B
+package "host PluginLoader / PluginResolver" as L
+package "host PluginManager / PluginManifest / ContributionSet" as M
+package "external plugin module" as P
+MAIN --> BUILTINS : register defaults
+MAIN --> A : code entries
+MAIN --> B : config entries
+A --> M : actual package.json + definition
+B --> L : ordered enabled entries
+L ..> P : generic resolved import
+L --> M : actual package.json + default
+M --> SDK
+M --> CORE : same registry.stage
+P --> SDK
+BUILTINS --> SDK
+note bottom of CORE : No dependency on host or concrete plugins
+note bottom of M : Compare four sets before publishing; rollback current plugin only
+@enduml
