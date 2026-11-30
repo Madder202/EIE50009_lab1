@@ -50,4 +50,4 @@ CLI默认无可选插件；help、init/create/tree/show及所有原编辑/读写
 
 ## Git历史指标
 
-工具、职责清单和两项fixture测试已实现。先提交实现，再按确定代码提交从git ls-tree/git show生成 [首次报告](../../docs/metrics/stage2/README.md)，最后独立提交报告；这样避免报告引用自身提交哈希。分类为core/assembly/plugins，VSCode单列；每文件职责/哈希/LOC、每函数圈复杂度及增量均由脚本生成，数字不手填。具体目标哈希和重跑一致性在指标提交中补记。最终验证后仅metrics文件清单读取改用NUL分隔以保留特殊文件名，并单独重跑两项工具测试通过；生产代码与验证inputs一致。完整口径见metrics-plan.md；正式插件、双装配、p2指标仍待后续。
+工具、职责清单和两项fixture测试已实现。先提交实现，再按确定代码提交从git ls-tree/git show生成 [首次报告](../../docs/metrics/stage2/README.md)，最后独立提交报告；这样避免报告引用自身提交哈希。分类为core/assembly/plugins，VSCode单列；每文件职责/哈希/LOC、每函数圈复杂度及增量均由脚本生成，数字不手填。首次运行工具按严格规则拒绝了vscode-extension/examples/outline-baseline.ts，确认它是演示fixture而非扩展生产代码；补上显式排除分类及测试后单独提交工具修正，CLI生产源码未再更改。具体目标哈希和重跑一致性在指标提交中补记。最终验证后仅metrics文件清单读取改用NUL分隔以保留特殊文件名，并单独重跑两项工具测试通过；生产代码与验证inputs一致。完整口径见metrics-plan.md；正式插件、双装配、p2指标仍待后续。

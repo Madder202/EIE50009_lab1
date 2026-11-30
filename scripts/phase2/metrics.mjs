@@ -30,6 +30,7 @@ export function functions(source,path='fixture.ts') {
  visit(ast);return result;
 }
 export function classify(path) {
+ if(path.startsWith('vscode-extension/examples/'))return {category:'excluded',reason:'VSCode demonstration fixture, not extension production'};
  if(path.endsWith('.d.ts'))return {category:'excluded',reason:'declaration only'};
  if(/^vscode-extension\/src\/.*\.(ts|mts|cts)$/.test(path))return {category:'vscode',reason:'VSCode production, separate from CLI'};
  if(!/\.(ts|mts|cts)$/.test(path))return {category:'excluded',reason:'documentation, metadata, evidence or other non-TypeScript'};
