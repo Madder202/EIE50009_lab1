@@ -96,3 +96,5 @@ Shape.kind 与 SVG tag 分离；默认 kind=tag，自定义 kind 序列化为 da
 原45项行为断言保留，测试导入切换到公共入口/组合根；新增14项 CLI/框架测试，合计59项，加2项 metrics 工具测试。冻结三会话 stdout/stderr/SVG 均原始字节相同。AST 审计覆盖所有生产文件的一类一文件、字段/构造器参数字段封装、包边界、禁止 switch；XML标签/tag与kind恢复分派只在编解码/注册表，领域的 instanceof 仅识别抽象容器/根。
 
 当前采用整树多次克隆及整树校验，优先保障原子性，尚无大文档性能优化。脚本 metrics 计数接口/格式调整会增加 LOC，不能把复杂度增量当作性能或覆盖率证明。真实日志、复现实验和未完成项见 stage2-report.md。动态加载器和正式 box/stats/dir/标签及 A/B 零内核修改证明留给后续阶段。
+
+原文件到新包的逐项路径对应见 [migrations.md](migrations.md)，五处职责拆分显式标注；不把Command旧执行接口与新注册接口混为一谈。

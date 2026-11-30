@@ -1,6 +1,6 @@
 # ADR-002：复合图形不变量与读回降级
 
-状态：阶段 1 选定，待实现。原文 §4 要求派生 ID、保护必要部件、全局唯一、data-kind 与未装插件时降级。
+状态：阶段1选定；阶段2通用结构/读回契约已由GuardedCluster验证；正式box与版本B待后续。原文 §4 要求派生 ID、保护必要部件、全局唯一、data-kind 与未装插件时降级。
 
 选择插件 BoxShape 继承公开 ContainerShape；kind=box、SVG tag=g。内核在本阶段预留通用 validateStructure、canUngroup、kind 及序列化元数据，不以名字判断 box。clone 保留子类及这些能力。canUngroup=false 时输出 `error: cannot ungroup composite shape: <id>`；普通根级 g 的既有拒绝规则保持。
 

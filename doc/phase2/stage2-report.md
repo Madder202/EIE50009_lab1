@@ -51,3 +51,11 @@ CLI默认无可选插件；help、init/create/tree/show及所有原编辑/读写
 ## Git历史指标
 
 工具、职责清单和两项fixture测试已实现。先提交实现，再按确定代码提交从git ls-tree/git show生成 [首次报告](../../docs/metrics/stage2/README.md)，最后独立提交报告；这样避免报告引用自身提交哈希。分类为core/assembly/plugins，VSCode单列；每文件职责/哈希/LOC、每函数圈复杂度及增量均由脚本生成，数字不手填。首次运行工具按严格规则拒绝了vscode-extension/examples/outline-baseline.ts，确认它是演示fixture而非扩展生产代码；补上显式排除分类及测试后单独提交工具修正，CLI生产源码未再更改。具体目标哈希和重跑一致性在指标提交中补记。最终验证后仅metrics文件清单读取改用NUL分隔以保留特殊文件名，并单独重跑两项工具测试通过；生产代码与验证inputs一致。完整口径见metrics-plan.md；正式插件、双装配、p2指标仍待后续。
+
+## 首次指标完成记录
+
+测量基点final=565584a，代码交付056ad8f，工具分类修正d9d48c9；指标目标完整哈希为d9d48c954d9fabfe1fd00f50724f7b95eee418f1。工具修正提交与代码交付提交的生产源码完全相同。报告五文件在两个项目内目录重复生成后逐字节一致；真实工具测试与重复比较哈希见 [metrics-committed](verification/metrics-committed/manifest.json)。指标提交只加入报告、证据和文档，不改运行源码。
+
+报告中VSCode由final时0文件变为6文件，是final之后、此前阶段已完成的扩展工作，不代表本轮修改。CLI内核新增注册、上下文、事务和通知，格式展开也增加行数；原分发/工厂的装配债务仍在历史core分类内公开说明，不把LOC或复杂度增长隐去，也不以数字宣称OCP或覆盖率。
+
+复现本报告：`npm run metrics -- --base final --target d9d48c9 --out .phase2-work/metrics-reproduce`。最终文档提交后的生产树应仍与该目标相同，Git差异与报告生产哈希可核验。未创建/移动任何标签，未推送远程。

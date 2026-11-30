@@ -418,3 +418,5 @@ note bottom of H : Dynamic loader and formal optional plugins remain future work
 实际发现并修正：初次编译发现可选属性的undefined与严格类型不匹配；拆分后移除调度器残留的具体实现导入；补上“编辑成功后命令再抛错”的外层事务与延迟通知；将结构校验的可变文档参数改成只读快照；基线测试显式创建隔离目录，避免干净检出依赖本机临时目录；拒绝返回原对象或退化类的克隆、恢复tag不一致。上述过程由源码、测试及本地日志支持，没有虚构GUI或正式插件观察。
 
 metrics工具从Git已提交树读取源码，职责表显式覆盖旧/新路径，按core/assembly/plugins及独立vscode生成文件清单、LOC、每函数圈复杂度和增量；先代码提交再指标提交，不伪造自引用目标哈希。正式插件、动态加载器、dirty状态机和双装配接入证明留待后续。遵守本轮不推送、不创建标签，final和VSCode文件不改。
+
+首次实际指标已从final到d9d48c9生成：[历史指标报告](../docs/metrics/stage2/README.md)。五个报告文件重复生成逐字节一致；指标修正/报告提交没有改变056ad8f的CLI生产源码。VSCode单列增量来自此前阶段，非本轮修改。

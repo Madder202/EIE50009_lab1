@@ -1,0 +1,10 @@
+✔ metrics: nested functions are separate; all declared branches counted; interface has zero CC (28.2076ms)
+✔ metrics: physical/nonempty LOC, CRLF, trailing newline and reviewed classifications (2.1809ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 983.8651

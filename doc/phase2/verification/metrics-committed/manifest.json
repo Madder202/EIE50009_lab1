@@ -1,0 +1,15 @@
+{
+  "target": "d9d48c954d9fabfe1fd00f50724f7b95eee418f1",
+  "metricsCommand": "node scripts/phase2/metrics.mjs --base final --target d9d48c9 --out <project-output-directory>",
+  "repeatedReportsByteIdentical": true,
+  "reportHashes": {
+    "complexity.json": "2eb80ea61eaf3ec60069bd8a7c5356de33b8d7402f0591a9f2098eaf2700a701",
+    "delta.json": "0f45067a7f763020e24768a0aef7caad5fd107a5ded617a7c90c748d65e474af",
+    "loc.json": "67752878fef6bc49610e132c4e012a3eb6338f76f227ed7602d4cd19d83305f9",
+    "README.md": "239cea1184d96a65d7eae5cf19540731fbe6b2fa1b99f13b4666b732eeef5ec1",
+    "tracked-files.json": "359e88f7feaa5de8c5c6f25d1d35b3fcdc05c57d111b2bd54c8911387be3c91e"
+  },
+  "toolTestsExitCode": 0,
+  "toolTestStdoutSha256": "51c7e791c2e1e7c092ec0ab25b3eeb8023bf4db2294d2fb9def43b71bfc9083d",
+  "toolTestStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}
