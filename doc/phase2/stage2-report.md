@@ -59,3 +59,5 @@ CLI默认无可选插件；help、init/create/tree/show及所有原编辑/读写
 报告中VSCode由final时0文件变为6文件，是final之后、此前阶段已完成的扩展工作，不代表本轮修改。CLI内核新增注册、上下文、事务和通知，格式展开也增加行数；原分发/工厂的装配债务仍在历史core分类内公开说明，不把LOC或复杂度增长隐去，也不以数字宣称OCP或覆盖率。
 
 复现本报告：`npm run metrics -- --base final --target d9d48c9 --out .phase2-work/metrics-reproduce`。最终文档提交后的生产树应仍与该目标相同，Git差异与报告生产哈希可核验。未创建/移动任何标签，未推送远程。
+
+原始日志、冻结基线和生成的metrics报告均通过.gitattributes保留字节；Windows检出不会将报告换行改成CRLF而使重复比较哈希失效。

@@ -2,3 +2,6 @@
 doc/phase2/baseline/final/** -text -whitespace
 
 doc/phase2/verification/** -text -whitespace
+
+# Keep generated metrics hashes reproducible on Windows checkout.
+docs/metrics/** -text
