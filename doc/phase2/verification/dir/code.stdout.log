@@ -1,0 +1,52 @@
+svg-editor 0.1 — type 'help' for commands
+svg> [DIR]  docs
+[FILE]  .hidden
+[FILE]  z.txt
+svg> Available commands:
+  read <file.svg>
+  save [file.svg]
+  canvas [w h]
+  init [w] [h]
+  create <type> <id> [params] [in <containerId>]
+  move <id> <dx> <dy>
+  scale <id> <factor>
+  set <id> <attr> <value>
+  delete <id>
+  group <newGid> <id1> <id2>…
+  ungroup <gid>
+  addto <gid> <id>
+  front <id>
+  back <id>
+  undo
+  redo
+  tree [id]
+  show <id>
+  help
+  stats
+  dir
+Create parameters (after type and id):
+  rect x y w h [fill]
+  circle cx cy r [fill]
+  ellipse cx cy rx ry [fill]
+  line x1 y1 x2 y2 [stroke]
+  text x y "content"
+  g
+All types support: in <containerId>
+EOF exits the editor.
+svg> read C:\Users\sakura\Desktop\高级软件开发\EIE50009_lab1\.phase2-work\dir-ab-NaxOED\outside\input.svg (1 elements)
+svg> [DIR]  docs
+[FILE]  .hidden
+[FILE]  z.txt
+svg> circle#c moved by (1,2)
+svg> undone: circle#c moved by (1,2)
+svg> [DIR]  docs
+[FILE]  .hidden
+[FILE]  z.txt
+svg> redone: circle#c moved by (1,2)
+svg> saved to C:\Users\sakura\Desktop\高级软件开发\EIE50009_lab1\.phase2-work\dir-ab-NaxOED\outside\saved.svg (1 elements)
+svg> [DIR]  docs
+[FILE]  .hidden
+[FILE]  z.txt
+svg> error: usage: dir
+svg> circle: 1  (total 1, containers 0)
+svg> 

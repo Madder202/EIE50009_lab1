@@ -1,0 +1,15 @@
+M	package-lock.json
+M	package.json
+M	plugins.config.json
+A	plugins/dir/README.md
+A	plugins/dir/package.json
+A	plugins/dir/src/DirCommand.ts
+A	plugins/dir/src/DirPlugin.ts
+A	plugins/dir/src/DirectoryEntry.ts
+A	plugins/dir/src/DirectoryListing.ts
+A	plugins/dir/src/DirectoryReader.ts
+A	plugins/dir/src/NodeDirectoryReader.ts
+A	plugins/dir/src/PreparedDirCommand.ts
+A	plugins/dir/src/index.ts
+A	plugins/dir/tests/dir.test.mjs
+A	plugins/dir/tsconfig.json

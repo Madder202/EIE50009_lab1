@@ -1,0 +1,28 @@
+
+> eie50009-lab1@0.1.0 check
+> npm run build && tsc -p tsconfig.json --noEmit
+
+
+> eie50009-lab1@0.1.0 build
+> npm run build --workspace @svgframe/core && npm run build --workspace @svgframe/builtins && npm run build --workspace @svgframe/host && npm run build --workspace @svgframe/plugin-stats && npm run build --workspace @svgframe/plugin-dir && tsc -p tsconfig.json
+
+
+> @svgframe/core@0.2.0 build
+> tsc -p tsconfig.json
+
+
+> @svgframe/builtins@0.2.0 build
+> tsc -p tsconfig.json
+
+
+> @svgframe/host@0.2.0 build
+> tsc -p tsconfig.json
+
+
+> @svgframe/plugin-stats@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @svgframe/plugin-dir@0.1.0 build
+> tsc -p tsconfig.json
+

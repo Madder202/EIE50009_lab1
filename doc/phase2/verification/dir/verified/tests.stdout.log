@@ -1,0 +1,155 @@
+
+> eie50009-lab1@0.1.0 test
+> npm run build && node --test dist/tests/domain/*.test.js dist/tests/integration/*.test.js && node --test scripts/phase2/metrics.test.mjs && node --test tests/plugins/sample/standalone.test.mjs && node --test plugins/stats/tests/*.test.mjs && node --test plugins/dir/tests/*.test.mjs
+
+
+> eie50009-lab1@0.1.0 build
+> npm run build --workspace @svgframe/core && npm run build --workspace @svgframe/builtins && npm run build --workspace @svgframe/host && npm run build --workspace @svgframe/plugin-stats && npm run build --workspace @svgframe/plugin-dir && tsc -p tsconfig.json
+
+
+> @svgframe/core@0.2.0 build
+> tsc -p tsconfig.json
+
+
+> @svgframe/builtins@0.2.0 build
+> tsc -p tsconfig.json
+
+
+> @svgframe/host@0.2.0 build
+> tsc -p tsconfig.json
+
+
+> @svgframe/plugin-stats@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @svgframe/plugin-dir@0.1.0 build
+> tsc -p tsconfig.json
+
+✔ canvas dimension validation is atomic (4.4023ms)
+✔ all six types support polymorphic operations and independent cloning (8.6636ms)
+✔ nested transforms update lookup indexes and preserve parent links (4.7976ms)
+✔ duplicate IDs include descendants and remain case sensitive (1.7472ms)
+✔ reparent keeps one parent and rejects cycles without mutation (3.0589ms)
+✔ overflow after first child and invalid attributes leave full state unchanged (2.8352ms)
+✔ document input, query and memento boundaries prevent mutable aliasing (4.8095ms)
+✔ containers reject identity cycles; canvas is not a graph element (0.8668ms)
+✔ polymorphic emission preserves nesting and text without tag dispatch (1.5822ms)
+✔ one object cannot be attached to two containers; detaching transfers ownership (0.9525ms)
+✔ same-parent reparent appends and descendant styles stay explicit (1.4161ms)
+✔ original sections 6 and 6.1 A replay through actual CLI with semantic assertions (2778.4099ms)
+✔ all geometry whitelist entries edit and undo; foreign attributes rejected for every type (51.8103ms)
+✔ all document-dependent commands reject missing document; help lists all 19 commands (3.5664ms)
+✔ session query snapshots cannot mutate current document or bypass its history (4.0053ms)
+✔ production architecture: class files, encapsulation, package boundaries and dispatch audit (397.2873ms)
+✔ three frozen final sessions match raw stdout/stderr and saved SVG bytes without optional plugins (2678.1014ms)
+✔ quoted text, escapes, ordinary Windows slashes and colors survive tokenization (5.7578ms)
+✔ help works before init and nested creates show geometry and parent (26.9079ms)
+✔ all six factory types, optional style and quoted in text (15.6877ms)
+✔ every failed command preserves document and REPL recovers (6.4569ms)
+✔ real process prints prompt, errors, Chinese, and exits on EOF (904.4554ms)
+✔ dir works without document, owns help/parameters, and preserves content, observer/dirty probe, cwd and both stacks on success/failure (28.7128ms)
+✔ dir and stats can be enabled independently with help reflecting actual registrations (70.7764ms)
+✔ actual A/B processes share fixed cwd and identical output; read/save elsewhere never rebind cwd and logs remain outside (1776.5742ms)
+✔ registration publishes four sets atomically; duplicate, invalid and delayed registration fail (8.2945ms)
+✔ registered commands drive dispatch, parameters, help and effect capabilities; retained contexts close (25.0693ms)
+✔ attribute routing supports multi-part undo, default whitelist, ambiguity and exception rollback (14.3475ms)
+✔ attribute predicate sees frozen views and faults never fall back or change redo (15.9019ms)
+✔ provider create/read, metadata and polymorphic clone protect composite structure generically (62.2961ms)
+✔ unknown composite metadata downgrades to g, preserves marker and reserves automatic IDs (4.9598ms)
+✔ provider contract rejects wrong result, id and clone; no document or history is published (5.8085ms)
+✔ tree chain decorates root and elements in registration order, defaults unchanged; query faults buffer output (5.2557ms)
+✔ lifecycle sends frozen success events only, canvas query stays quiet and observer faults are isolated (5.7368ms)
+✔ a command throwing after a successful edit rolls back document, both stacks and deferred events (24.9602ms)
+✔ read/save lifecycle follows successful IO only and preserves barriers after failed IO (4.6599ms)
+✔ caught registration errors poison the transaction, nesting is rejected and prior entries survive (0.9535ms)
+✔ async contract violations are rejected with rollback and never leak unhandled rejections (41.3212ms)
+✔ recursive move and scale change positions and dimensions; history restores exact values (77.0506ms)
+✔ delete restores full nested subtree, attributes, IDs, parents and sibling order (29.4228ms)
+✔ set whitelist and inherited style restore exactly, including missing attributes (9.4128ms)
+✔ new edit including create/no-op clears redo but failures and queries preserve it (7.3065ms)
+✔ init barrier persists through failed edits and queries, then successful editing unlocks it (3.2817ms)
+✔ overflow failure preserves redo and existing undo entry (10.5154ms)
+✔ application transaction discards mutations if a command throws after changing candidate (6.1856ms)
+✔ create undo and redo preserve insertion order and clear history when exhausted (4.9161ms)
+✔ auto IDs reserve future explicit IDs, report warnings and count groups (23.3616ms)
+✔ codec roundtrip preserves all six types, ordering, styles, text and whitespace (25.4141ms)
+✔ malformed or unsupported SVG is rejected instead of silently dropping data (9.9978ms)
+✔ save read roundtrip with spaced path, default read path and explicit save does not rebind (80.2894ms)
+✔ read/write failures preserve full state, default path and redo; no warning on failed import (46.3818ms)
+✔ canvas query preserves redo while successful resize sets barrier; failures preserve history (4.0606ms)
+✔ read works before init; successful read and save block both undo and redo (37.7165ms)
+✔ save encoding failure preserves original file, document and redo (33.6801ms)
+✔ code/config assembly use real manifest and same four-point registration; real processes match bytes (1743.9421ms)
+✔ four specified loading errors have exact prefixes; evaluation and internal dependency failures stay activation errors (111.4887ms)
+✔ duplicate registration rolls back all four categories, preserves prior plugin, and both assemblies continue identically (46.0107ms)
+✔ declarations compare category/name sets, reject malformed/duplicate lists and caught conflicts without publishing (143.0981ms)
+✔ configuration is fully validated before import; disabled entries never resolve or evaluate (69.7813ms)
+✔ configuration directory anchors relative paths and ESM import-only package exports; order is configuration order (109.159ms)
+✔ options are independent frozen JSON copies and both assemblies accept JSON scalars, arrays and default empty object (62.9081ms)
+✔ constructors, invalid defaults, async activation and delayed/caught registration faults cannot publish (123.7018ms)
+✔ real CLI continues after configuration and loader failures; optional default config preserves final mode (1048.5341ms)
+✔ typed code plugin uses the same manager and its retained activation context closes (8.357ms)
+✔ each duplicate category reports the exact prescribed diagnostic and rolls back earlier current registrations (165.3153ms)
+✔ plugin name ownership is committed only on success; a failed name is reusable and later plugins still load (58.1396ms)
+✔ stats toggles independently, supplies help, requires a document and rejects arguments (39.9816ms)
+✔ stats preserves complete document, lifecycle/dirty observer and both history branches on success and failure (31.8531ms)
+✔ same stats implementation produces identical actual CLI output via code and config assembly (1541.9448ms)
+✔ same-parent group ignores argument order and replaces earliest selected position (27.8892ms)
+✔ cross-parent grouping uses nearest common ancestor and original depth-first order (15.4609ms)
+✔ cross-root mixed direct and deep targets retain unselected branches (6.7089ms)
+✔ ungroup promotes children exactly into original slot; empty group can be dissolved (18.8618ms)
+✔ addto moves a subtree as last child and same-parent addto appends (13.4148ms)
+✔ front/back only reorder siblings and emit in visual stacking order (25.102ms)
+✔ invalid grouping, root ungroup and cycles preserve full state and redo (13.5431ms)
+✔ each structural edit is one history unit; all successful commands clear redo (15.3545ms)
+ℹ tests 77
+ℹ suites 0
+ℹ pass 77
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4994.0217
+✔ metrics: nested functions are separate; all declared branches counted; interface has zero CC (26.6499ms)
+✔ metrics: physical/nonempty LOC, CRLF, trailing newline and reviewed classifications (2.2629ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1070.8914
+✔ fixture plugin is independently testable with public core and a registration double (4.0428ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 359.6265
+✔ command owns metadata, rejects parameters and uses only query snapshot capability (3.2446ms)
+✔ empty document excludes root and has no artificial leaf types (4.1783ms)
+✔ depth first first-seen leaf order, repeated types, nested and custom containers (1.4201ms)
+✔ exact original output including empty canvas and two-space separators; plugin registers only stats (0.8377ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 281.4721
+✔ reader double covers exact markers, hidden/direct items, deterministic ordering, filtering and no input mutation (4.3806ms)
+✔ actual filesystem adapter combines with command for direct children, hidden names, empty directory and read failure (10.0992ms)
+✔ actual directory junction is classified OTHER and never followed (7.2676ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 303.6188

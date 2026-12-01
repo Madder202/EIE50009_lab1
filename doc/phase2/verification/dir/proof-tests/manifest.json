@@ -1,0 +1,30 @@
+{
+  "code": {
+    "commit": "eb981859c7cd0634338571b90a56fe5a847dce0a",
+    "source": "isolated git archive inside project",
+    "steps": [
+      {
+        "command": "npm ci --no-audit --no-fund",
+        "exitCode": 0
+      },
+      {
+        "command": "npm test",
+        "exitCode": 0
+      }
+    ]
+  },
+  "config": {
+    "commit": "00f286f547727d824535e27e190d9a4ab3765eea",
+    "source": "isolated git archive inside project",
+    "steps": [
+      {
+        "command": "npm ci --no-audit --no-fund",
+        "exitCode": 0
+      },
+      {
+        "command": "npm test",
+        "exitCode": 0
+      }
+    ]
+  }
+}

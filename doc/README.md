@@ -479,3 +479,17 @@ note bottom of M : Compare four sets before publishing; rollback current plugin 
 根配置启用stats；新增examples/plugins/stats-code.mjs为唯一A演示入口。package.json/lock用于工作区链接及编译测试，plugins.config.json用于B装配，测试/文档为必要验证产物。没有将示例入口伪装为插件内部文件，也不声称单个提交已经完成全部Phase2业务插件的独立分支接入证明。具体体验、模块职责及原文来源见 [插件说明](../plugins/stats/README.md)。本轮不推送、不建标签，final和VSCode保持原样。
 
 实现提交0d751f0的C^→C边界检查已完成：先确认保护目录存在，再核验差异为空；完整路径和新增装配/元数据分类见 [boundary.json](phase2/verification/stats/boundary.json)。
+
+## dir独立插件接入与Adapter（2026-12-01）
+
+新增@svgframe/plugin-dir，命令注册、零参数与help文案来自DirCommand，requiresDocument=false、effect=query。DirectoryReader为Target，Node readdirSync/Dirent为Adaptee，NodeDirectoryReader为Adapter，PreparedDirCommand为Client，DirectoryListing封装排序及输出；DirPlugin负责默认Adapter组合并支持测试替身注入。命令逻辑不直接访问Node文件API。公开端口、Entry、命令、Adapter均位于plugins/dir，各类一文件，字段封装；内核、加载器和stats源码无改动。
+
+启动cwd来自既有只读上下文，不按SVG路径重绑定；含隐藏项、只列直接子项、排除.和..。目录优先、文件其次、特殊项最后，各组UTF-16稳定升序，所有标记后两个空格。空目录(empty directory)，任何Reader错误转成error: cannot read directory: <path>后继续。符号链接/目录联接及其他特殊项显示[OTHER]，不跟随目标，此策略与ADR-007之前的dir设计预留一致。
+
+干净安装最终测试87项通过：77项CLI/框架、2项metrics、1项框架fixture、4项stats、3项dir独立测试，npm run check通过。Reader替身验证参数/混合/隐藏/空/失败/稳定顺序；真实临时目录验证Adapter、非递归和Windows目录联接。成功与失败不修改文档、cwd、undo/redo或事件/树标签状态探针；正式dirty插件仍未接入，不将探针冒充正式dirty状态机。read/save发生在固定cwd以外，前后dir输出相同。
+
+A/B实际进程在同一固定内容目录运行，配置/SVG/日志均在其外，原始stdout/stderr逐字节一致；当前目录前后子项列表保持。首次验证把会话四次dir误断言为五次；修正次数后重新从npm ci完整验证通过。首次失败日志与最终日志分别保留为 [clean](phase2/verification/dir/clean/manifest.json) 和 [verified](phase2/verification/dir/verified/manifest.json)，没有改运行实现来迎合错误断言。
+
+为严格证明接入边界，从同一9973cc4基点建立两个独立普通提交分支：proof/dir-code=eb981859（新增插件/安装元数据和唯一新A入口examples/plugins/dir-code.mjs，不改配置）；proof/dir-config=00f286f5（新增插件/配置/必要元数据，无任何装配运行文件变化）。实际name-status与目录存在检查保存在 [git-evidence.json](phase2/verification/dir/git-evidence.json)，原始差异是code.git-diff.txt/config.git-diff.txt；源码目录先确认存在再检查差异为空，不依赖空路径伪证。两树随后各用独立git archive从干净依赖安装运行npm test，日志位于proof-tests。本轮主线组合A演示和B配置用于体验；两种严格接入判据各由独立分支证明，不把主线累计差异冒充两者。
+
+新增元数据仅workspace构建测试脚本、锁文件及plugins.config.json。既有stats-code入口保持原样，新增一个dir-code演示入口，不改Main。验证脚本scripts/phase2/capture-dir-git-proof.py创建证明引用时拒绝覆盖已有引用，verify-dir-proof.py按其提交独立验证，产物均在项目内。默认npm run cli可直接dir，根配置可单独禁用。详见 [dir包说明](../plugins/dir/README.md)。不推送、不创建标签，final/VSCode保持。

@@ -57,3 +57,7 @@ P19的共同注册路径/四集合/启用选项、P20四类加载错误及继续
 ## stats阶段最新状态
 
 P04的独立stats包、DFS顺序、叶子/容器/根计数及精确空输出已通过；P05的stats独立启停和动态help完成，dir部分仍待实施。同实现A/B字节一致，文档/历史/事件探针保持。正式box、dirty和dir测试不在本轮冒充完成；阶段记录见doc/README.md的stats段与plugins/stats/README.md。
+
+## dir阶段最新状态
+
+P05的stats/dir单独启停、P06真实Adapter和直接目录、P07格式/排序/特殊项策略、P08未初始化与状态不变均已验证。代码和配置同实现、同固定cwd原始字节一致。P23对dir的独立接入判据以proof/dir-code和proof/dir-config两个真实普通提交证明；正式box/标签及其接入仍待后续。日志和实际Git差异见verification/dir。

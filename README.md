@@ -120,3 +120,7 @@ read 对缺失或空 ID 自动分配标签名加序号，先预留所有显式 I
 ## stats已接入
 
 `npm run cli`后输入`init`、`stats`即可体验；根plugins.config.json可单独禁用。代码装配体验：`node examples/plugins/stats-code.mjs`（先构建）。精确输出、独立测试与模块职责见 [stats插件](plugins/stats/README.md)。
+
+## dir已接入
+
+`npm run cli`后可以直接输入`dir`，无需init。默认配置同时启用stats与dir，可分别设enabled:false。代码装配演示：构建后`node examples/plugins/dir-code.mjs`。端口/Adapter、排序、特殊项及独立测试见 [dir说明](plugins/dir/README.md)。

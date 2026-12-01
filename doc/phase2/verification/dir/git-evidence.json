@@ -1,0 +1,42 @@
+{
+  "code": {
+    "ref": "refs/heads/proof/dir-code",
+    "base": "9973cc403e2c815b4c2efdde33c8b1568ff1066a",
+    "commit": "eb981859c7cd0634338571b90a56fe5a847dce0a",
+    "pathsIncluded": [
+      "plugins/dir",
+      "package.json",
+      "package-lock.json",
+      "examples/plugins/dir-code.mjs"
+    ],
+    "actualNameStatus": "A\texamples/plugins/dir-code.mjs\nM\tpackage-lock.json\nM\tpackage.json\nA\tplugins/dir/README.md\nA\tplugins/dir/package.json\nA\tplugins/dir/src/DirCommand.ts\nA\tplugins/dir/src/DirPlugin.ts\nA\tplugins/dir/src/DirectoryEntry.ts\nA\tplugins/dir/src/DirectoryListing.ts\nA\tplugins/dir/src/DirectoryReader.ts\nA\tplugins/dir/src/NodeDirectoryReader.ts\nA\tplugins/dir/src/PreparedDirCommand.ts\nA\tplugins/dir/src/index.ts\nA\tplugins/dir/tests/dir.test.mjs\nA\tplugins/dir/tsconfig.json",
+    "protectedPathsExistAndUnchanged": [
+      "packages/core",
+      "packages/host",
+      "packages/builtins",
+      "plugins/stats",
+      "tests/plugins/sample",
+      "src"
+    ]
+  },
+  "config": {
+    "ref": "refs/heads/proof/dir-config",
+    "base": "9973cc403e2c815b4c2efdde33c8b1568ff1066a",
+    "commit": "00f286f547727d824535e27e190d9a4ab3765eea",
+    "pathsIncluded": [
+      "plugins/dir",
+      "package.json",
+      "package-lock.json",
+      "plugins.config.json"
+    ],
+    "actualNameStatus": "M\tpackage-lock.json\nM\tpackage.json\nM\tplugins.config.json\nA\tplugins/dir/README.md\nA\tplugins/dir/package.json\nA\tplugins/dir/src/DirCommand.ts\nA\tplugins/dir/src/DirPlugin.ts\nA\tplugins/dir/src/DirectoryEntry.ts\nA\tplugins/dir/src/DirectoryListing.ts\nA\tplugins/dir/src/DirectoryReader.ts\nA\tplugins/dir/src/NodeDirectoryReader.ts\nA\tplugins/dir/src/PreparedDirCommand.ts\nA\tplugins/dir/src/index.ts\nA\tplugins/dir/tests/dir.test.mjs\nA\tplugins/dir/tsconfig.json",
+    "protectedPathsExistAndUnchanged": [
+      "packages/core",
+      "packages/host",
+      "packages/builtins",
+      "plugins/stats",
+      "tests/plugins/sample",
+      "src"
+    ]
+  }
+}

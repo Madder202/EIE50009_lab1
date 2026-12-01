@@ -108,3 +108,7 @@ Main.run → CodeAssembly.load或ConfigAssembly.load；后者经PluginConfig.rea
 ## stats扩展点清单增补
 
 Command新增实现@svgframe/plugin-stats：StatsPlugin.activate注册StatsCommand，原CommandDispatcher.dispatch/help调用prepare/execute并显示syntax。缺省未启用时unknown command；违反零参数规则报usage: stats；requiresDocument拦截未初始化查询。PreparedStatsCommand只使用公共查询副本，ShapeStatistics/StatsFormatter封装业务；无内核/加载器改变。源码路径plugins/stats/src各同名类文件，包内README含独立测试入口。
+
+## dir扩展清单与Adapter增补
+
+Command新增@svgframe/plugin-dir，DirPlugin.activate注册DirCommand，既有Dispatcher.prepare/execute/help调用；PreparedDirCommand只读取context.cwd并调用DirectoryReader.read。缺省禁用为unknown command；参数非法usage: dir；Reader失败cannot read directory: <path>。NodeDirectoryReader访问Node API，DirectoryListing排序格式化；无内核/加载器改动。端口、类职责、特殊项策略与真实测试见plugins/dir/README.md和主过程记录dir段。
