@@ -477,3 +477,5 @@ note bottom of M : Compare four sets before publishing; rollback current plugin 
 独立包4项测试与新增3项集成测试验证元数据、参数、顺序、空文档、容器内部叶子、启停/help、文档及历史不变。dirty以事件/标签探针验证不变，正式dirty插件仍未交付。干净安装后总计74项CLI/框架、2项指标工具、1项框架fixture、4项stats独立测试全部通过，npm run check通过。真实A/B进程使用同一插件/输入/cwd，原始stdout/stderr和保存SVG逐字节一致，证据见 [stats验证](phase2/verification/stats/)。
 
 根配置启用stats；新增examples/plugins/stats-code.mjs为唯一A演示入口。package.json/lock用于工作区链接及编译测试，plugins.config.json用于B装配，测试/文档为必要验证产物。没有将示例入口伪装为插件内部文件，也不声称单个提交已经完成全部Phase2业务插件的独立分支接入证明。具体体验、模块职责及原文来源见 [插件说明](../plugins/stats/README.md)。本轮不推送、不建标签，final和VSCode保持原样。
+
+实现提交0d751f0的C^→C边界检查已完成：先确认保护目录存在，再核验差异为空；完整路径和新增装配/元数据分类见 [boundary.json](phase2/verification/stats/boundary.json)。
