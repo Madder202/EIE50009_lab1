@@ -1,0 +1,15 @@
+help
+stats
+init
+stats
+create g outer
+create text t 1 2 "中文" in outer
+create rect r 1 2 3 4 in outer
+stats
+move outer 1 2
+undo
+stats
+redo
+stats extra
+stats
+save saved.svg

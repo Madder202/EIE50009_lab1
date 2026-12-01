@@ -467,3 +467,13 @@ note bottom of M : Compare four sets before publishing; rollback current plugin 
 本轮未再操作VSCode或取新截图；此前CLI/VSCode文档和final不变。正式box/stats/dir/dirty标签及其A/B接入提交判据仍待后续。metrics在代码提交后按确定Git版本采集，再单独提交报告，不创建p2，不推送。
 
 2026-12-01阶段3指标采集完成：目标c18aa95，分别生成 [final累计报告](../docs/metrics/stage3/README.md) 和 [本阶段增量](../docs/metrics/stage3-increment/README.md)；各五文件重复生成逐字节一致。指标文档提交不改运行源码。
+
+## stats独立插件接入（2026-12-01）
+
+新增plugins/stats，包名@svgframe/plugin-stats，只依赖core公开SDK。实际调用链：StatsPlugin.activate → context.command(StatsCommand) → 原CommandDispatcher.prepare/execute → PreparedStatsCommand.execute → document().tree() → ShapeStatistics → StatsFormatter。禁用时无stats注册，help自动消失，调用报unknown command；额外参数报usage: stats，未初始化要求文档。内核、加载器、builtins和此前测试插件源码均未改。
+
+重新读取桌面原文§2.1后锁定输出：DFS叶子类型首现排序，两个空格分隔，total仅叶子，容器单列，根不计；空文档(total 0, containers 0)。容器通过isContainer判断，未知/嵌套复合类型的内部叶子继续递归；不对box/g写名字分支。封装字段、一类一文件，业务计数在对象内。
+
+独立包4项测试与新增3项集成测试验证元数据、参数、顺序、空文档、容器内部叶子、启停/help、文档及历史不变。dirty以事件/标签探针验证不变，正式dirty插件仍未交付。干净安装后总计74项CLI/框架、2项指标工具、1项框架fixture、4项stats独立测试全部通过，npm run check通过。真实A/B进程使用同一插件/输入/cwd，原始stdout/stderr和保存SVG逐字节一致，证据见 [stats验证](phase2/verification/stats/)。
+
+根配置启用stats；新增examples/plugins/stats-code.mjs为唯一A演示入口。package.json/lock用于工作区链接及编译测试，plugins.config.json用于B装配，测试/文档为必要验证产物。没有将示例入口伪装为插件内部文件，也不声称单个提交已经完成全部Phase2业务插件的独立分支接入证明。具体体验、模块职责及原文来源见 [插件说明](../plugins/stats/README.md)。本轮不推送、不建标签，final和VSCode保持原样。

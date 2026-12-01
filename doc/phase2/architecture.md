@@ -104,3 +104,7 @@ Shape.kind 与 SVG tag 分离；默认 kind=tag，自定义 kind 序列化为 da
 Main.run → CodeAssembly.load或ConfigAssembly.load；后者经PluginConfig.read、PluginLoader.load、PluginResolver.resolve得到真实清单和default；两者共用PluginManager.activate → ExtensionRegistry.stage，在发布前比较ContributionSet。公开PluginActivationContext只包装四个暂存方法并提供冻结options。核心运行源码未为加载修改，仅增加三份公开协议及导出；去掉Runtime旧activate回调，核心单测直接用registry.stage。
 
 当前四扩展点清单与契约报错、模块解析及A/B例子详见 [装配表](assembly.md)，实际依赖图为 [stage3.puml](diagrams/stage3.puml)。既有stage2图保留为历史，不表示当前缺少loader。注册名仅按框架四类别分派，加载器没有具体业务插件分支。
+
+## stats扩展点清单增补
+
+Command新增实现@svgframe/plugin-stats：StatsPlugin.activate注册StatsCommand，原CommandDispatcher.dispatch/help调用prepare/execute并显示syntax。缺省未启用时unknown command；违反零参数规则报usage: stats；requiresDocument拦截未初始化查询。PreparedStatsCommand只使用公共查询副本，ShapeStatistics/StatsFormatter封装业务；无内核/加载器改变。源码路径plugins/stats/src各同名类文件，包内README含独立测试入口。

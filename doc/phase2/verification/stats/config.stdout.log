@@ -1,0 +1,46 @@
+svg-editor 0.1 — type 'help' for commands
+svg> Available commands:
+  read <file.svg>
+  save [file.svg]
+  canvas [w h]
+  init [w] [h]
+  create <type> <id> [params] [in <containerId>]
+  move <id> <dx> <dy>
+  scale <id> <factor>
+  set <id> <attr> <value>
+  delete <id>
+  group <newGid> <id1> <id2>…
+  ungroup <gid>
+  addto <gid> <id>
+  front <id>
+  back <id>
+  undo
+  redo
+  tree [id]
+  show <id>
+  help
+  stats
+Create parameters (after type and id):
+  rect x y w h [fill]
+  circle cx cy r [fill]
+  ellipse cx cy rx ry [fill]
+  line x1 y1 x2 y2 [stroke]
+  text x y "content"
+  g
+All types support: in <containerId>
+EOF exits the editor.
+svg> error: no document. use 'init' or 'read' first
+svg> canvas 800x600 created
+svg> (total 0, containers 0)
+svg> g#outer created
+svg> text#t created in g#outer
+svg> rect#r created in g#outer
+svg> text: 1  rect: 1  (total 2, containers 1)
+svg> g#outer moved by (1,2)
+svg> undone: g#outer moved by (1,2)
+svg> text: 1  rect: 1  (total 2, containers 1)
+svg> redone: g#outer moved by (1,2)
+svg> error: usage: stats
+svg> text: 1  rect: 1  (total 2, containers 1)
+svg> saved to saved.svg (3 elements)
+svg> 

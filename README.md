@@ -113,6 +113,10 @@ read 对缺失或空 ID 自动分配标签名加序号，先预留所有显式 I
 
 ## CLI 插件装配（阶段3）
 
-`npm run cli`默认读cwd下可选的plugins.config.json，当前提交为空集合；也可`npm run cli -- --config <文件>`。无配置仍是六图形/19命令。代码和配置装配共用清单核验及回滚；详细格式、代码入口和测试插件体验见 [装配说明](doc/phase2/assembly.md)。
+`npm run cli`默认读cwd下可选的plugins.config.json，当前已启用stats（阶段3时为空）；也可`npm run cli -- --config <文件>`。无配置仍是六图形/19命令。代码和配置装配共用清单核验及回滚；详细格式、代码入口和测试插件体验见 [装配说明](doc/phase2/assembly.md)。
 
 验证仍为`npm test`和`npm run check`，包含独立测试插件。代码装配演示可运行`node tests/plugins/code-entry.mjs`（先构建）；该演示只加载fixture，不含正式业务插件。再次保存A/B真实输出：`node scripts/phase2/capture-assembly-evidence.mjs .phase2-work/my-assembly-evidence`。
+
+## stats已接入
+
+`npm run cli`后输入`init`、`stats`即可体验；根plugins.config.json可单独禁用。代码装配体验：`node examples/plugins/stats-code.mjs`（先构建）。精确输出、独立测试与模块职责见 [stats插件](plugins/stats/README.md)。
