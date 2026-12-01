@@ -1,0 +1,2982 @@
+{
+  "provenance": {
+    "base": "565584a3e4bc025920c0ed82414e4cb1a9ab8638",
+    "target": "c18aa950233a52c7e10fbc51970c703273ffda16",
+    "toolSha256": "97a8f41aab49746cecc4a718806fe4990340ed0c955fb72d6eafea901c1f5e02",
+    "responsibilitiesSha256": "b1ec05e900f82d08be916ee13ccafe6cb4343f2bc0bb00c60b092017a62a422d",
+    "node": "v24.12.0",
+    "typescript": "5.9.3",
+    "source": "git ls-tree/git show of resolved commits only",
+    "beforeHash": "b1d681338aac5974dc30a6552dacb02cf260522448fc241dd7d013f8aa1eced8",
+    "afterHash": "926187e60bc639b5e0aa72699bd971b00a78967810a7bef541fbc173502619dc"
+  },
+  "before": [
+    {
+      "path": ".gitignore",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "README.md",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/README.md",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/acceptance/README.md",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/acceptance/demo.png",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/acceptance/final-check.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/acceptance/flowchart.png",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/acceptance/section6.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/acceptance/section6_1a.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/acceptance/tests.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/architecture.puml",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/requirements.md",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "examples/acceptance/demo.svg",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "examples/acceptance/flowchart.svg",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "examples/acceptance/other.svg",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "examples/acceptance/section6.txt",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "examples/acceptance/section6_1a.txt",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "examples/history.txt",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "examples/intro.txt",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "examples/io.txt",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "examples/preview.svg",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "examples/structure.txt",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "package-lock.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "package.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "src/application/CommandDispatcher.ts",
+      "category": "core",
+      "reason": "Phase 1 generic kernel; Dispatcher/Factory still contain hardcoded assembly debt",
+      "responsibility": "注册命令查表、准备参数、能力上下文执行与 help；旧版本直接装配19命令",
+      "sha256": "28a3c23fac41e484e6d83599eb1498e93a410b460b03a657c45d763966a05f07",
+      "bytes": 4494,
+      "physical": 64,
+      "nonempty": 64
+    },
+    {
+      "path": "src/application/CommandToken.ts",
+      "category": "core",
+      "reason": "Phase 1 generic kernel; Dispatcher/Factory still contain hardcoded assembly debt",
+      "responsibility": "带引号信息的命令词元值契约",
+      "sha256": "a0b8ffb74447678e705faad397ef1eaada2a2f275d157b9f3d80984c8e5a198a",
+      "bytes": 84,
+      "physical": 1,
+      "nonempty": 1
+    },
+    {
+      "path": "src/application/EditorSession.ts",
+      "category": "core",
+      "reason": "Phase 1 generic kernel; Dispatcher/Factory still contain hardcoded assembly debt",
+      "responsibility": "活动文档、候选编辑发布、历史与文档生命周期边界",
+      "sha256": "ea9151c297052a058b7f98178cc82ccb57741380bf2ec41bb54e2eab5e7cf2c6",
+      "bytes": 3435,
+      "physical": 69,
+      "nonempty": 69
+    },
+    {
+      "path": "src/application/History.ts",
+      "category": "core",
+      "reason": "Phase 1 generic kernel; Dispatcher/Factory still contain hardcoded assembly debt",
+      "responsibility": "不可变 undo/redo 两栈与文档命令屏障",
+      "sha256": "c5fa35b2bbb228a003e5e090b4b18f384ec0c5b17feee684a6a2af283847ce6e",
+      "bytes": 1345,
+      "physical": 27,
+      "nonempty": 27
+    },
+    {
+      "path": "src/application/HistoryEntry.ts",
+      "category": "core",
+      "reason": "Phase 1 generic kernel; Dispatcher/Factory still contain hardcoded assembly debt",
+      "responsibility": "一次编辑的前后文档快照及说明",
+      "sha256": "27ca2c3144166487652769e5d8ebeb934ab600f6991c90106d1955111b60b962",
+      "bytes": 650,
+      "physical": 15,
+      "nonempty": 15
+    },
+    {
+      "path": "src/application/HistoryTransition.ts",
+      "category": "core",
+      "reason": "Phase 1 generic kernel; Dispatcher/Factory still contain hardcoded assembly debt",
+      "responsibility": "一次历史移动的文档、历史及说明契约",
+      "sha256": "8de354fd15cbcc2e4379d68e33baeee32eea05b08ab37de6ef929149ba0c3ba4",
+      "bytes": 242,
+      "physical": 7,
+      "nonempty": 7
+    },
+    {
+      "path": "src/application/commands/AddToCommand.ts",
+      "category": "plugins",
+      "reason": "Phase 1 concrete command",
+      "responsibility": "将子树移动到目标容器末尾",
+      "sha256": "c29dfe7867455f7daf1bc9309b97a075ee4bd93e93d3683450795e4d031cf710",
+      "bytes": 599,
+      "physical": 15,
+      "nonempty": 15
+    },
+    {
+      "path": "src/application/commands/BackCommand.ts",
+      "category": "plugins",
+      "reason": "Phase 1 concrete command",
+      "responsibility": "兄弟节点置底",
+      "sha256": "0003e20ab3001aab308b14ea5499dd92a91d3f54697a598dd2f6ef3d94bce519",
+      "bytes": 519,
+      "physical": 15,
+      "nonempty": 15
+    },
+    {
+      "path": "src/application/commands/CanvasCommand.ts",
+      "category": "plugins",
+      "reason": "Phase 1 concrete command",
+      "responsibility": "画布查询及调整尺寸",
+      "sha256": "80a438923a7cd785460f52cf735312527f4272ad314600d2c43625fe447ae62d",
+      "bytes": 675,
+      "physical": 13,
+      "nonempty": 13
+    },
+    {
+      "path": "src/application/commands/Command.ts",
+      "category": "core",
+      "reason": "Phase 1 generic kernel; Dispatcher/Factory still contain hardcoded assembly debt",
+      "responsibility": "注册命令元数据与准备方法；旧版本为执行接口",
+      "sha256": "fcbfeb6af560b9f042d3bb60270d2a34c9d2d81c0e95feb18364dd96abcded24",
+      "bytes": 128,
+      "physical": 2,
+      "nonempty": 2
+    },
+    {
+      "path": "src/application/commands/CreateCommand.ts",
+      "category": "plugins",
+      "reason": "Phase 1 concrete command",
+      "responsibility": "创建参数及 in 子句、请求图形注册表并挂接",
+      "sha256": "18d3f8c385cfd9108a0839f88917e3a4d568b04ad82cdc77ca462046bbe397c0",
+      "bytes": 1131,
+      "physical": 24,
+      "nonempty": 24
+    },
+    {
+      "path": "src/application/commands/DeleteCommand.ts",
+      "category": "plugins",
+      "reason": "Phase 1 concrete command",
+      "responsibility": "删除完整子树",
+      "sha256": "2615777f2e480134df4630a5c4e6e1d7f1ce464062de1abcb2815e3a0088c679",
+      "bytes": 548,
+      "physical": 16,
+      "nonempty": 16
+    },
+    {
+      "path": "src/application/commands/EditCommand.ts",
+      "category": "core",
+      "reason": "Phase 1 generic kernel; Dispatcher/Factory still contain hardcoded assembly debt",
+      "responsibility": "候选文档编辑的 Command 基类",
+      "sha256": "eef68f87d22470f92c0301ff46805bc3f46251656d685c821bca915837fad52d",
+      "bytes": 359,
+      "physical": 7,
+      "nonempty": 7
+    },
+    {
+      "path": "src/application/commands/FrontCommand.ts",
+      "category": "plugins",
+      "reason": "Phase 1 concrete command",
+      "responsibility": "兄弟节点置顶",
+      "sha256": "3c1f90e6cbd8ea02534b5375e61b47dc85211984f49cb3d4673586471db3d9fb",
+      "bytes": 523,
+      "physical": 15,
+      "nonempty": 15
+    },
+    {
+      "path": "src/application/commands/GroupCommand.ts",
+      "category": "plugins",
+      "reason": "Phase 1 concrete command",
+      "responsibility": "调用公共文档分组操作",
+      "sha256": "57e272fcd9a1b3d98f2375cea77ad6c43d787667fc139cfa03154a2273c22226",
+      "bytes": 601,
+      "physical": 15,
+      "nonempty": 15
+    },
+    {
+      "path": "src/application/commands/HelpCommand.ts",
+      "category": "plugins",
+      "reason": "Phase 1 concrete command",
+      "responsibility": "输出注册表生成的命令帮助",
+      "sha256": "34f7ad203cf557e1a29bf3f71dcef9eada75f682fbdfb3f6eb48b879b0177f2f",
+      "bytes": 297,
+      "physical": 9,
+      "nonempty": 9
+    },
+    {
+      "path": "src/application/commands/InitCommand.ts",
+      "category": "plugins",
+      "reason": "Phase 1 concrete command",
+      "responsibility": "初始化画布参数",
+      "sha256": "b495cd6c109bfa55f3cceef8846b818e1c03837561831e8f2e064d788c478b3e",
+      "bytes": 677,
+      "physical": 16,
+      "nonempty": 16
+    },
+    {
+      "path": "src/application/commands/MoveCommand.ts",
+      "category": "plugins",
+      "reason": "Phase 1 concrete command",
+      "responsibility": "递归平移参数及领域调用",
+      "sha256": "376791786c35a732610f41af4c93eb8f5b0a553da6ec483a3c2ace7c0c80759b",
+      "bytes": 784,
+      "physical": 21,
+      "nonempty": 21
+    },
+    {
+      "path": "src/application/commands/ReadCommand.ts",
+      "category": "plugins",
+      "reason": "Phase 1 concrete command",
+      "responsibility": "文档读入参数及端口调用",
+      "sha256": "46ccb1ab470ef79d740167fbb5455f1f2d51cd569cef82b1c9daf817fa3c7026",
+      "bytes": 433,
+      "physical": 10,
+      "nonempty": 10
+    },
+    {
+      "path": "src/application/commands/RedoCommand.ts",
+      "category": "plugins",
+      "reason": "Phase 1 concrete command",
+      "responsibility": "请求重做历史移动",
+      "sha256": "4818dbe0feda264fee3b098514a06665f1b93a416c3c6da66be80ba0fabde1d6",
+      "bytes": 318,
+      "physical": 8,
+      "nonempty": 8
+    },
+    {
+      "path": "src/application/commands/SaveCommand.ts",
+      "category": "plugins",
+      "reason": "Phase 1 concrete command",
+      "responsibility": "文档保存参数及端口调用",
+      "sha256": "6005e1b0233e535178f0cfabeae2d7b169745df2536e86b6b5708986622d5f5f",
+      "bytes": 444,
+      "physical": 10,
+      "nonempty": 10
+    },
+    {
+      "path": "src/application/commands/ScaleCommand.ts",
+      "category": "plugins",
+      "reason": "Phase 1 concrete command",
+      "responsibility": "正比例位置尺寸缩放参数",
+      "sha256": "7d01f6396cf1adcfc8cca6f47595c32ac382e97f474df86012e668e774abb44c",
+      "bytes": 715,
+      "physical": 19,
+      "nonempty": 19
+    },
+    {
+      "path": "src/application/commands/SetCommand.ts",
+      "category": "plugins",
+      "reason": "Phase 1 concrete command",
+      "responsibility": "属性设置参数及统一路由入口",
+      "sha256": "384a7948e90edcdfcf43693a1f682d32ae3a4c2d69e224ffdf8108cf4974d017",
+      "bytes": 724,
+      "physical": 17,
+      "nonempty": 17
+    },
+    {
+      "path": "src/application/commands/ShowCommand.ts",
+      "category": "plugins",
+      "reason": "Phase 1 concrete command",
+      "responsibility": "单节点详情查询",
+      "sha256": "9b5ee62379dc2d429e9663e6620d4e3c48dcff711a038966a08d8d17f9407059",
+      "bytes": 586,
+      "physical": 12,
+      "nonempty": 12
+    },
+    {
+      "path": "src/application/commands/TreeCommand.ts",
+      "category": "plugins",
+      "reason": "Phase 1 concrete command",
+      "responsibility": "树查询参数及显示端口调用",
+      "sha256": "9b49142041628b09c12082980f31d25872b98a22c415fd6dd2fe7b6688850595",
+      "bytes": 597,
+      "physical": 12,
+      "nonempty": 12
+    },
+    {
+      "path": "src/application/commands/UndoCommand.ts",
+      "category": "plugins",
+      "reason": "Phase 1 concrete command",
+      "responsibility": "请求撤销历史移动",
+      "sha256": "fb45dee8a07a6010506539adabd4b3d7ef13bef36eae6899ab565d2953471652",
+      "bytes": 318,
+      "physical": 8,
+      "nonempty": 8
+    },
+    {
+      "path": "src/application/commands/UngroupCommand.ts",
+      "category": "plugins",
+      "reason": "Phase 1 concrete command",
+      "responsibility": "解散容器领域操作",
+      "sha256": "6225b3bba7811d7ff991a377cf7cc079d056755c29dbf4c2408c49e22bb9a387",
+      "bytes": 524,
+      "physical": 15,
+      "nonempty": 15
+    },
+    {
+      "path": "src/application/ports/DocumentCodec.ts",
+      "category": "core",
+      "reason": "Phase 1 generic kernel; Dispatcher/Factory still contain hardcoded assembly debt",
+      "responsibility": "文档和 SVG 的编解码端口",
+      "sha256": "39526a4794d3555173334c3dd5fee4039bf86e04ed54d8b7f27f521b03bf391b",
+      "bytes": 246,
+      "physical": 5,
+      "nonempty": 5
+    },
+    {
+      "path": "src/application/ports/DocumentDisplay.ts",
+      "category": "core",
+      "reason": "Phase 1 generic kernel; Dispatcher/Factory still contain hardcoded assembly debt",
+      "responsibility": "树及节点详情显示端口",
+      "sha256": "b3d208983cdbfc3ccb4289035f736abcb3385466d8bad7d230c47d01697b9f2e",
+      "bytes": 210,
+      "physical": 5,
+      "nonempty": 5
+    },
+    {
+      "path": "src/application/ports/DocumentStore.ts",
+      "category": "core",
+      "reason": "Phase 1 generic kernel; Dispatcher/Factory still contain hardcoded assembly debt",
+      "responsibility": "同步文档读取及写入端口",
+      "sha256": "b6606ba41b062e0920149d187e3f05689b97a79bdb1d438663f36a7e4bdb6158",
+      "bytes": 111,
+      "physical": 4,
+      "nonempty": 4
+    },
+    {
+      "path": "src/bootstrap/Main.ts",
+      "category": "assembly",
+      "reason": "Phase 1 host/composition",
+      "responsibility": "历史版进程宿主入口；重构版为兼容旧路径的Main薄转发",
+      "sha256": "eae2a9df19eefb191d19241b090d3ccd6330f33e3702ef49795d9292515bf0ae",
+      "bytes": 1229,
+      "physical": 25,
+      "nonempty": 25
+    },
+    {
+      "path": "src/domain/factory/CircleDefinition.ts",
+      "category": "plugins",
+      "reason": "Phase 1 concrete shape/provider",
+      "responsibility": "内置圆形创建及 SVG 读回",
+      "sha256": "2d926524194d1fcae1a893fac51bc538eba4ecd7eff0dca5f723f6f6251cf385",
+      "bytes": 715,
+      "physical": 15,
+      "nonempty": 15
+    },
+    {
+      "path": "src/domain/factory/EllipseDefinition.ts",
+      "category": "plugins",
+      "reason": "Phase 1 concrete shape/provider",
+      "responsibility": "内置椭圆创建及 SVG 读回",
+      "sha256": "0259018866a3ecc65e335b9b7388a8faf85dfeedb3e54d92a7e7be6bc6844681",
+      "bytes": 751,
+      "physical": 15,
+      "nonempty": 15
+    },
+    {
+      "path": "src/domain/factory/GroupDefinition.ts",
+      "category": "plugins",
+      "reason": "Phase 1 concrete shape/provider",
+      "responsibility": "内置普通容器创建及 SVG 读回",
+      "sha256": "b04cfe63d56e2197eceab005052ee92cbaf7d700f842c3e0322fac74aab51e5b",
+      "bytes": 490,
+      "physical": 13,
+      "nonempty": 13
+    },
+    {
+      "path": "src/domain/factory/LineDefinition.ts",
+      "category": "plugins",
+      "reason": "Phase 1 concrete shape/provider",
+      "responsibility": "内置线段创建及 SVG 读回",
+      "sha256": "c510dfb7314d97275896c5c7a20d100abcb437d514a6320918f58676e68f178a",
+      "bytes": 729,
+      "physical": 15,
+      "nonempty": 15
+    },
+    {
+      "path": "src/domain/factory/RectangleDefinition.ts",
+      "category": "plugins",
+      "reason": "Phase 1 concrete shape/provider",
+      "responsibility": "内置矩形创建及 SVG 读回",
+      "sha256": "69629824b67644a79a3c3cb16184a0f6879c284022f4693214d3cbb69e68c493",
+      "bytes": 767,
+      "physical": 15,
+      "nonempty": 15
+    },
+    {
+      "path": "src/domain/factory/ShapeDefinition.ts",
+      "category": "core",
+      "reason": "Phase 1 generic kernel; Dispatcher/Factory still contain hardcoded assembly debt",
+      "responsibility": "旧形状创建与 SVG 工厂接口",
+      "sha256": "7cbacd7173a64f1040341de4132890e4c7a014c70a719a9f9408ed51d229d998",
+      "bytes": 179,
+      "physical": 2,
+      "nonempty": 2
+    },
+    {
+      "path": "src/domain/factory/ShapeFactory.ts",
+      "category": "core",
+      "reason": "Phase 1 generic kernel; Dispatcher/Factory still contain hardcoded assembly debt",
+      "responsibility": "旧六类型注册映射和属性读回装配",
+      "sha256": "cddfe35a0d2f661022771c50a70257931de8b1b94e7dd13591cd3ab52d896ce2",
+      "bytes": 1626,
+      "physical": 34,
+      "nonempty": 34
+    },
+    {
+      "path": "src/domain/factory/TextDefinition.ts",
+      "category": "plugins",
+      "reason": "Phase 1 concrete shape/provider",
+      "responsibility": "内置文字创建及 SVG 读回",
+      "sha256": "2365fe5c75ed72d33b84464d943867b6f7897463806a702edb80a7782baad476",
+      "bytes": 572,
+      "physical": 13,
+      "nonempty": 13
+    },
+    {
+      "path": "src/domain/model/Canvas.ts",
+      "category": "core",
+      "reason": "Phase 1 generic kernel; Dispatcher/Factory still contain hardcoded assembly debt",
+      "responsibility": "根画布尺寸及子树所有权",
+      "sha256": "b9a30aaff4745fb417933d65d0048ed635d7507f88b83c418c1ab794e4947eae",
+      "bytes": 1088,
+      "physical": 29,
+      "nonempty": 29
+    },
+    {
+      "path": "src/domain/model/Circle.ts",
+      "category": "plugins",
+      "reason": "Phase 1 concrete shape/provider",
+      "responsibility": "圆几何、属性、变换及克隆",
+      "sha256": "af4b7763d8ae003db56d7999ee0d2e8b0ae9a0e10fc77b594494dc3dd4fee750",
+      "bytes": 1585,
+      "physical": 44,
+      "nonempty": 44
+    },
+    {
+      "path": "src/domain/model/ContainerShape.ts",
+      "category": "core",
+      "reason": "Phase 1 generic kernel; Dispatcher/Factory still contain hardcoded assembly debt",
+      "responsibility": "Composite 子树所有权、递归变换及遍历",
+      "sha256": "df450c9e200c78205a99165541525c4df924fe474b0f2bfdb423e1e81c3e444e",
+      "bytes": 2986,
+      "physical": 53,
+      "nonempty": 53
+    },
+    {
+      "path": "src/domain/model/DocumentMemento.ts",
+      "category": "core",
+      "reason": "Phase 1 generic kernel; Dispatcher/Factory still contain hardcoded assembly debt",
+      "responsibility": "封装文档克隆快照",
+      "sha256": "24040a7d9cb2fcab99627661f2f258eca148c45c9bb27d511c8898ae83ab2889",
+      "bytes": 252,
+      "physical": 6,
+      "nonempty": 6
+    },
+    {
+      "path": "src/domain/model/Ellipse.ts",
+      "category": "plugins",
+      "reason": "Phase 1 concrete shape/provider",
+      "responsibility": "椭圆几何、属性、变换及克隆",
+      "sha256": "3bc7557be7aff2cade5e61b42a5f99e50d4b9216993761def4eb04634ebefd78",
+      "bytes": 1869,
+      "physical": 49,
+      "nonempty": 49
+    },
+    {
+      "path": "src/domain/model/Group.ts",
+      "category": "plugins",
+      "reason": "Phase 1 concrete shape/provider",
+      "responsibility": "普通 g 容器多态克隆",
+      "sha256": "05e76f5370beec02adf56a829a1c53dc14c184e1bbd5bc75c86aafdd59677dd4",
+      "bytes": 303,
+      "physical": 10,
+      "nonempty": 10
+    },
+    {
+      "path": "src/domain/model/GroupingPlan.ts",
+      "category": "core",
+      "reason": "Phase 1 generic kernel; Dispatcher/Factory still contain hardcoded assembly debt",
+      "responsibility": "共同祖先及原 DFS 顺序的分组计划",
+      "sha256": "f931663bc4ba80a638db53df147bf5393c4d658d7f8f11ce1d09f36fe2a437b9",
+      "bytes": 1944,
+      "physical": 51,
+      "nonempty": 51
+    },
+    {
+      "path": "src/domain/model/Line.ts",
+      "category": "plugins",
+      "reason": "Phase 1 concrete shape/provider",
+      "responsibility": "线段端点、属性、变换及克隆",
+      "sha256": "bfd87a8c79cd11826ba3b7e8436de383b6d5cb73c012a41997a0284b0283fad8",
+      "bytes": 1967,
+      "physical": 53,
+      "nonempty": 53
+    },
+    {
+      "path": "src/domain/model/Numbers.ts",
+      "category": "core",
+      "reason": "Phase 1 generic kernel; Dispatcher/Factory still contain hardcoded assembly debt",
+      "responsibility": "数值解析、有限性及正缩放约束",
+      "sha256": "591c0f48dad3eede4e9f5e773012b1687ec384cb7e9884969657f4b72222827e",
+      "bytes": 902,
+      "physical": 24,
+      "nonempty": 24
+    },
+    {
+      "path": "src/domain/model/Rectangle.ts",
+      "category": "plugins",
+      "reason": "Phase 1 concrete shape/provider",
+      "responsibility": "矩形几何、属性、变换及克隆",
+      "sha256": "a04e015ca7bdec9c79570a26e074dfbd2bdcc09b3d0d8f0fe29f56ded1b3df7f",
+      "bytes": 1929,
+      "physical": 49,
+      "nonempty": 49
+    },
+    {
+      "path": "src/domain/model/Shape.ts",
+      "category": "core",
+      "reason": "Phase 1 generic kernel; Dispatcher/Factory still contain hardcoded assembly debt",
+      "responsibility": "图形抽象、封装样式、视图、发射与结构契约",
+      "sha256": "6f855b85d721f7cf17b17082f143640cd812567b35166cfde7837983bfc47fd9",
+      "bytes": 1717,
+      "physical": 40,
+      "nonempty": 40
+    },
+    {
+      "path": "src/domain/model/ShapeView.ts",
+      "category": "core",
+      "reason": "Phase 1 generic kernel; Dispatcher/Factory still contain hardcoded assembly debt",
+      "responsibility": "冻结图形查询视图",
+      "sha256": "f71d72e5cb63ea39ce65864097a350fed25494ebb1b1bf91c19c1db46d369107",
+      "bytes": 204,
+      "physical": 7,
+      "nonempty": 7
+    },
+    {
+      "path": "src/domain/model/Style.ts",
+      "category": "core",
+      "reason": "Phase 1 generic kernel; Dispatcher/Factory still contain hardcoded assembly debt",
+      "responsibility": "可设样式白名单与属性克隆",
+      "sha256": "020328f2d9a2a9dd3fea862e662ec0085006cb9c69f9fc1de80379c164c36a49",
+      "bytes": 649,
+      "physical": 16,
+      "nonempty": 16
+    },
+    {
+      "path": "src/domain/model/SvgDocument.ts",
+      "category": "core",
+      "reason": "Phase 1 generic kernel; Dispatcher/Factory still contain hardcoded assembly debt",
+      "responsibility": "画布、唯一ID索引、父子关系及完整候选事务",
+      "sha256": "4ab9d024bcb03632f71cbb2924d7c02c35aad313171699223cfcf25f2a9b0d51",
+      "bytes": 5608,
+      "physical": 130,
+      "nonempty": 130
+    },
+    {
+      "path": "src/domain/model/TextShape.ts",
+      "category": "plugins",
+      "reason": "Phase 1 concrete shape/provider",
+      "responsibility": "文字坐标、内容、属性、变换及克隆",
+      "sha256": "87c0371cd6c8ee73fe51030b051d7be0b4db6dacee5af63c008f8ab82ca43c22",
+      "bytes": 1499,
+      "physical": 43,
+      "nonempty": 43
+    },
+    {
+      "path": "src/domain/ports/ShapeSink.ts",
+      "category": "core",
+      "reason": "Phase 1 generic kernel; Dispatcher/Factory still contain hardcoded assembly debt",
+      "responsibility": "与具体序列化器无关的图形发射端口",
+      "sha256": "9766a47addfb9dbfb3a615d004b29fdb7e1535c838e7f04166ff48da4b277cd8",
+      "bytes": 162,
+      "physical": 5,
+      "nonempty": 5
+    },
+    {
+      "path": "src/infrastructure/NodeDocumentStore.ts",
+      "category": "assembly",
+      "reason": "Phase 1 host/composition",
+      "responsibility": "Node 文件读取、原子写入适配器",
+      "sha256": "804c94142be0be934d281c0c002c2ef54616c62c65b427540ae6e3573cde1151",
+      "bytes": 937,
+      "physical": 21,
+      "nonempty": 21
+    },
+    {
+      "path": "src/infrastructure/SvgCodec.ts",
+      "category": "core",
+      "reason": "Phase 1 generic kernel; Dispatcher/Factory still contain hardcoded assembly debt",
+      "responsibility": "XML 源树、ID分配、注册类型读回及多态序列化",
+      "sha256": "f56dc5fe77e71da78f7ec6b9d7f245b226a6a1814f77cd4c178978865e27cccb",
+      "bytes": 3955,
+      "physical": 77,
+      "nonempty": 77
+    },
+    {
+      "path": "src/infrastructure/XmlElement.ts",
+      "category": "core",
+      "reason": "Phase 1 generic kernel; Dispatcher/Factory still contain hardcoded assembly debt",
+      "responsibility": "XML 暂存元素、属性、文本及子项",
+      "sha256": "f9f8d18f64cb0ce2bf2bc7804385580243d78fbbfc8ddc5f653d039f836227e5",
+      "bytes": 665,
+      "physical": 15,
+      "nonempty": 15
+    },
+    {
+      "path": "src/infrastructure/XmlShapeSink.ts",
+      "category": "core",
+      "reason": "Phase 1 generic kernel; Dispatcher/Factory still contain hardcoded assembly debt",
+      "responsibility": "SVG 属性/文字转义及格式输出",
+      "sha256": "f2e813fce30beb79ed782d37cd0f8a69fcc3d6b1dc7a61ab8f38d4707ae3f28b",
+      "bytes": 973,
+      "physical": 15,
+      "nonempty": 15
+    },
+    {
+      "path": "src/presentation/CommandLineParser.ts",
+      "category": "core",
+      "reason": "Phase 1 generic kernel; Dispatcher/Factory still contain hardcoded assembly debt",
+      "responsibility": "双引号、注释及颜色兼容的词元扫描",
+      "sha256": "6b8de08963f0143baa7a2c7217b2ba40c70e725cd85f066e3a6f5bcc2bd3216f",
+      "bytes": 1269,
+      "physical": 32,
+      "nonempty": 32
+    },
+    {
+      "path": "src/presentation/ErrorFormatter.ts",
+      "category": "core",
+      "reason": "Phase 1 generic kernel; Dispatcher/Factory still contain hardcoded assembly debt",
+      "responsibility": "统一单行 error 前缀",
+      "sha256": "88f807874c335a5490e1df421b1226bf651876002de76241f830fa2d5fae3bc0",
+      "bytes": 211,
+      "physical": 6,
+      "nonempty": 6
+    },
+    {
+      "path": "src/presentation/Repl.ts",
+      "category": "core",
+      "reason": "Phase 1 generic kernel; Dispatcher/Factory still contain hardcoded assembly debt",
+      "responsibility": "一行输入的解析、分发及异常显示边界",
+      "sha256": "08eb23f0fcf210928044fa2fdb89b53225a1649f08eb1fc39405b826d023885c",
+      "bytes": 672,
+      "physical": 13,
+      "nonempty": 13
+    },
+    {
+      "path": "src/presentation/ShapeFormatter.ts",
+      "category": "core",
+      "reason": "Phase 1 generic kernel; Dispatcher/Factory still contain hardcoded assembly debt",
+      "responsibility": "无类型分派的通用属性详情标签",
+      "sha256": "fa7c86d596a1250769269ed51b7f377e6a11fb3da6d7031d96dfd9e71a8db16b",
+      "bytes": 384,
+      "physical": 7,
+      "nonempty": 7
+    },
+    {
+      "path": "src/presentation/ShowRenderer.ts",
+      "category": "core",
+      "reason": "Phase 1 generic kernel; Dispatcher/Factory still contain hardcoded assembly debt",
+      "responsibility": "单节点描述输出",
+      "sha256": "1a0f059bce90dd361b6e2f534e99f290326dd895b8526aaf10143395e890ea77",
+      "bytes": 503,
+      "physical": 10,
+      "nonempty": 10
+    },
+    {
+      "path": "src/presentation/TextDocumentDisplay.ts",
+      "category": "core",
+      "reason": "Phase 1 generic kernel; Dispatcher/Factory still contain hardcoded assembly debt",
+      "responsibility": "显示端口到树/详情渲染器的桥接",
+      "sha256": "6d9eb10b9d6dafbda394258714e8254ce64da61cef64ebf56d109f2d99f96886",
+      "bytes": 578,
+      "physical": 10,
+      "nonempty": 10
+    },
+    {
+      "path": "src/presentation/TreeRenderer.ts",
+      "category": "core",
+      "reason": "Phase 1 generic kernel; Dispatcher/Factory still contain hardcoded assembly debt",
+      "responsibility": "通用树线条及按序标签链",
+      "sha256": "37af11ff8e2b73ae715bcf8a62605bb0b354e22c507298ce38b61a2bf8a8357d",
+      "bytes": 949,
+      "physical": 19,
+      "nonempty": 19
+    },
+    {
+      "path": "tests/domain/model.test.ts",
+      "category": "excluded",
+      "reason": "test, tooling, dependency or generated file"
+    },
+    {
+      "path": "tests/integration/acceptance.test.ts",
+      "category": "excluded",
+      "reason": "test, tooling, dependency or generated file"
+    },
+    {
+      "path": "tests/integration/architecture.test.ts",
+      "category": "excluded",
+      "reason": "test, tooling, dependency or generated file"
+    },
+    {
+      "path": "tests/integration/cli.test.ts",
+      "category": "excluded",
+      "reason": "test, tooling, dependency or generated file"
+    },
+    {
+      "path": "tests/integration/history.test.ts",
+      "category": "excluded",
+      "reason": "test, tooling, dependency or generated file"
+    },
+    {
+      "path": "tests/integration/io.test.ts",
+      "category": "excluded",
+      "reason": "test, tooling, dependency or generated file"
+    },
+    {
+      "path": "tests/integration/structure.test.ts",
+      "category": "excluded",
+      "reason": "test, tooling, dependency or generated file"
+    },
+    {
+      "path": "tsconfig.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    }
+  ],
+  "after": [
+    {
+      "path": ".gitattributes",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": ".gitignore",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "README.md",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/README.md",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/acceptance/README.md",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/acceptance/demo.png",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/acceptance/final-check.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/acceptance/flowchart.png",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/acceptance/section6.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/acceptance/section6_1a.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/acceptance/tests.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/architecture.puml",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/README.md",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/adr/001-attribute-transaction.md",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/adr/002-box-invariants.md",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/adr/003-dirty-tags.md",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/adr/004-registration-loader.md",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/adr/005-metrics-history.md",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/adr/006-extension-failures.md",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/adr/007-module-resolution.md",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/architecture.md",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/assembly.md",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/baseline/README.md",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/baseline/final/all-commands.input.txt",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/baseline/final/all-commands.other.svg",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/baseline/final/all-commands.saved.svg",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/baseline/final/all-commands.stderr.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/baseline/final/all-commands.stdout.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/baseline/final/install.stderr.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/baseline/final/install.stdout.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/baseline/final/manifest.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/baseline/final/section6.demo.svg",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/baseline/final/section6.input.txt",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/baseline/final/section6.other.svg",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/baseline/final/section6.stderr.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/baseline/final/section6.stdout.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/baseline/final/section6_1a.flowchart.svg",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/baseline/final/section6_1a.input.txt",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/baseline/final/section6_1a.other.svg",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/baseline/final/section6_1a.stderr.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/baseline/final/section6_1a.stdout.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/baseline/final/tests.stderr.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/baseline/final/tests.stdout.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/baseline/final/typecheck.stderr.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/baseline/final/typecheck.stdout.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/diagrams/after.puml",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/diagrams/before.puml",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/diagrams/stage2.puml",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/diagrams/stage3.puml",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/metrics-plan.md",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/migrations.md",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/requirements.md",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/stage2-report.md",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/metrics-committed/manifest.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/metrics-committed/tests.stderr.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/metrics-committed/tests.stdout.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage2-final/install.stderr.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage2-final/install.stdout.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage2-final/manifest.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage2-final/tests.stderr.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage2-final/tests.stdout.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage2-final/typecheck.stderr.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage2-final/typecheck.stdout.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage2-verified/install.stderr.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage2-verified/install.stdout.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage2-verified/manifest.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage2-verified/tests.stderr.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage2-verified/tests.stdout.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage2-verified/typecheck.stderr.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage2-verified/typecheck.stdout.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage2/install.stderr.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage2/install.stdout.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage2/manifest.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage2/tests.stderr.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage2/tests.stdout.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage2/typecheck.stderr.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage2/typecheck.stdout.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage3/assembly/assembly-A.stderr.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage3/assembly/assembly-A.stdout.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage3/assembly/assembly-A.svg",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage3/assembly/assembly-B.stderr.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage3/assembly/assembly-B.stdout.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage3/assembly/assembly-B.svg",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage3/assembly/assembly-config.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage3/assembly/assembly-input.txt",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage3/assembly/manifest.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage3/clean/install.stderr.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage3/clean/install.stdout.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage3/clean/manifest.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage3/clean/tests.stderr.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage3/clean/tests.stdout.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage3/clean/typecheck.stderr.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/phase2/verification/stage3/clean/typecheck.stdout.log",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/requirements.md",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/transcript/all-commands.txt",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/vscode/README.md",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/vscode/acceptance.md",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/vscode/final-review.md",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/vscode/observations.md",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/vscode/screenshots/01-file-badges.jpg",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/vscode/screenshots/02-outline-navigation.jpg",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/vscode/screenshots/03-unsaved-update.jpg",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/vscode/screenshots/04-incomplete-xml.jpg",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/vscode/screenshots/05-repaired-outline.jpg",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "doc/vscode/screenshots/manifest.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "docs/metrics/README.md",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "docs/metrics/stage2/README.md",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "docs/metrics/stage2/complexity.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "docs/metrics/stage2/delta.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "docs/metrics/stage2/loc.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "docs/metrics/stage2/tracked-files.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "examples/acceptance/demo.svg",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "examples/acceptance/flowchart.svg",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "examples/acceptance/other.svg",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "examples/acceptance/section6.txt",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "examples/acceptance/section6_1a.txt",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "examples/history.txt",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "examples/intro.txt",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "examples/io.txt",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "examples/preview.svg",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "examples/structure.txt",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "package-lock.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "package.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "packages/builtins/package.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "packages/builtins/src/BuiltinCommands.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "内置19命令的有序注册装配",
+      "sha256": "cb5576d3b2da70f206ca4f1544d8856cc7eb4ed0a23072bab391306812ec8172",
+      "bytes": 4226,
+      "physical": 44,
+      "nonempty": 44
+    },
+    {
+      "path": "packages/builtins/src/BuiltinShapes.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "内置六图形提供者的有序注册装配",
+      "sha256": "8d2d5ee153276c6ba9ed7bf37b1be7a1c31d2afb0cd35d9140f882edcea0f1e2",
+      "bytes": 823,
+      "physical": 17,
+      "nonempty": 17
+    },
+    {
+      "path": "packages/builtins/src/CommandRegistration.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "内置命令元数据及参数构造封装",
+      "sha256": "3a1c7e856a2f90bafb8d5c4e08444fbd40cd63c5ea9c7669ae90f4bd18971506",
+      "bytes": 751,
+      "physical": 20,
+      "nonempty": 20
+    },
+    {
+      "path": "packages/builtins/src/commands/AddToCommand.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "将子树移动到目标容器末尾",
+      "sha256": "d1df3c7263e79fdf4a77e65dd68617527b748e6cdd8b343526175653a0bf3b0b",
+      "bytes": 642,
+      "physical": 18,
+      "nonempty": 18
+    },
+    {
+      "path": "packages/builtins/src/commands/BackCommand.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "兄弟节点置底",
+      "sha256": "74443ef6450c841c285771f6b8ae871871c6f8abe2f0d3e7e11c4c7e8acbfe5f",
+      "bytes": 556,
+      "physical": 17,
+      "nonempty": 17
+    },
+    {
+      "path": "packages/builtins/src/commands/CanvasCommand.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "画布查询及调整尺寸",
+      "sha256": "fa10e1e32cfdfe4598583efc1a9aaf6a89c03f220b6962ea46a0625c57087d9d",
+      "bytes": 733,
+      "physical": 17,
+      "nonempty": 17
+    },
+    {
+      "path": "packages/builtins/src/commands/CreateCommand.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "创建参数及 in 子句、请求图形注册表并挂接",
+      "sha256": "402b7ece17033725aa9fffc6e2e20dbfc030ddfa1669534f123f6372d5174c8e",
+      "bytes": 1157,
+      "physical": 26,
+      "nonempty": 26
+    },
+    {
+      "path": "packages/builtins/src/commands/DeleteCommand.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "删除完整子树",
+      "sha256": "d60bf27d93c5e81f73e51142a9e00f0a15343f33d7e03a810fbe8a3333eee2b2",
+      "bytes": 589,
+      "physical": 18,
+      "nonempty": 18
+    },
+    {
+      "path": "packages/builtins/src/commands/FrontCommand.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "兄弟节点置顶",
+      "sha256": "db1d9cbd1e67f4aff098ca2bde9b5474a7e90da2657f7a1187804ddd82bf10fe",
+      "bytes": 560,
+      "physical": 17,
+      "nonempty": 17
+    },
+    {
+      "path": "packages/builtins/src/commands/GroupCommand.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "调用公共文档分组操作",
+      "sha256": "246fdd3e689c367dec78cd8b29bc989c8b6cf0d1e89747124f3652e3b3e2e450",
+      "bytes": 644,
+      "physical": 18,
+      "nonempty": 18
+    },
+    {
+      "path": "packages/builtins/src/commands/HelpCommand.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "输出注册表生成的命令帮助",
+      "sha256": "482d6a78b1235fb1078904acc810d20b7f775887e2ef809feb857dbcdd070ae0",
+      "bytes": 367,
+      "physical": 13,
+      "nonempty": 13
+    },
+    {
+      "path": "packages/builtins/src/commands/InitCommand.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "初始化画布参数",
+      "sha256": "89d08a646304f77d1ce6175d89396d3d92f76ab89633698bd0e059e91914dbe2",
+      "bytes": 733,
+      "physical": 18,
+      "nonempty": 18
+    },
+    {
+      "path": "packages/builtins/src/commands/MoveCommand.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "递归平移参数及领域调用",
+      "sha256": "365fc045bd663262e2bda1ac9ca265508603d89de1915d200bf0e8f890b40619",
+      "bytes": 822,
+      "physical": 23,
+      "nonempty": 23
+    },
+    {
+      "path": "packages/builtins/src/commands/ReadCommand.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "文档读入参数及端口调用",
+      "sha256": "2d271fa00f03cbc27ccb711a8c51523cdf57f34dbd309de211085ec57af22b14",
+      "bytes": 500,
+      "physical": 14,
+      "nonempty": 14
+    },
+    {
+      "path": "packages/builtins/src/commands/RedoCommand.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "请求重做历史移动",
+      "sha256": "2978ac1214cd4adcf62008b592de97405c4b497ebe697d1b9ad21c33ddbbc7d9",
+      "bytes": 379,
+      "physical": 12,
+      "nonempty": 12
+    },
+    {
+      "path": "packages/builtins/src/commands/SaveCommand.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "文档保存参数及端口调用",
+      "sha256": "a045098c4a2453396587c7977d59bc7038d41462855249aaf2d285c1130e0d24",
+      "bytes": 511,
+      "physical": 14,
+      "nonempty": 14
+    },
+    {
+      "path": "packages/builtins/src/commands/ScaleCommand.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "正比例位置尺寸缩放参数",
+      "sha256": "9ad9da50aff42ca420b6f67cb665ff52610a82ebfecb0c3954e926edc2630798",
+      "bytes": 747,
+      "physical": 21,
+      "nonempty": 21
+    },
+    {
+      "path": "packages/builtins/src/commands/SetCommand.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "属性设置参数及统一路由入口",
+      "sha256": "118edd9812eaa63d45493a059a8136f2126102502a8dcc093c1779542b811d30",
+      "bytes": 781,
+      "physical": 21,
+      "nonempty": 21
+    },
+    {
+      "path": "packages/builtins/src/commands/ShowCommand.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "单节点详情查询",
+      "sha256": "d41851a4573203e80e6c701de4e4561ac7e264d8821cd58b253bfc8da23264c8",
+      "bytes": 650,
+      "physical": 17,
+      "nonempty": 17
+    },
+    {
+      "path": "packages/builtins/src/commands/TreeCommand.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "树查询参数及显示端口调用",
+      "sha256": "708ea67dd6bb6000bf77e157d34581230e09e41c6886b5fbca2c6630539c99ae",
+      "bytes": 661,
+      "physical": 17,
+      "nonempty": 17
+    },
+    {
+      "path": "packages/builtins/src/commands/UndoCommand.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "请求撤销历史移动",
+      "sha256": "45c50bf323ef3016bbdd7549a8a9915b3f258f4710df3478c557bae4f451ce6d",
+      "bytes": 379,
+      "physical": 12,
+      "nonempty": 12
+    },
+    {
+      "path": "packages/builtins/src/commands/UngroupCommand.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "解散容器领域操作",
+      "sha256": "24dc6fc85ba528a8390ca33aa7ef4ae659d5d088fb5ae8ceff3e2a2832764301",
+      "bytes": 561,
+      "physical": 17,
+      "nonempty": 17
+    },
+    {
+      "path": "packages/builtins/src/domain/Circle.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "圆几何、属性、变换及克隆",
+      "sha256": "e5770570b25eefca40b07379918fbfad5ab1e99ff958d4bf4161fff242eb0705",
+      "bytes": 1835,
+      "physical": 56,
+      "nonempty": 56
+    },
+    {
+      "path": "packages/builtins/src/domain/Ellipse.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "椭圆几何、属性、变换及克隆",
+      "sha256": "d8f00e8bfdeed5d7d9305de33b73399bedbba165549ee949e28663f0e4b15e25",
+      "bytes": 2169,
+      "physical": 64,
+      "nonempty": 64
+    },
+    {
+      "path": "packages/builtins/src/domain/Group.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "普通 g 容器多态克隆",
+      "sha256": "46437643e9c12f87daeefa03714e1b240db45657b0dae31f206d3ef0afdbc470",
+      "bytes": 342,
+      "physical": 14,
+      "nonempty": 14
+    },
+    {
+      "path": "packages/builtins/src/domain/Line.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "线段端点、属性、变换及克隆",
+      "sha256": "9b126664241031929d8864accc85795d1f7769e3b8b037710f8c47b520cac517",
+      "bytes": 2283,
+      "physical": 68,
+      "nonempty": 68
+    },
+    {
+      "path": "packages/builtins/src/domain/Rectangle.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "矩形几何、属性、变换及克隆",
+      "sha256": "cc6834e8322ba86b71a18a450f3059bfda0e839e503156fde70c6b33f421da60",
+      "bytes": 2229,
+      "physical": 64,
+      "nonempty": 64
+    },
+    {
+      "path": "packages/builtins/src/domain/TextShape.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "文字坐标、内容、属性、变换及克隆",
+      "sha256": "fc5af8b61f6692a30efea66950c1707044b24f3bce3fdf0af85bd63c305dfa66",
+      "bytes": 1755,
+      "physical": 57,
+      "nonempty": 57
+    },
+    {
+      "path": "packages/builtins/src/index.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "包唯一公开导出入口",
+      "sha256": "a75a25ec1a350c459fc33918c4874dc3cdc7ecb9dd204dadce93547e4354186e",
+      "bytes": 1881,
+      "physical": 33,
+      "nonempty": 33
+    },
+    {
+      "path": "packages/builtins/src/shapes/BuiltinShapeProvider.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "内置类型通用属性读回及容器子项适配",
+      "sha256": "214539d373d5b7a372e9134901d4345d79c1fc564d95b06c1b96c7b19bd48edc",
+      "bytes": 1168,
+      "physical": 27,
+      "nonempty": 27
+    },
+    {
+      "path": "packages/builtins/src/shapes/CircleDefinition.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "内置圆形创建及 SVG 读回",
+      "sha256": "4858035aaaee5af2585fe54e5e00fd4f7a48225eb21540d3fb41277e20697da4",
+      "bytes": 1003,
+      "physical": 28,
+      "nonempty": 28
+    },
+    {
+      "path": "packages/builtins/src/shapes/EllipseDefinition.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "内置椭圆创建及 SVG 读回",
+      "sha256": "41b39be9d218a1339e8e3af5cd318ce4e09a9cf6d89c215d80d027159440dd6d",
+      "bytes": 1045,
+      "physical": 28,
+      "nonempty": 28
+    },
+    {
+      "path": "packages/builtins/src/shapes/GroupDefinition.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "内置普通容器创建及 SVG 读回",
+      "sha256": "bdbd858441df78309840f62987752d3ceff6be1b516bb306e6791167987b8e7f",
+      "bytes": 731,
+      "physical": 24,
+      "nonempty": 24
+    },
+    {
+      "path": "packages/builtins/src/shapes/LineDefinition.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "内置线段创建及 SVG 读回",
+      "sha256": "7018fbfab06117871dd81721d1e833a93ec41cca61965085c945e5ea3e85be55",
+      "bytes": 1019,
+      "physical": 28,
+      "nonempty": 28
+    },
+    {
+      "path": "packages/builtins/src/shapes/RectangleDefinition.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "内置矩形创建及 SVG 读回",
+      "sha256": "731c6f880cfc2376e0bf5d17aaa2748783dd7c66638b0e693e462c3f5a0a0ff6",
+      "bytes": 1051,
+      "physical": 28,
+      "nonempty": 28
+    },
+    {
+      "path": "packages/builtins/src/shapes/TextDefinition.ts",
+      "category": "plugins",
+      "reason": "registered implementation",
+      "responsibility": "内置文字创建及 SVG 读回",
+      "sha256": "b08ae871815776b6282ae3b7a91c8b620dafee2347cdccfcd4d61139a8877df3",
+      "bytes": 799,
+      "physical": 22,
+      "nonempty": 22
+    },
+    {
+      "path": "packages/builtins/tsconfig.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "packages/core/package.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "packages/core/src/codec/SvgCodec.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "XML 源树、ID分配、注册类型读回及多态序列化",
+      "sha256": "1225f66c9e041e3d4c03410344ea7706bb7112a9a5ec23cc217fc67a3f14e4da",
+      "bytes": 4719,
+      "physical": 114,
+      "nonempty": 114
+    },
+    {
+      "path": "packages/core/src/codec/XmlElement.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "XML 暂存元素、属性、文本及子项",
+      "sha256": "a55a540801f8d05a7e7bf21f7482b276560f469a43dff4e9e432cb7d66cbdd40",
+      "bytes": 773,
+      "physical": 28,
+      "nonempty": 28
+    },
+    {
+      "path": "packages/core/src/codec/XmlShapeSink.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "SVG 属性/文字转义及格式输出",
+      "sha256": "7a74422e16b281100cec386a27a23190ca42e0c83beaa6e9c9a9683e5c01c7d1",
+      "bytes": 1061,
+      "physical": 23,
+      "nonempty": 23
+    },
+    {
+      "path": "packages/core/src/domain/Canvas.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "根画布尺寸及子树所有权",
+      "sha256": "b2c66c51230dcca03a13b5b119470bcff2f1ca805f737a11a41b7f34507e7d77",
+      "bytes": 1211,
+      "physical": 37,
+      "nonempty": 37
+    },
+    {
+      "path": "packages/core/src/domain/ContainerShape.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "Composite 子树所有权、递归变换及遍历",
+      "sha256": "c4824a3699957d62c64ac17735a8dd15fd38261a1e703eca610de5f5e6a485ec",
+      "bytes": 3376,
+      "physical": 77,
+      "nonempty": 77
+    },
+    {
+      "path": "packages/core/src/domain/DocumentMemento.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "封装文档克隆快照",
+      "sha256": "5d3b996f8ed50334fc77282a58a0650b4253ee96286458c8653ef0958bbe154e",
+      "bytes": 282,
+      "physical": 10,
+      "nonempty": 10
+    },
+    {
+      "path": "packages/core/src/domain/DocumentReadContext.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "冻结节点树的只读快照查询及结构校验上下文",
+      "sha256": "190e606c43472f7d51d7f1d7d3235daadb2ffe8c3954ec54fc83226445127bf7",
+      "bytes": 1284,
+      "physical": 39,
+      "nonempty": 39
+    },
+    {
+      "path": "packages/core/src/domain/GroupingPlan.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "共同祖先及原 DFS 顺序的分组计划",
+      "sha256": "f08ef620dccbe62ff01656282c6c0aa273bbafaa8be9dab61f166ec58bcf4004",
+      "bytes": 2289,
+      "physical": 59,
+      "nonempty": 59
+    },
+    {
+      "path": "packages/core/src/domain/Numbers.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "数值解析、有限性及正缩放约束",
+      "sha256": "b96f659c55405161cd049bcf552686b7df1452cebcffd8f2544d04bca6f00748",
+      "bytes": 1090,
+      "physical": 34,
+      "nonempty": 34
+    },
+    {
+      "path": "packages/core/src/domain/Shape.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "图形抽象、封装样式、视图、发射与结构契约",
+      "sha256": "fbf43774167d5b281d153634493f68a726596453c6c06e80fcc83288423cf540",
+      "bytes": 2665,
+      "physical": 73,
+      "nonempty": 73
+    },
+    {
+      "path": "packages/core/src/domain/ShapeView.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "冻结图形查询视图",
+      "sha256": "039e7a45b3cf22fa18dff9a4d04301b2c98bc1c962000cd5f93b46878e873c4e",
+      "bytes": 276,
+      "physical": 9,
+      "nonempty": 9
+    },
+    {
+      "path": "packages/core/src/domain/Style.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "可设样式白名单与属性克隆",
+      "sha256": "aa777745ee524c195a3b88ac112cb9d6c72e3d32e731dadeb108784e2d43fa6a",
+      "bytes": 725,
+      "physical": 20,
+      "nonempty": 20
+    },
+    {
+      "path": "packages/core/src/domain/SvgDocument.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "画布、唯一ID索引、父子关系及完整候选事务",
+      "sha256": "f4fa57beee6dbecef2b3ed9ca5e2464b67756e6f93fbf9ff175adc14e840ebbc",
+      "bytes": 8273,
+      "physical": 227,
+      "nonempty": 227
+    },
+    {
+      "path": "packages/core/src/public/AttributeHandler.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "属性匹配及候选多部件修改接口",
+      "sha256": "a1918f04f8d68eee12275d00705d02951ca90bc7b35cfc6e993802e7082ed877",
+      "bytes": 345,
+      "physical": 7,
+      "nonempty": 7
+    },
+    {
+      "path": "packages/core/src/public/Command.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "注册命令元数据与准备方法；旧版本为执行接口",
+      "sha256": "f78b4b94451314eac9025a56d13c3fbc8501cf55a4c08420d86f5db42794b271",
+      "bytes": 377,
+      "physical": 9,
+      "nonempty": 9
+    },
+    {
+      "path": "packages/core/src/public/DocumentCodec.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "文档和 SVG 的编解码端口",
+      "sha256": "73e2bd36b5c69154ce3b36972d0337831285bc4dafa7a8955c588977e937891e",
+      "bytes": 262,
+      "physical": 8,
+      "nonempty": 8
+    },
+    {
+      "path": "packages/core/src/public/DocumentDisplay.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "树及节点详情显示端口",
+      "sha256": "7efe6b35d465d1bb22c735d80e3a6d11ca71cca290e60d501f47ad7f8bcee8d7",
+      "bytes": 205,
+      "physical": 5,
+      "nonempty": 5
+    },
+    {
+      "path": "packages/core/src/public/DocumentEvent.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "成功文档生命周期事件前后视图契约",
+      "sha256": "5c6f206852205d39e23e90d94c436a79eb66d08ce13181d344bb342c3032f94c",
+      "bytes": 296,
+      "physical": 7,
+      "nonempty": 7
+    },
+    {
+      "path": "packages/core/src/public/DocumentServices.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "领域所需的容器创建和属性处理注入端口",
+      "sha256": "0e260c1b387d4169d667201567dc3e2729a25a239609b1b29c955db6efd976cf",
+      "bytes": 299,
+      "physical": 6,
+      "nonempty": 6
+    },
+    {
+      "path": "packages/core/src/public/DocumentSnapshot.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "冻结画布及有序节点树快照",
+      "sha256": "da6dfa5b4e0e22481d344273b06c71a3da29344a4a2ae85b9d1b395678e7cb0d",
+      "bytes": 194,
+      "physical": 6,
+      "nonempty": 6
+    },
+    {
+      "path": "packages/core/src/public/DocumentStore.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "同步文档读取及写入端口",
+      "sha256": "657458adbe7fa24cb4d52544ecceadb7b0c04aab3b8ef38f2e7de9915f4716e9",
+      "bytes": 115,
+      "physical": 4,
+      "nonempty": 4
+    },
+    {
+      "path": "packages/core/src/public/JsonValue.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "递归只读JSON options值契约",
+      "sha256": "bfe962c16c23415dd91dc27ef52d23c8f1e738ddf438c47ffe2288dbe8006854",
+      "bytes": 126,
+      "physical": 3,
+      "nonempty": 3
+    },
+    {
+      "path": "packages/core/src/public/Plugin.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "插件activate及可构造插件定义接口",
+      "sha256": "e6c987d2e923d23970ab75f20eeb37db2806954b5ade461a521cee5ea1fcede4",
+      "bytes": 219,
+      "physical": 5,
+      "nonempty": 5
+    },
+    {
+      "path": "packages/core/src/public/PluginActivationContext.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "四注册能力及冻结options的插件激活上下文接口",
+      "sha256": "0e615cdb5a246ff92c152a0d51e97a7a1267eca032ed2ba16753ad0e672919c8",
+      "bytes": 224,
+      "physical": 5,
+      "nonempty": 5
+    },
+    {
+      "path": "packages/core/src/public/PreparedCommand.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "已准备命令的能力上下文执行契约",
+      "sha256": "7738a77127697ad6d4e97247afee39effbce1570de7ff900a02da8f190143ed5",
+      "bytes": 151,
+      "physical": 4,
+      "nonempty": 4
+    },
+    {
+      "path": "packages/core/src/public/RegistrationContext.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "四类暂存注册能力",
+      "sha256": "7c2deb1e95af21a673f49b1d9cdcc0b0bae1f7e78f1c1b152b103e9e22b8a53f",
+      "bytes": 426,
+      "physical": 10,
+      "nonempty": 10
+    },
+    {
+      "path": "packages/core/src/public/ShapeBuildContext.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "按已注册类型构建独立子树能力",
+      "sha256": "0373f8d00aa51d3a42480edbf6abd01aba4c675a35392f808d343de35177a245",
+      "bytes": 158,
+      "physical": 4,
+      "nonempty": 4
+    },
+    {
+      "path": "packages/core/src/public/ShapeProvider.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "类型名、参数帮助、创建及读回接口",
+      "sha256": "16d6f899ce25fe1c99b56eaa4de6e81f7eb4aa9ff26c7f3f626ec8a42e06333a",
+      "bytes": 424,
+      "physical": 9,
+      "nonempty": 9
+    },
+    {
+      "path": "packages/core/src/public/ShapeReadRequest.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "通用 SVG tag、kind、属性和已读子树请求",
+      "sha256": "a32eab41f27169be8963a67fe0165cee41f8603df24464d2c3ab3d2146f1fcd3",
+      "bytes": 305,
+      "physical": 9,
+      "nonempty": 9
+    },
+    {
+      "path": "packages/core/src/public/ShapeSink.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "与具体序列化器无关的图形发射端口",
+      "sha256": "8dbc9c8d466889106382201012805eb095a2585d7e7c91cf60bbfef829121476",
+      "bytes": 168,
+      "physical": 5,
+      "nonempty": 5
+    },
+    {
+      "path": "packages/core/src/public/TreeDecorator.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "树行后缀及文档事件观察接口",
+      "sha256": "4c9a544c5f79b494d4dd5136f2b441e83472aca5a76cfed23efaf6a0935f6e7c",
+      "bytes": 356,
+      "physical": 8,
+      "nonempty": 8
+    },
+    {
+      "path": "packages/core/src/public/TreeLine.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "根行或元素行只读上下文",
+      "sha256": "2099332c9e2a765cdf5ee93ba3ad72dd4b1a6f91168240dd8b84190f1048bf4b",
+      "bytes": 158,
+      "physical": 5,
+      "nonempty": 5
+    },
+    {
+      "path": "packages/core/src/public/index.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "包唯一公开导出入口",
+      "sha256": "74109afcdf2f98bf1060ce3b6af9217c24aa81595d45aae81b6ff070c347ef01",
+      "bytes": 2646,
+      "physical": 44,
+      "nonempty": 44
+    },
+    {
+      "path": "packages/core/src/render/CommandLineParser.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "双引号、注释及颜色兼容的词元扫描",
+      "sha256": "41ee2afb3eff44f2f1cb453c664199b8917edf1af6600bb0044ddac658f9b2ba",
+      "bytes": 1831,
+      "physical": 51,
+      "nonempty": 51
+    },
+    {
+      "path": "packages/core/src/render/ErrorFormatter.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "统一单行 error 前缀",
+      "sha256": "8bc3b680de6c8703e22b9d38293aba6b3eed3935aa1240fd04a54b8656684406",
+      "bytes": 223,
+      "physical": 6,
+      "nonempty": 6
+    },
+    {
+      "path": "packages/core/src/render/ShapeFormatter.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "无类型分派的通用属性详情标签",
+      "sha256": "8f886e6c670b91743e4e308ce6380f4aea611cf90da8667a0834e54f11a1d201",
+      "bytes": 390,
+      "physical": 7,
+      "nonempty": 7
+    },
+    {
+      "path": "packages/core/src/render/ShowRenderer.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "单节点描述输出",
+      "sha256": "3e6769417da3de0c8ea4c723f13dfe06d1ae07b88449d7a3a17e3ecf45260ff2",
+      "bytes": 525,
+      "physical": 10,
+      "nonempty": 10
+    },
+    {
+      "path": "packages/core/src/render/TextDocumentDisplay.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "显示端口到树/详情渲染器的桥接",
+      "sha256": "5302d693f58ed5d157ee5b355cc26c70084651f347abfa209a86940b86aeb52e",
+      "bytes": 764,
+      "physical": 18,
+      "nonempty": 18
+    },
+    {
+      "path": "packages/core/src/render/TreeRenderer.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "通用树线条及按序标签链",
+      "sha256": "2519d3b54cd1afc701f9f07517ad70a5a8df1e1178b81da2b75cd8c8b019fb79",
+      "bytes": 2428,
+      "physical": 44,
+      "nonempty": 44
+    },
+    {
+      "path": "packages/core/src/runtime/AttributeEditContext.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "限生命周期的候选默认属性修改能力",
+      "sha256": "350b8f7718a6331998f6cc39f2fba15ff2dcbd6aeeacac59c63d1c8837cf4320",
+      "bytes": 696,
+      "physical": 23,
+      "nonempty": 23
+    },
+    {
+      "path": "packages/core/src/runtime/AttributeRouter.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "匹配、冲突拒绝和默认属性回退",
+      "sha256": "766c038ad76d58165866ae382e8d9a6959fd96d5ee3e7787fb280c0a1216fa3b",
+      "bytes": 1445,
+      "physical": 35,
+      "nonempty": 35
+    },
+    {
+      "path": "packages/core/src/runtime/CommandContext.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "按 effect 约束且用后关闭的命令能力",
+      "sha256": "4e6a2fa3e4ded634deba205d9e424798239586f07fe0c691f15adbe0aa6850f7",
+      "bytes": 2115,
+      "physical": 70,
+      "nonempty": 70
+    },
+    {
+      "path": "packages/core/src/runtime/CommandDispatcher.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "注册命令查表、准备参数、能力上下文执行与 help；旧版本直接装配19命令",
+      "sha256": "ad11d931025608c8f4675c9c1fc3ab5e892523c4e4fa2a4cffe742d7372c9379",
+      "bytes": 1842,
+      "physical": 41,
+      "nonempty": 41
+    },
+    {
+      "path": "packages/core/src/runtime/CommandToken.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "带引号信息的命令词元值契约",
+      "sha256": "402332918868e172d28374b0448d508672b1423c256d5871ebb9376fcb648c04",
+      "bytes": 92,
+      "physical": 4,
+      "nonempty": 4
+    },
+    {
+      "path": "packages/core/src/runtime/DocumentEvents.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "事件序号、冻结快照及观察者故障隔离",
+      "sha256": "3e7549e95604839c91c58c0222e0caf514ccd42f3a26f5380c13c524d6be4532",
+      "bytes": 1493,
+      "physical": 30,
+      "nonempty": 30
+    },
+    {
+      "path": "packages/core/src/runtime/EditCommand.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "候选文档编辑的 Command 基类",
+      "sha256": "4794b8ec4b5633a18d5a6221e0da18cf9a01324c9a0a357d9064f61b1436449f",
+      "bytes": 400,
+      "physical": 9,
+      "nonempty": 9
+    },
+    {
+      "path": "packages/core/src/runtime/EditorSession.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "活动文档、候选编辑发布、历史与文档生命周期边界",
+      "sha256": "03a0573587da70d9bab0e6f1f74cced199d3ededa1ae2c4d4cce15609309b612",
+      "bytes": 7011,
+      "physical": 175,
+      "nonempty": 175
+    },
+    {
+      "path": "packages/core/src/runtime/ExtensionRegistry.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "四类注册暂存事务、重复校验及装饰器停用",
+      "sha256": "981e864eded8b036c158b751235ab2b5fc96d69ca0230a06dc34c9a39ab35e9f",
+      "bytes": 4857,
+      "physical": 113,
+      "nonempty": 113
+    },
+    {
+      "path": "packages/core/src/runtime/History.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "不可变 undo/redo 两栈与文档命令屏障",
+      "sha256": "7c51c2d4f487efe0e96a34314d0e6a89e6ba965de1298c5002980a23b9e7b154",
+      "bytes": 1523,
+      "physical": 39,
+      "nonempty": 39
+    },
+    {
+      "path": "packages/core/src/runtime/HistoryEntry.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "一次编辑的前后文档快照及说明",
+      "sha256": "c5cb677e13dfd9f51618c24d844d31b06fdb72fd512b527763c58d36fc011f45",
+      "bytes": 702,
+      "physical": 21,
+      "nonempty": 21
+    },
+    {
+      "path": "packages/core/src/runtime/HistoryTransition.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "一次历史移动的文档、历史及说明契约",
+      "sha256": "2433733ef5f13c44e7534c2cab5be70087ada2450ae3492636e247987faa5d46",
+      "bytes": 242,
+      "physical": 7,
+      "nonempty": 7
+    },
+    {
+      "path": "packages/core/src/runtime/ShapeRegistry.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "类型查表、通用降级及提供者返回/克隆校验",
+      "sha256": "07fbef428effddbe387167c0f1aeb376005575271192362f3758cfcfeefa1d08",
+      "bytes": 2361,
+      "physical": 46,
+      "nonempty": 46
+    },
+    {
+      "path": "packages/core/src/runtime/SyncContract.ts",
+      "category": "core",
+      "reason": "generic CLI kernel",
+      "responsibility": "同步扩展契约Promise检测及拒绝观察，避免未处理拒绝",
+      "sha256": "25d442c9a4cdfefeee58031b402be56e80c7c5184e21f8b725d479ad4d17a1bf",
+      "bytes": 383,
+      "physical": 12,
+      "nonempty": 12
+    },
+    {
+      "path": "packages/core/tsconfig.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "packages/host/package.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "packages/host/src/CodeAssembly.ts",
+      "category": "assembly",
+      "reason": "host and composition",
+      "responsibility": "从代码条目读取真实package.json并进入共用PluginManager",
+      "sha256": "bfed01e5f4be9c6d00410215b0437d7c7039d435542d242e2ad6e70eaa795ded",
+      "bytes": 887,
+      "physical": 23,
+      "nonempty": 23
+    },
+    {
+      "path": "packages/host/src/CodePlugin.ts",
+      "category": "assembly",
+      "reason": "host and composition",
+      "responsibility": "封装代码装配的清单文件、插件类或实例及options",
+      "sha256": "145dbc36d6ee204a6e84b068871e15f0cb3ad354d230e5a0a3478615902656e2",
+      "bytes": 543,
+      "physical": 15,
+      "nonempty": 15
+    },
+    {
+      "path": "packages/host/src/ConfigAssembly.ts",
+      "category": "assembly",
+      "reason": "host and composition",
+      "responsibility": "完整配置校验后按顺序跳过禁用项并异步加载",
+      "sha256": "ef71d0a7dc2d9f65d4e382b8d82cd67e334072967826ba23264b8a0da7a99bb6",
+      "bytes": 999,
+      "physical": 31,
+      "nonempty": 31
+    },
+    {
+      "path": "packages/host/src/ContributionSet.ts",
+      "category": "assembly",
+      "reason": "host and composition",
+      "responsibility": "四类别名称集合、非法/重复声明校验和稳定比较文本",
+      "sha256": "fc262aa5078ba4c5d07580c7bede6cb5e9588afd916604fe4c573c5259b96575",
+      "bytes": 1862,
+      "physical": 45,
+      "nonempty": 45
+    },
+    {
+      "path": "packages/host/src/FrozenOptions.ts",
+      "category": "assembly",
+      "reason": "host and composition",
+      "responsibility": "JSON值验证、隔离复制、递归冻结及循环检测",
+      "sha256": "96248916fa03d0a883d5ccc128b86e40bdd7e7688d7824f87dd16228851f3977",
+      "bytes": 1497,
+      "physical": 33,
+      "nonempty": 33
+    },
+    {
+      "path": "packages/host/src/Main.ts",
+      "category": "assembly",
+      "reason": "host and composition",
+      "responsibility": "选择代码/配置装配、输出诊断并启动原CLI REPL",
+      "sha256": "66c728a65413ade6c2a845fbcfc7225a0df573476790c795bbde531c28f39af3",
+      "bytes": 1979,
+      "physical": 46,
+      "nonempty": 46
+    },
+    {
+      "path": "packages/host/src/NodeDocumentStore.ts",
+      "category": "assembly",
+      "reason": "host and composition",
+      "responsibility": "Node 文件读取、原子写入适配器",
+      "sha256": "c829a7a04d2a1e6ececc50997d9f1b463f20d736033d641f1d116f96e2c7e4c6",
+      "bytes": 1082,
+      "physical": 31,
+      "nonempty": 31
+    },
+    {
+      "path": "packages/host/src/PluginConfig.ts",
+      "category": "assembly",
+      "reason": "host and composition",
+      "responsibility": "配置JSON完整结构校验、默认值及不可变条目",
+      "sha256": "4c0ccf0f8e6de5f740ec663dd179619879540e1a3546cee7359326d710e12fa8",
+      "bytes": 2189,
+      "physical": 51,
+      "nonempty": 51
+    },
+    {
+      "path": "packages/host/src/PluginLoader.ts",
+      "category": "assembly",
+      "reason": "host and composition",
+      "responsibility": "通用模块求值、默认导出检查和共用激活；区分解析与依赖失败",
+      "sha256": "266af54be602f3f5ffba38695e9c6ee68a0ba7939e4f0182b2486fb587a30044",
+      "bytes": 1465,
+      "physical": 32,
+      "nonempty": 32
+    },
+    {
+      "path": "packages/host/src/PluginManager.ts",
+      "category": "assembly",
+      "reason": "host and composition",
+      "responsibility": "A/B共用实例化、暂存注册、清单对账、发布和回滚诊断",
+      "sha256": "2c94f8d6b8b1f55901edca1806c11cae7cceb4912e4599a933fd1969add18650",
+      "bytes": 5062,
+      "physical": 100,
+      "nonempty": 100
+    },
+    {
+      "path": "packages/host/src/PluginManifest.ts",
+      "category": "assembly",
+      "reason": "host and composition",
+      "responsibility": "插件package.json名称与contributes访问及声明诊断",
+      "sha256": "cafadd742b86482bc59778769c452b00e0d1a286f6021dbbc7aa282bfb626942",
+      "bytes": 952,
+      "physical": 30,
+      "nonempty": 30
+    },
+    {
+      "path": "packages/host/src/PluginNotFoundError.ts",
+      "category": "assembly",
+      "reason": "host and composition",
+      "responsibility": "仅顶层入口解析失败的宿主错误类别",
+      "sha256": "9aa253427c4668c7737084b01bfdd00932ada84aaa7777511d386d875a95be18",
+      "bytes": 51,
+      "physical": 2,
+      "nonempty": 2
+    },
+    {
+      "path": "packages/host/src/PluginResolver.ts",
+      "category": "assembly",
+      "reason": "host and composition",
+      "responsibility": "基于配置目录的文件/目录/ESM包名入口解析与清单定位，不求值插件",
+      "sha256": "63b29e6d00f51e3fc282c8b330169a695ed99529dfa72ec12db7fdb9c836de78",
+      "bytes": 3078,
+      "physical": 64,
+      "nonempty": 64
+    },
+    {
+      "path": "packages/host/src/Repl.ts",
+      "category": "assembly",
+      "reason": "host and composition",
+      "responsibility": "一行输入的解析、分发及异常显示边界",
+      "sha256": "fb528026499facb88717d991b353c2d9064a7503a5d3bb5bd9a40c32a121b7fe",
+      "bytes": 684,
+      "physical": 18,
+      "nonempty": 18
+    },
+    {
+      "path": "packages/host/src/ResolvedPlugin.ts",
+      "category": "assembly",
+      "reason": "host and composition",
+      "responsibility": "封装已解析入口URL和所属package.json文件",
+      "sha256": "da1a21f7e5440c5df707e54c8195c20f2602df999ddb6cd6f50d0fc2588c17ff",
+      "bytes": 254,
+      "physical": 10,
+      "nonempty": 10
+    },
+    {
+      "path": "packages/host/src/Runtime.ts",
+      "category": "assembly",
+      "reason": "host and composition",
+      "responsibility": "仅默认内置能力组合根，插件由独立PluginManager装配",
+      "sha256": "740797b1f7c9428824003a9349d1dd91ba4c893c495b18f2cca2c9d8da12ce30",
+      "bytes": 2217,
+      "physical": 48,
+      "nonempty": 48
+    },
+    {
+      "path": "packages/host/src/index.ts",
+      "category": "assembly",
+      "reason": "host and composition",
+      "responsibility": "包唯一公开导出入口及宿主测试装配辅助函数",
+      "sha256": "70fba6c96997883178650cfc956187e8880426f606a01c3e5cece1bd32e3bdfd",
+      "bytes": 925,
+      "physical": 25,
+      "nonempty": 25
+    },
+    {
+      "path": "packages/host/tsconfig.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "plugins.config.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "scripts/phase2/capture-assembly-evidence.mjs",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "scripts/phase2/capture-final-baseline.py",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "scripts/phase2/file-responsibilities.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "scripts/phase2/metrics.mjs",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "scripts/phase2/metrics.test.mjs",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "scripts/phase2/verify-stage2.py",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "src/bootstrap/Main.ts",
+      "category": "assembly",
+      "reason": "Phase 1 host/composition",
+      "responsibility": "历史版进程宿主入口；重构版为兼容旧路径的Main薄转发",
+      "sha256": "c24015f7491fe39621e9801a8aaba9d842bdd165f7ddfbee20f9a6195b401864",
+      "bytes": 56,
+      "physical": 2,
+      "nonempty": 2
+    },
+    {
+      "path": "tests/domain/model.test.ts",
+      "category": "excluded",
+      "reason": "test, tooling, dependency or generated file"
+    },
+    {
+      "path": "tests/fixtures/AliasedCluster.ts",
+      "category": "excluded",
+      "reason": "test, tooling, dependency or generated file"
+    },
+    {
+      "path": "tests/fixtures/BrokenCluster.ts",
+      "category": "excluded",
+      "reason": "test, tooling, dependency or generated file"
+    },
+    {
+      "path": "tests/fixtures/GuardedCluster.ts",
+      "category": "excluded",
+      "reason": "test, tooling, dependency or generated file"
+    },
+    {
+      "path": "tests/fixtures/MemoryStore.ts",
+      "category": "excluded",
+      "reason": "test, tooling, dependency or generated file"
+    },
+    {
+      "path": "tests/fixtures/PluginWorkspace.ts",
+      "category": "excluded",
+      "reason": "test, tooling, dependency or generated file"
+    },
+    {
+      "path": "tests/fixtures/SampleCommand.ts",
+      "category": "excluded",
+      "reason": "test, tooling, dependency or generated file"
+    },
+    {
+      "path": "tests/fixtures/SampleDecorator.ts",
+      "category": "excluded",
+      "reason": "test, tooling, dependency or generated file"
+    },
+    {
+      "path": "tests/fixtures/SampleHandler.ts",
+      "category": "excluded",
+      "reason": "test, tooling, dependency or generated file"
+    },
+    {
+      "path": "tests/fixtures/SampleProvider.ts",
+      "category": "excluded",
+      "reason": "test, tooling, dependency or generated file"
+    },
+    {
+      "path": "tests/fixtures/TypedPlugin.ts",
+      "category": "excluded",
+      "reason": "test, tooling, dependency or generated file"
+    },
+    {
+      "path": "tests/integration/acceptance.test.ts",
+      "category": "excluded",
+      "reason": "test, tooling, dependency or generated file"
+    },
+    {
+      "path": "tests/integration/architecture.test.ts",
+      "category": "excluded",
+      "reason": "test, tooling, dependency or generated file"
+    },
+    {
+      "path": "tests/integration/baseline.test.ts",
+      "category": "excluded",
+      "reason": "test, tooling, dependency or generated file"
+    },
+    {
+      "path": "tests/integration/cli.test.ts",
+      "category": "excluded",
+      "reason": "test, tooling, dependency or generated file"
+    },
+    {
+      "path": "tests/integration/extensions.test.ts",
+      "category": "excluded",
+      "reason": "test, tooling, dependency or generated file"
+    },
+    {
+      "path": "tests/integration/history.test.ts",
+      "category": "excluded",
+      "reason": "test, tooling, dependency or generated file"
+    },
+    {
+      "path": "tests/integration/io.test.ts",
+      "category": "excluded",
+      "reason": "test, tooling, dependency or generated file"
+    },
+    {
+      "path": "tests/integration/loader.test.ts",
+      "category": "excluded",
+      "reason": "test, tooling, dependency or generated file"
+    },
+    {
+      "path": "tests/integration/structure.test.ts",
+      "category": "excluded",
+      "reason": "test, tooling, dependency or generated file"
+    },
+    {
+      "path": "tests/plugins/MiniCommand.mjs",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "tests/plugins/MiniDecorator.mjs",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "tests/plugins/README.md",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "tests/plugins/code-entry.mjs",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "tests/plugins/sample/FixtureCommand.mjs",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "tests/plugins/sample/FixtureDecorator.mjs",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "tests/plugins/sample/FixtureDot.mjs",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "tests/plugins/sample/FixtureHandler.mjs",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "tests/plugins/sample/FixturePlugin.mjs",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "tests/plugins/sample/FixturePreparedEcho.mjs",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "tests/plugins/sample/FixtureProvider.mjs",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "tests/plugins/sample/index.mjs",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "tests/plugins/sample/package.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "tests/plugins/sample/standalone.test.mjs",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "tsconfig.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "vscode-extension/.gitignore",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "vscode-extension/.vscode/launch.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "vscode-extension/.vscode/tasks.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "vscode-extension/.vscodeignore",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "vscode-extension/README.md",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "vscode-extension/examples/demo/.vscode/settings.json",
+      "category": "excluded",
+      "reason": "VSCode demonstration fixture, not extension production"
+    },
+    {
+      "path": "vscode-extension/examples/demo/folder.svg/README.txt",
+      "category": "excluded",
+      "reason": "VSCode demonstration fixture, not extension production"
+    },
+    {
+      "path": "vscode-extension/examples/demo/plain.txt",
+      "category": "excluded",
+      "reason": "VSCode demonstration fixture, not extension production"
+    },
+    {
+      "path": "vscode-extension/examples/demo/scene.svg",
+      "category": "excluded",
+      "reason": "VSCode demonstration fixture, not extension production"
+    },
+    {
+      "path": "vscode-extension/examples/directory.svg/README.txt",
+      "category": "excluded",
+      "reason": "VSCode demonstration fixture, not extension production"
+    },
+    {
+      "path": "vscode-extension/examples/nested.svg",
+      "category": "excluded",
+      "reason": "VSCode demonstration fixture, not extension production"
+    },
+    {
+      "path": "vscode-extension/examples/outline-baseline.ts",
+      "category": "excluded",
+      "reason": "VSCode demonstration fixture, not extension production"
+    },
+    {
+      "path": "vscode-extension/examples/plain.txt",
+      "category": "excluded",
+      "reason": "VSCode demonstration fixture, not extension production"
+    },
+    {
+      "path": "vscode-extension/package-lock.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "vscode-extension/package.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "vscode-extension/reports/editing-host.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "vscode-extension/reports/file-decoration-host.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "vscode-extension/reports/final-review.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "vscode-extension/reports/host-smoke.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "vscode-extension/reports/host-suite.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "vscode-extension/reports/outline-host.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "vscode-extension/src/DocumentSymbolAdapter.ts",
+      "category": "vscode",
+      "reason": "VSCode production, separate from CLI",
+      "responsibility": "源码偏移到 VSCode DocumentSymbol 及 Range 的适配",
+      "sha256": "975e2979587b34d9a310563222b6f3109dbdaa1eba699ba5d9a620455de151cc",
+      "bytes": 694,
+      "physical": 14,
+      "nonempty": 13
+    },
+    {
+      "path": "vscode-extension/src/Extension.ts",
+      "category": "vscode",
+      "reason": "VSCode production, separate from CLI",
+      "responsibility": "VSCode 提供者组合注册及释放",
+      "sha256": "b90917a4a1ec547a99d7909e3486c6f20afc6db1c1e7166f4440cf940dd2e106",
+      "bytes": 1246,
+      "physical": 26,
+      "nonempty": 24
+    },
+    {
+      "path": "vscode-extension/src/SvgDocumentSymbolProvider.ts",
+      "category": "vscode",
+      "reason": "VSCode production, separate from CLI",
+      "responsibility": "当前文本大纲、取消和版本一致性宿主回调",
+      "sha256": "d4c7c6c13390c91604c74fc82f741dc9ce52992cc3b33d59953ea7b884e2c8d8",
+      "bytes": 1055,
+      "physical": 20,
+      "nonempty": 19
+    },
+    {
+      "path": "vscode-extension/src/SvgFileDecorationProvider.ts",
+      "category": "vscode",
+      "reason": "VSCode production, separate from CLI",
+      "responsibility": "SVG 文件装饰、文件状态检查及刷新释放",
+      "sha256": "fe818896078e325150f59ed201cc2481530a507dada6d5ed43208d04d29471b8",
+      "bytes": 2074,
+      "physical": 45,
+      "nonempty": 41
+    },
+    {
+      "path": "vscode-extension/src/SvgOutlineNode.ts",
+      "category": "vscode",
+      "reason": "VSCode production, separate from CLI",
+      "responsibility": "独立于 CLI 的带源码位置 XML 节点",
+      "sha256": "0a82bfa6562c8779e3b5c00ed026725e6439e5a3ea5cffc1f64917c77b178e5e",
+      "bytes": 1184,
+      "physical": 27,
+      "nonempty": 27
+    },
+    {
+      "path": "vscode-extension/src/SvgOutlineParser.ts",
+      "category": "vscode",
+      "reason": "VSCode production, separate from CLI",
+      "responsibility": "完整 XML 扫描、带位置源树及取消处理",
+      "sha256": "49d67bbc07ff08fc5e7618e5fb23d265c39c1f5a87bef1e293335aa67d02f74d",
+      "bytes": 1509,
+      "physical": 35,
+      "nonempty": 34
+    },
+    {
+      "path": "vscode-extension/test/allHost.cjs",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "vscode-extension/test/architecture.test.cjs",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "vscode-extension/test/editingHost.cjs",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "vscode-extension/test/fileDecoration.test.cjs",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "vscode-extension/test/fileDecorationHost.cjs",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "vscode-extension/test/hostSmoke.cjs",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "vscode-extension/test/outline.test.cjs",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "vscode-extension/test/outlineHost.cjs",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "vscode-extension/test/provider.test.cjs",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "vscode-extension/test/runHost.ps1",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    },
+    {
+      "path": "vscode-extension/tsconfig.json",
+      "category": "excluded",
+      "reason": "documentation, metadata, evidence or other non-TypeScript"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "provenance": {
+    "base": "72da1152627d61150fbb3a05b1a0f634727f3792",
+    "target": "c18aa950233a52c7e10fbc51970c703273ffda16",
+    "toolSha256": "97a8f41aab49746cecc4a718806fe4990340ed0c955fb72d6eafea901c1f5e02",
+    "responsibilitiesSha256": "b1ec05e900f82d08be916ee13ccafe6cb4343f2bc0bb00c60b092017a62a422d",
+    "node": "v24.12.0",
+    "typescript": "5.9.3",
+    "source": "git ls-tree/git show of resolved commits only",
+    "beforeHash": "d2b8b45991da729b6c7148ed6b86930c3135137d6708e7ee2646752d05390cf0",
+    "afterHash": "926187e60bc639b5e0aa72699bd971b00a78967810a7bef541fbc173502619dc"
+  },
+  "before": {
+    "core": {
+      "files": 50,
+      "physical": 1658,
+      "nonempty": 1658,
+      "functions": 243,
+      "complexity": 460,
+      "max": 17
+    },
+    "assembly": {
+      "files": 6,
+      "physical": 145,
+      "nonempty": 145,
+      "functions": 21,
+      "complexity": 29,
+      "max": 3
+    },
+    "plugins": {
+      "files": 36,
+      "physical": 952,
+      "nonempty": 952,
+      "functions": 149,
+      "complexity": 225,
+      "max": 7
+    },
+    "vscode": {
+      "files": 6,
+      "physical": 167,
+      "nonempty": 158,
+      "functions": 31,
+      "complexity": 56,
+      "max": 9
+    }
+  },
+  "after": {
+    "core": {
+      "files": 53,
+      "physical": 1674,
+      "nonempty": 1674,
+      "functions": 243,
+      "complexity": 460,
+      "max": 17
+    },
+    "assembly": {
+      "files": 18,
+      "physical": 606,
+      "nonempty": 606,
+      "functions": 68,
+      "complexity": 183,
+      "max": 19
+    },
+    "plugins": {
+      "files": 36,
+      "physical": 952,
+      "nonempty": 952,
+      "functions": 149,
+      "complexity": 225,
+      "max": 7
+    },
+    "vscode": {
+      "files": 6,
+      "physical": 167,
+      "nonempty": 158,
+      "functions": 31,
+      "complexity": 56,
+      "max": 9
+    }
+  }
+}

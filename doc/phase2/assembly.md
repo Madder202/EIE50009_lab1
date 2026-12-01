@@ -115,3 +115,16 @@ reason中的换行压为一个空格，插件包没有可用name时用模块引�
 首次阶段3指标将在代码提交后从final及阶段2最后提交72da115采集；报告单独提交，避免自引用哈希。所有指标仍由Git历史脚本生成，VSCode单列。
 
 assembly-config.json保留相对原隔离cwd的真实执行配置；捕获脚本会重建该目录与配置，证据文件本身的保存目录不是当时的路径解析基准。
+
+## 指标采集版本（2026-12-01）
+
+实现提交为c18aa950233a52c7e10fbc51970c703273ffda16。已从确定Git树生成 [final累计比较](../../docs/metrics/stage3/README.md) 和 [72da115到本阶段的增量](../../docs/metrics/stage3-increment/README.md)。职责清单覆盖全部新增SDK/宿主类，数字不手填；后续报告提交不再修改运行代码。该阶段内核仅增加3个协议文件及导出，内核复杂度不变；插件和VSCode生产范围无变化。具体数字以脚本生成表为准。
+
+复现：
+
+```powershell
+npm run metrics -- --base final --target c18aa95 --out .phase2-work/stage3-metrics-repeat
+npm run metrics -- --base 72da115 --target c18aa95 --out .phase2-work/stage3-increment-repeat
+```
+
+两组报告各五文件已分别重跑，原始字节与提交报告一致；比较哈希保存在verification/stage3/metrics-repeat.json。报告保持-text，Windows检出不会改写换行。正式业务接入的p2指标与标签仍未创建。

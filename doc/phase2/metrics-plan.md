@@ -30,3 +30,5 @@ node --test scripts/phase2/metrics.test.mjs
 ```
 
 脚本通过 git ls-tree/git show 读取已提交源代码；目标提交中的职责表必须覆盖两端所有生产文件。未知源码路径或缺职责直接失败。VSCode单列，测试/工具/文档/构建配置不计CLI生产LOC。旧 Repl 在Phase1统一口径归core，新版移至host归assembly；薄Main入口保持assembly，旧ShapeFactory/Dispatcher的硬编码装配债务在报告说明。新核心增加注册、事件、事务和契约，格式展开也改变LOC，解释增量时不可隐瞒。
+
+阶段3已沿用同一脚本对c18aa95生成docs/metrics/stage3（final累计）与stage3-increment（72da115起的阶段增量），职责表新增公开激活协议和宿主加载类；测试fixture不计生产插件。重复生成比较记录位于doc/phase2/verification/stage3/metrics-repeat.json。

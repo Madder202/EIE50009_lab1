@@ -1,0 +1,26 @@
+{
+  "target": "c18aa950233a52c7e10fbc51970c703273ffda16",
+  "sourceInputsStillMatchCleanVerification": true,
+  "reports": {
+    "stage3": {
+      "byteIdentical": true,
+      "files": {
+        "complexity.json": "b71208ff083fb457492b492e95c400ca75b3accd4643da04b09c0600cc70f8cb",
+        "delta.json": "f86eafd3f6ead14f01843e13c0adb2a090ea4013a6bc265ac63475ce98d86e39",
+        "loc.json": "9dda89ad176ee99cf6d68bf6020789a6b1a3bbd252baecff01e8ea11a2570558",
+        "README.md": "8bde22556ba4bd054347d9005e1130463629629c0f2dc5576113ddf40dcc2222",
+        "tracked-files.json": "4dee04e0ce42d4ba7fa95e649d2eef03e580eec2aec9bb6166c662ec0b9808e5"
+      }
+    },
+    "stage3-increment": {
+      "byteIdentical": true,
+      "files": {
+        "complexity.json": "fd8d97220dde7bd212d936287b04ccb0ab9776182fa0dd7cf7534ff31268cfa9",
+        "delta.json": "dd797d4afd395ea4287c3c5ae5a4e324ee281ba1e1189049d93917c611f830df",
+        "loc.json": "20ea3bf81774c472b585a0f10e86dd21bdfeeaad23659e6f3142e5a2f20b012d",
+        "README.md": "c0a69b5bc1bf6fc52080b06ddc40654ca9c6c5339ceb2e486a1ad815c887b6bd",
+        "tracked-files.json": "492404fac6b033233862e9e2b14d639234dd91e5f041680a56f9e974427a9e71"
+      }
+    }
+  }
+}

@@ -465,3 +465,5 @@ note bottom of M : Compare four sets before publishing; rollback current plugin 
 从干净npm ci开始，最终71项CLI/框架、2项metrics工具、1项独立插件测试全部通过，npm run check通过；原45项及三份冻结final原始字节比较继续通过。真实完整日志在 [clean验证](phase2/verification/stage3/clean/manifest.json)。AST结构审计继续检查所有生产类字段/参数字段封装、一类一文件、唯一exports、跨包依赖和switch限制；实际源码人工检查确认通用解析分支只依据路径/模块协议/清单类别，没有具体插件名。
 
 本轮未再操作VSCode或取新截图；此前CLI/VSCode文档和final不变。正式box/stats/dir/dirty标签及其A/B接入提交判据仍待后续。metrics在代码提交后按确定Git版本采集，再单独提交报告，不创建p2，不推送。
+
+2026-12-01阶段3指标采集完成：目标c18aa95，分别生成 [final累计报告](../docs/metrics/stage3/README.md) 和 [本阶段增量](../docs/metrics/stage3-increment/README.md)；各五文件重复生成逐字节一致。指标文档提交不改运行源码。
