@@ -493,3 +493,13 @@ A/B实际进程在同一固定内容目录运行，配置/SVG/日志均在其外
 为严格证明接入边界，从同一9973cc4基点建立两个独立普通提交分支：proof/dir-code=eb981859（新增插件/安装元数据和唯一新A入口examples/plugins/dir-code.mjs，不改配置）；proof/dir-config=00f286f5（新增插件/配置/必要元数据，无任何装配运行文件变化）。实际name-status与目录存在检查保存在 [git-evidence.json](phase2/verification/dir/git-evidence.json)，原始差异是code.git-diff.txt/config.git-diff.txt；源码目录先确认存在再检查差异为空，不依赖空路径伪证。两树随后各用独立git archive从干净依赖安装运行npm test，日志位于proof-tests。本轮主线组合A演示和B配置用于体验；两种严格接入判据各由独立分支证明，不把主线累计差异冒充两者。
 
 新增元数据仅workspace构建测试脚本、锁文件及plugins.config.json。既有stats-code入口保持原样，新增一个dir-code演示入口，不改Main。验证脚本scripts/phase2/capture-dir-git-proof.py创建证明引用时拒绝覆盖已有引用，verify-dir-proof.py按其提交独立验证，产物均在项目内。默认npm run cli可直接dir，根配置可单独禁用。详见 [dir包说明](../plugins/dir/README.md)。不推送、不创建标签，final/VSCode保持。
+
+## box 插件与代码装配
+
+为方式 A 和后续方式 B 固定共同父提交 `proof/box-base`（`959e3ed`）。本轮的代码入口静态组合 stats、dir、box，沿用原有清单校验与事务注册。根配置仍启用 stats、dir。根 package.json 只增加新工作区的构建、测试及代码入口类型检查，锁文件记录新工作区及其 core 依赖。[扩展点与实现职责](phase2/architecture.md#box-代码装配的扩展点)
+
+对嵌套 box 执行 move 和 scale 时，同一棵树中的矩形、标题及额外子节点都会参与变换。直接删除、移走或重新编组必要部件会被拒绝。删除整个 box 或其祖先后，一次 undo 可以恢复子树及其顺序。坏模板会使整次读入失败。未安装时，带有 `data-kind="box"` 的 g 按普通分组读入并产生警告，再次保存仍保留标记。[结构与读回决策](phase2/adr/002-box-invariants.md)
+
+用矩形与文字提供者的测试替身可单独执行 `npm test --workspace @svgframe/plugin-shape-box`。实际宿主另用故障处理器先修改矩形和文字再抛错，比较序列化文档、既有 redo 和 undo。一次 set 的所有写入共同撤销。[属性事务](phase2/adr/001-attribute-transaction.md) · [宿主测试](../tests/integration/box.test.ts)
+
+第 6.1 节版本 B 共 12 条命令。真实进程生成了 800×600 SVG，包含 8 个元素。n2 的移动被撤销，橙色填充保留，最后一次 undo 将标题从“处理数据 v2”恢复到“处理数据”。终端沿用 Phase 1 的通用反馈，例如 `g#n2 updated` 和 `undone`，树行通过装饰器显示 `g#n2 (box)`。回放测试逐字节核对保存的 stdout、stderr 和 SVG。[输入](transcript/section6_1b.txt) · [原始输出](phase2/verification/box-code/stdout.log) · [流程图 SVG](phase2/verification/box-code/flowchart-box.svg)

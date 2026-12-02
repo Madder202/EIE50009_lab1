@@ -124,3 +124,27 @@ read 对缺失或空 ID 自动分配标签名加序号，先预留所有显式 I
 ## dir已接入
 
 `npm run cli`后可以直接输入`dir`，无需init。默认配置同时启用stats与dir，可分别设enabled:false。代码装配演示：构建后`node examples/plugins/dir-code.mjs`。端口/Adapter、排序、特殊项及独立测试见 [dir说明](plugins/dir/README.md)。
+
+## 运行 box 代码装配演示
+
+在仓库根执行以下命令。这个入口依次装入 stats、dir、box。默认的 `npm run cli` 仍读取现有配置。
+
+```sh
+npm ci
+npm run build
+node examples/plugins/box-code.mjs
+```
+
+在 `svg>` 中输入以下命令，一次 `undo` 会恢复原标题，矩形保留橙色。
+
+```text
+init 800 600
+create box n1 120 100 160 60 "开始"
+set n1 fill #f5a623
+set n1 label "处理数据"
+undo
+tree n1
+save my-box.svg
+```
+
+浏览器可以直接打开保存的 SVG。也可查看 [两节点流程图 SVG](doc/phase2/verification/box-code/flowchart-box.svg)、[版本 B 命令](doc/transcript/section6_1b.txt) 和 [实际终端输出](doc/phase2/verification/box-code/stdout.log)。

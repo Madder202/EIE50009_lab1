@@ -61,3 +61,7 @@ P04的独立stats包、DFS顺序、叶子/容器/根计数及精确空输出已�
 ## dir阶段最新状态
 
 P05的stats/dir单独启停、P06真实Adapter和直接目录、P07格式/排序/特殊项策略、P08未初始化与状态不变均已验证。代码和配置同实现、同固定cwd原始字节一致。P23对dir的独立接入判据以proof/dir-code和proof/dir-config两个真实普通提交证明；正式box/标签及其接入仍待后续。日志和实际Git差异见verification/dir。
+
+## box 方式 A 验收
+
+P09–P14 已以正式 box 验证。P15、P16、P23 完成独立包、`(box)` 类型标签及代码装配一侧。P24 已通过真实代码装配进程回放版本 B，配置装配的对照需从同一基点单独验证。[会话输出与 SVG](verification/box-code/)

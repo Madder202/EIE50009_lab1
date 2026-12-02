@@ -112,3 +112,13 @@ Command新增实现@svgframe/plugin-stats：StatsPlugin.activate注册StatsComma
 ## dir扩展清单与Adapter增补
 
 Command新增@svgframe/plugin-dir，DirPlugin.activate注册DirCommand，既有Dispatcher.prepare/execute/help调用；PreparedDirCommand只读取context.cwd并调用DirectoryReader.read。缺省禁用为unknown command；参数非法usage: dir；Reader失败cannot read directory: <path>。NodeDirectoryReader访问Node API，DirectoryListing排序格式化；无内核/加载器改动。端口、类职责、特殊项策略与真实测试见plugins/dir/README.md和主过程记录dir段。
+
+## box 代码装配的扩展点
+
+唯一新增的顶层入口 `examples/plugins/box-code.mjs` 把插件定义及其真实包清单交给 `CodeAssembly`。包只依赖 `@svgframe/core` 公开入口。
+
+| 注册项 | 框架调用与插件职责 |
+|---|---|
+| `shapes/box` | `ShapeRegistry.create/read` 调用 `BoxProvider`。创建走注册表请求 rect、text。读回按 XML 的实际子树构造 `BoxShape`，其 `validateStructure` 也参与后续文档编辑的候选树校验。 |
+| `attributes/box-attributes` | `AttributeRouter.set` 在原有 `set` 命令的事务中调用 `BoxAttributes.handles/apply`。处理器通过 `AttributeEditContext.setDefaultAttribute` 修改对应子件。冲突与回滚见 ADR-001。 |
+| `decorators/box-type-label` | `TreeRenderer` 为每行调用 `BoxTypeLabel.decorate`，box 行获后缀 ` (box)`。无此注册时仍由通用树渲染器输出节点。 |
