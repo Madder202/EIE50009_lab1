@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "npm run build --workspace @svgframe/core && npm run build --workspace @svgframe/builtins && npm run build --workspace @svgframe/host && npm run build --workspace @svgframe/plugin-stats && npm run build --workspace @svgframe/plugin-dir && npm run build --workspace @svgframe/plugin-shape-box && tsc -p tsconfig.json",
+    "build": "npm run build --workspace @svgframe/core && npm run build --workspace @svgframe/builtins && npm run build --workspace @svgframe/host && npm run build --workspace @svgframe/plugin-stats && npm run build --workspace @svgframe/plugin-dir && npm run build --workspace @svgframe/plugin-shape-box && npm run build --workspace @svgframe/plugin-tree-star && tsc -p tsconfig.json",
     "check": "npm run build && tsc -p tsconfig.json --noEmit && tsc --allowJs --checkJs --noEmit --strict --target ES2022 --module NodeNext --skipLibCheck examples/plugins/box-code.mjs",
-    "test": "npm run build && node --test dist/tests/domain/*.test.js dist/tests/integration/*.test.js && node --test scripts/phase2/metrics.test.mjs && node --test tests/plugins/sample/standalone.test.mjs && node --test plugins/stats/tests/*.test.mjs && node --test plugins/dir/tests/*.test.mjs && node --test plugins/box/tests/*.test.mjs",
+    "test": "npm run build && node --test dist/tests/domain/*.test.js dist/tests/integration/*.test.js && node --test scripts/phase2/metrics.test.mjs && node --test tests/plugins/sample/standalone.test.mjs && node --test plugins/stats/tests/*.test.mjs && node --test plugins/dir/tests/*.test.mjs && node --test plugins/box/tests/*.test.mjs && node --test plugins/tree-star/tests/*.test.mjs",
     "cli": "npm run build --silent && node dist/src/bootstrap/Main.js",
     "metrics": "node scripts/phase2/metrics.mjs"
   },
