@@ -1,0 +1,98 @@
+{
+  "baseRef": "proof/box-base",
+  "base": "959e3edffcd5bebe52b00231369d784a6706e7d2",
+  "codeRef": "proof/box-code",
+  "code": "7c0c7ba7ecf33db54c49a03c0b9a660305fe39b8",
+  "tree": "0256bbe9068af6e83b294fd7405c43b2a76a3b20",
+  "nameStatusCommand": "git diff --name-status proof/box-code^ proof/box-code",
+  "protectedDiffArgv": [
+    "git",
+    "diff",
+    "--exit-code",
+    "959e3edffcd5bebe52b00231369d784a6706e7d2",
+    "7c0c7ba7ecf33db54c49a03c0b9a660305fe39b8",
+    "--",
+    "packages",
+    "src",
+    "plugins",
+    ":(exclude)plugins/box/**",
+    "examples/plugins",
+    ":(exclude)examples/plugins/box-code.mjs",
+    "plugins.config.json",
+    "tests/plugins",
+    "vscode-extension"
+  ],
+  "protectedDiffBytes": 0,
+  "unchangedObjectIdsAtBothCommits": {
+    "packages/core": "be0bfeb0454a40f66479b4d804cbb378c5523946",
+    "packages/builtins": "5a0e3e48b9e42fd86427fc3b3e9bad48c855f4a7",
+    "packages/host": "1f60a0ec6a02840b005a7146e7244b059839f91e",
+    "src": "ea69dbc4a23e97da9c45c44b5edf910ad96b3c5a",
+    "tests/plugins": "d566b01d628dd085c34be6b9ee39af93258bba73",
+    "plugins.config.json": "62c0636e6df3741d20b8de52a05a4689a7684f00",
+    "vscode-extension": "f7c844fbe27c443dbfcd7febbec0c603cc91b928",
+    "plugins/dir": "c909f068cbaae541fe1c933a5c6dead83708ea92",
+    "plugins/stats": "5cf80c1f200518442abe42c0a3588fd00869a277",
+    "examples/plugins/dir-code.mjs": "5148333c12c7e60e462f0e1a11bc08aaab313a86",
+    "examples/plugins/stats-code.mjs": "4d57633a2d5cded7d17d24ccb0907e8d25c0cc6f"
+  },
+  "newRuntimeEntry": "examples/plugins/box-code.mjs",
+  "changedRootMetadata": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "finalTagObject": "58194e665fcb186a19f8a2ca1e9875fb6db48f34",
+  "verification": {
+    "source": "clean git archive of the exact tree of the code commit",
+    "tree": "0256bbe9068af6e83b294fd7405c43b2a76a3b20",
+    "steps": [
+      {
+        "command": "npm ci --offline --no-audit --no-fund",
+        "exitCode": 0
+      },
+      {
+        "command": "npm test --workspace @svgframe/plugin-shape-box",
+        "exitCode": 0
+      },
+      {
+        "command": "npm test",
+        "exitCode": 0
+      },
+      {
+        "command": "npm run check",
+        "exitCode": 0
+      }
+    ],
+    "unbuiltAfterStandalone": [
+      "packages/builtins/dist",
+      "packages/host/dist",
+      "plugins/stats/dist",
+      "plugins/dir/dist"
+    ],
+    "passedCountsInNpmTest": [
+      85,
+      2,
+      1,
+      4,
+      3,
+      7
+    ],
+    "totalPassed": 102,
+    "node": "v24.12.0"
+  },
+  "sha256": {
+    "checks/install.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "checks/install.stdout.log": "44a784cc08b1e73a44c0bf704e56a742f67527e48ac8e6f114f8d5124754fa77",
+    "checks/regression.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "checks/regression.stdout.log": "c17a035572148a231843e483f2e92f5ede7db61ba5e0e437ab6ab88ce109650e",
+    "checks/standalone.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "checks/standalone.stdout.log": "fd1d1ed497d535c5d4cbf32e5370da1874d9fcbc9ea83c8afeb7077ccc90a8dd",
+    "checks/typecheck.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "checks/typecheck.stdout.log": "36e5e8ccb639146a2052bb27eb3abb8e359a5f04be2a82d3026de66001008986",
+    "flowchart-box.svg": "29cf4d3804a7a1753907a14c07e25f43e6067da23e383e9c05867cffa20ddee7",
+    "name-status.txt": "deb0f7b4e09e3be1fbd631b02607422d723c66336dd1c7a64bf3a0aeb5bcc1ba",
+    "protected.diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.log": "cd4a9ad4cca5a8fe9f3c1c849e22897c765a02371b55ab33c7c88d7c8faed055"
+  }
+}

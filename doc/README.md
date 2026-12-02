@@ -503,3 +503,9 @@ A/B实际进程在同一固定内容目录运行，配置/SVG/日志均在其外
 用矩形与文字提供者的测试替身可单独执行 `npm test --workspace @svgframe/plugin-shape-box`。实际宿主另用故障处理器先修改矩形和文字再抛错，比较序列化文档、既有 redo 和 undo。一次 set 的所有写入共同撤销。[属性事务](phase2/adr/001-attribute-transaction.md) · [宿主测试](../tests/integration/box.test.ts)
 
 第 6.1 节版本 B 共 12 条命令。真实进程生成了 800×600 SVG，包含 8 个元素。n2 的移动被撤销，橙色填充保留，最后一次 undo 将标题从“处理数据 v2”恢复到“处理数据”。终端沿用 Phase 1 的通用反馈，例如 `g#n2 updated` 和 `undone`，树行通过装饰器显示 `g#n2 (box)`。回放测试逐字节核对保存的 stdout、stderr 和 SVG。[输入](transcript/section6_1b.txt) · [原始输出](phase2/verification/box-code/stdout.log) · [流程图 SVG](phase2/verification/box-code/flowchart-box.svg)
+
+### 方式 A 的 Git 与测试证据
+
+`proof/box-code` 指向实现提交 `7c0c7ba`，其直接父提交是 `proof/box-base`。在提交后运行 `git diff --name-status proof/box-code^ proof/box-code`。插件自身以外的运行代码只新增一个顶层文件 `examples/plugins/box-code.mjs`。逐一核对原有目录与文件在两个提交中的 Git 对象 ID，覆盖 core、builtins、host、原启动入口、stats、dir、原代码装配示例、框架测试插件、根配置和 VSCode。排除新增插件和新增入口后的受保护路径 diff 为 0 字节。[实际文件差异](phase2/verification/box-code/name-status.txt) · [路径、对象 ID 与复核命令](phase2/verification/box-code/boundary.json)
+
+从实现提交对应的 Git 树导出干净副本后，依次执行依赖安装、box 独立测试、全量测试、类型检查。独立测试 7/7 通过，运行后 builtins、host、stats、dir 都还没有构建产物。全量测试 102/102 通过，含 7 项 box 宿主测试、1 项版本 B 进程回放以及原有的 final 字节回归。`npm run check` 包含对代码装配入口的静态类型检查。[独立测试日志](phase2/verification/box-code/checks/standalone.stdout.log) · [全量日志](phase2/verification/box-code/checks/regression.stdout.log) · [类型检查](phase2/verification/box-code/checks/typecheck.stdout.log)

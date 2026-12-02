@@ -1,0 +1,27 @@
+
+> @svgframe/plugin-shape-box@0.1.0 test
+> npm run build --workspace @svgframe/core && npm run build && node --test tests/*.test.mjs
+
+
+> @svgframe/core@0.2.0 build
+> tsc -p tsconfig.json
+
+
+> @svgframe/plugin-shape-box@0.1.0 build
+> tsc -p tsconfig.json
+
+✔ the registered template creates real container views, delegates both leaves, and decorates only boxes (17.8793ms)
+✔ box arguments admit zero and fractional dimensions and reject invalid input or a nonfinite label position (4.8145ms)
+✔ fill and label affect independent children and each yields exactly one reversible edit (5.9573ms)
+✔ conflicts and a throwing handler at a live redo point preserve both history stacks (3.4092ms)
+✔ collisions with either derived ID reject the entire candidate subtree (2.7282ms)
+✔ both mandatory direct children are protected, while deleting the enclosing subtree is reversible (4.3719ms)
+✔ reading serialized boxes restores their behavior; malformed direct parts and duplicate IDs reject the whole read (11.6713ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 459.5612
