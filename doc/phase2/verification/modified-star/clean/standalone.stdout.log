@@ -1,0 +1,25 @@
+
+> @svgframe/plugin-tree-star@0.1.0 test
+> npm run build --workspace @svgframe/core && npm run build && node --test tests/*.test.mjs
+
+
+> @svgframe/core@0.2.0 build
+> tsc -p tsconfig.json
+
+
+> @svgframe/plugin-tree-star@0.1.0 build
+> tsc -p tsconfig.json
+
+✔ create, save, edit, undo to savepoint, redo and save-as follow content (34.4807ms)
+✔ delete, reorder, reparent and resize mark only changed subtrees and their ancestors (11.6366ms)
+✔ failed edit, read and save preserve dirty content, the savepoint and the redo branch (7.9544ms)
+✔ each activation isolates the savepoint even when the same plugin instance is reused (3.7388ms)
+✔ local comparison covers tag, kind, text, attributes and container capability independently of key order (1.22ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 646.9839

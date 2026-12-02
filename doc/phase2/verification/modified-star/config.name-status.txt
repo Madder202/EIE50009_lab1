@@ -1,0 +1,10 @@
+M	package-lock.json
+M	package.json
+M	plugins.config.json
+A	plugins/tree-star/package.json
+A	plugins/tree-star/src/DocumentSavepoint.ts
+A	plugins/tree-star/src/ModifiedStar.ts
+A	plugins/tree-star/src/ModifiedStarPlugin.ts
+A	plugins/tree-star/src/index.ts
+A	plugins/tree-star/tests/modified-star.test.mjs
+A	plugins/tree-star/tsconfig.json

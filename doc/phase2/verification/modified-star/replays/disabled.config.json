@@ -1,0 +1,20 @@
+{
+  "plugins": [
+    {
+      "module": "@svgframe/plugin-stats",
+      "enabled": false
+    },
+    {
+      "module": "@svgframe/plugin-dir",
+      "enabled": false
+    },
+    {
+      "module": "@svgframe/plugin-shape-box",
+      "enabled": false
+    },
+    {
+      "module": "@svgframe/plugin-tree-star",
+      "enabled": false
+    }
+  ]
+}

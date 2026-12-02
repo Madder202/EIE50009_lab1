@@ -1,0 +1,60 @@
+{
+  "commit": "d4865ec9499eab70ebbf0e1e4dc3b76738e96bc6",
+  "tree": "24b9c2829ad9186317148e1431fed9ee7ae33d47",
+  "steps": [
+    {
+      "argv": [
+        "npm",
+        "ci",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "exitCode": 0
+    },
+    {
+      "argv": [
+        "npm",
+        "test",
+        "--workspace",
+        "@svgframe/plugin-tree-star"
+      ],
+      "exitCode": 0,
+      "passedPerInvocation": [
+        5
+      ],
+      "unbuiltAtEnd": [
+        "packages/host",
+        "packages/builtins",
+        "plugins/dir",
+        "plugins/box",
+        "plugins/stats"
+      ]
+    },
+    {
+      "argv": [
+        "npm",
+        "test"
+      ],
+      "exitCode": 0,
+      "passedPerInvocation": [
+        91,
+        3,
+        1,
+        4,
+        3,
+        7,
+        5
+      ]
+    },
+    {
+      "argv": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "rootConfigDefaultLaunchVerified": true,
+  "node": "v24.12.0"
+}

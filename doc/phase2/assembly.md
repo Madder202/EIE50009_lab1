@@ -11,7 +11,7 @@ npm run cli
 npm run cli -- --config plugins.config.json
 ```
 
-阶段 3 提交的根配置是 `{"plugins":[]}`。现在项目根的 `plugins.config.json` 依次启用 stats、dir、box。没有参数且代码条目为空时，寻找启动cwd下的plugins.config.json；缺失不报错，存在但非法报错后启动默认内置CLI。显式--config路径缺失也报配置非法。相对--config从cwd定位，插件相对路径再从该配置文件目录定位。没有改变进程cwd，read/save也不改变它。
+阶段 3 提交的根配置是 `{"plugins":[]}`。现在项目根的 `plugins.config.json` 依次启用 stats、dir、box、modified-star。没有参数且代码条目为空时，寻找启动cwd下的plugins.config.json；缺失不报错，存在但非法报错后启动默认内置CLI。显式--config路径缺失也报配置非法。相对--config从cwd定位，插件相对路径再从该配置文件目录定位。没有改变进程cwd，read/save也不改变它。
 
 代码方式使用 `Main.run([], [new CodePlugin(packageJsonFile, PluginClassOrInstance, options)])`；CodePlugin引用实际package.json文件，CodeAssembly.load读取清单，不能直接裸调用activate绕过事务。完整实际入口在tests/plugins/code-entry.mjs，静态导入同一测试插件类。Main在无参数且提供代码条目时选A；显式--config总选B；不隐式混合两套集合。这样未来A接入只需一个顶层装配文件，B只需新增插件及配置；本轮还未做正式业务接入提交的C^→C差异证明。
 

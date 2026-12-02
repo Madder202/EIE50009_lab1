@@ -1,0 +1,24 @@
+init 320 120
+create g scene
+create box n 10 10 120 48 "初稿" in scene
+create circle keep 220 38 10 in scene
+tree
+save saved.svg
+tree
+set n label "定稿"
+tree
+undo
+tree
+redo
+tree
+set n-rect label "不支持"
+read missing.svg
+save missing/out.svg
+tree
+undo
+delete n
+tree
+undo
+tree
+read saved.svg
+tree

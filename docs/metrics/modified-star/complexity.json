@@ -1,0 +1,6832 @@
+{
+  "provenance": {
+    "base": "565584a3e4bc025920c0ed82414e4cb1a9ab8638",
+    "target": "d4865ec9499eab70ebbf0e1e4dc3b76738e96bc6",
+    "toolSha256": "f2a13293c0baad6ca0dfbe2ca8b654d6f2cfa9fa10556cd3dca8866d2b118953",
+    "toolHashLineEndings": "LF",
+    "responsibilitiesSha256": "40e277cfd5510d61da9d886cb62af2753888fd269426bf6cc90a677605eaa993",
+    "node": "v24.12.0",
+    "typescript": "5.9.3",
+    "source": "git ls-tree/git show of resolved commits only",
+    "beforeHash": "b1d681338aac5974dc30a6552dacb02cf260522448fc241dd7d013f8aa1eced8",
+    "afterHash": "3d1697518d998c6e1a3890366fa6f551a376c6ca634473b16ecdb157abde6e80"
+  },
+  "before": [
+    {
+      "path": "src/application/CommandDispatcher.ts",
+      "category": "core",
+      "total": 43,
+      "max": 3,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 28,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 30,
+          "column": 52,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 30,
+          "column": 85,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 31,
+          "column": 52,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 31,
+          "column": 85,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 32,
+          "column": 51,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 32,
+          "column": 86,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 33,
+          "column": 49,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 33,
+          "column": 82,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 34,
+          "column": 85,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 35,
+          "column": 56,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 35,
+          "column": 89,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 36,
+          "column": 57,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 36,
+          "column": 91,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 37,
+          "column": 59,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 37,
+          "column": 91,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 38,
+          "column": 50,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 38,
+          "column": 85,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 39,
+          "column": 65,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 39,
+          "column": 99,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 40,
+          "column": 53,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 40,
+          "column": 89,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 41,
+          "column": 54,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 41,
+          "column": 88,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 42,
+          "column": 48,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 42,
+          "column": 82,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 43,
+          "column": 46,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 43,
+          "column": 79,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 44,
+          "column": 41,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 44,
+          "column": 74,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 45,
+          "column": 41,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 45,
+          "column": 74,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 46,
+          "column": 46,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 46,
+          "column": 79,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 47,
+          "column": 46,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 47,
+          "column": 79,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 48,
+          "column": 41,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 48,
+          "column": 74,
+          "complexity": 1
+        },
+        {
+          "name": "dispatch",
+          "line": 51,
+          "column": 3,
+          "complexity": 3
+        },
+        {
+          "name": "help",
+          "line": 57,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 58,
+          "column": 75,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/application/CommandToken.ts",
+      "category": "core",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "src/application/EditorSession.ts",
+      "category": "core",
+      "total": 23,
+      "max": 5,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 12,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "read",
+          "line": 13,
+          "column": 3,
+          "complexity": 5
+        },
+        {
+          "name": "save",
+          "line": 24,
+          "column": 3,
+          "complexity": 5
+        },
+        {
+          "name": "canvas",
+          "line": 36,
+          "column": 3,
+          "complexity": 5
+        },
+        {
+          "name": "initialize",
+          "line": 45,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "document",
+          "line": 50,
+          "column": 3,
+          "complexity": 2
+        },
+        {
+          "name": "executeEdit",
+          "line": 54,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "undo",
+          "line": 63,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "redo",
+          "line": 64,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "publish",
+          "line": 65,
+          "column": 3,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/application/History.ts",
+      "category": "core",
+      "total": 9,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 7,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "barrier",
+          "line": 10,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "record",
+          "line": 11,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "undo",
+          "line": 12,
+          "column": 3,
+          "complexity": 2
+        },
+        {
+          "name": "redo",
+          "line": 18,
+          "column": 3,
+          "complexity": 2
+        },
+        {
+          "name": "checkBarrier",
+          "line": 24,
+          "column": 3,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "path": "src/application/HistoryEntry.ts",
+      "category": "core",
+      "total": 4,
+      "max": 1,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 7,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "restoreBefore",
+          "line": 12,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "restoreAfter",
+          "line": 13,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "summary",
+          "line": 14,
+          "column": 3,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/application/HistoryTransition.ts",
+      "category": "core",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "src/application/commands/AddToCommand.ts",
+      "category": "plugins",
+      "total": 3,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 6,
+          "column": 3,
+          "complexity": 2
+        },
+        {
+          "name": "apply",
+          "line": 11,
+          "column": 3,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/application/commands/BackCommand.ts",
+      "category": "plugins",
+      "total": 3,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 5,
+          "column": 3,
+          "complexity": 2
+        },
+        {
+          "name": "apply",
+          "line": 10,
+          "column": 3,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/application/commands/CanvasCommand.ts",
+      "category": "plugins",
+      "total": 6,
+      "max": 5,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 7,
+          "column": 3,
+          "complexity": 5
+        },
+        {
+          "name": "execute",
+          "line": 12,
+          "column": 3,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/application/commands/Command.ts",
+      "category": "core",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "src/application/commands/CreateCommand.ts",
+      "category": "plugins",
+      "total": 7,
+      "max": 4,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 9,
+          "column": 3,
+          "complexity": 4
+        },
+        {
+          "name": "<anonymous>",
+          "line": 18,
+          "column": 81,
+          "complexity": 1
+        },
+        {
+          "name": "apply",
+          "line": 20,
+          "column": 3,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "path": "src/application/commands/DeleteCommand.ts",
+      "category": "plugins",
+      "total": 3,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 5,
+          "column": 3,
+          "complexity": 2
+        },
+        {
+          "name": "apply",
+          "line": 10,
+          "column": 3,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/application/commands/EditCommand.ts",
+      "category": "core",
+      "total": 1,
+      "max": 1,
+      "functions": [
+        {
+          "name": "execute",
+          "line": 5,
+          "column": 3,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/application/commands/FrontCommand.ts",
+      "category": "plugins",
+      "total": 3,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 5,
+          "column": 3,
+          "complexity": 2
+        },
+        {
+          "name": "apply",
+          "line": 10,
+          "column": 3,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/application/commands/GroupCommand.ts",
+      "category": "plugins",
+      "total": 3,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 6,
+          "column": 3,
+          "complexity": 2
+        },
+        {
+          "name": "apply",
+          "line": 11,
+          "column": 3,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/application/commands/HelpCommand.ts",
+      "category": "plugins",
+      "total": 3,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 4,
+          "column": 3,
+          "complexity": 2
+        },
+        {
+          "name": "execute",
+          "line": 8,
+          "column": 3,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/application/commands/InitCommand.ts",
+      "category": "plugins",
+      "total": 5,
+      "max": 4,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 7,
+          "column": 3,
+          "complexity": 4
+        },
+        {
+          "name": "execute",
+          "line": 12,
+          "column": 3,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/application/commands/MoveCommand.ts",
+      "category": "plugins",
+      "total": 3,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 8,
+          "column": 3,
+          "complexity": 2
+        },
+        {
+          "name": "apply",
+          "line": 15,
+          "column": 3,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/application/commands/ReadCommand.ts",
+      "category": "plugins",
+      "total": 5,
+      "max": 4,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 5,
+          "column": 3,
+          "complexity": 4
+        },
+        {
+          "name": "execute",
+          "line": 9,
+          "column": 3,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/application/commands/RedoCommand.ts",
+      "category": "plugins",
+      "total": 3,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 4,
+          "column": 3,
+          "complexity": 2
+        },
+        {
+          "name": "execute",
+          "line": 7,
+          "column": 3,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/application/commands/SaveCommand.ts",
+      "category": "plugins",
+      "total": 5,
+      "max": 4,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 5,
+          "column": 3,
+          "complexity": 4
+        },
+        {
+          "name": "execute",
+          "line": 9,
+          "column": 3,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/application/commands/ScaleCommand.ts",
+      "category": "plugins",
+      "total": 3,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 7,
+          "column": 3,
+          "complexity": 2
+        },
+        {
+          "name": "apply",
+          "line": 13,
+          "column": 3,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/application/commands/SetCommand.ts",
+      "category": "plugins",
+      "total": 3,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 7,
+          "column": 3,
+          "complexity": 2
+        },
+        {
+          "name": "apply",
+          "line": 12,
+          "column": 3,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/application/commands/ShowCommand.ts",
+      "category": "plugins",
+      "total": 4,
+      "max": 3,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 7,
+          "column": 3,
+          "complexity": 3
+        },
+        {
+          "name": "execute",
+          "line": 11,
+          "column": 3,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/application/commands/TreeCommand.ts",
+      "category": "plugins",
+      "total": 4,
+      "max": 3,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 7,
+          "column": 3,
+          "complexity": 3
+        },
+        {
+          "name": "execute",
+          "line": 11,
+          "column": 3,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/application/commands/UndoCommand.ts",
+      "category": "plugins",
+      "total": 3,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 4,
+          "column": 3,
+          "complexity": 2
+        },
+        {
+          "name": "execute",
+          "line": 7,
+          "column": 3,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/application/commands/UngroupCommand.ts",
+      "category": "plugins",
+      "total": 3,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 5,
+          "column": 3,
+          "complexity": 2
+        },
+        {
+          "name": "apply",
+          "line": 10,
+          "column": 3,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/application/ports/DocumentCodec.ts",
+      "category": "core",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "src/application/ports/DocumentDisplay.ts",
+      "category": "core",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "src/application/ports/DocumentStore.ts",
+      "category": "core",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "src/bootstrap/Main.ts",
+      "category": "assembly",
+      "total": 5,
+      "max": 2,
+      "functions": [
+        {
+          "name": "run",
+          "line": 11,
+          "column": 3,
+          "complexity": 2
+        },
+        {
+          "name": "<anonymous>",
+          "line": 17,
+          "column": 22,
+          "complexity": 2
+        },
+        {
+          "name": "<anonymous>",
+          "line": 22,
+          "column": 23,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/domain/factory/CircleDefinition.ts",
+      "category": "plugins",
+      "total": 6,
+      "max": 4,
+      "functions": [
+        {
+          "name": "fromSvg",
+          "line": 5,
+          "column": 3,
+          "complexity": 2
+        },
+        {
+          "name": "create",
+          "line": 9,
+          "column": 3,
+          "complexity": 4
+        }
+      ]
+    },
+    {
+      "path": "src/domain/factory/EllipseDefinition.ts",
+      "category": "plugins",
+      "total": 6,
+      "max": 4,
+      "functions": [
+        {
+          "name": "fromSvg",
+          "line": 5,
+          "column": 3,
+          "complexity": 2
+        },
+        {
+          "name": "create",
+          "line": 9,
+          "column": 3,
+          "complexity": 4
+        }
+      ]
+    },
+    {
+      "path": "src/domain/factory/GroupDefinition.ts",
+      "category": "plugins",
+      "total": 4,
+      "max": 2,
+      "functions": [
+        {
+          "name": "fromSvg",
+          "line": 4,
+          "column": 3,
+          "complexity": 2
+        },
+        {
+          "name": "create",
+          "line": 8,
+          "column": 3,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "path": "src/domain/factory/LineDefinition.ts",
+      "category": "plugins",
+      "total": 6,
+      "max": 4,
+      "functions": [
+        {
+          "name": "fromSvg",
+          "line": 5,
+          "column": 3,
+          "complexity": 2
+        },
+        {
+          "name": "create",
+          "line": 9,
+          "column": 3,
+          "complexity": 4
+        }
+      ]
+    },
+    {
+      "path": "src/domain/factory/RectangleDefinition.ts",
+      "category": "plugins",
+      "total": 6,
+      "max": 4,
+      "functions": [
+        {
+          "name": "fromSvg",
+          "line": 5,
+          "column": 3,
+          "complexity": 2
+        },
+        {
+          "name": "create",
+          "line": 9,
+          "column": 3,
+          "complexity": 4
+        }
+      ]
+    },
+    {
+      "path": "src/domain/factory/ShapeDefinition.ts",
+      "category": "core",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "src/domain/factory/ShapeFactory.ts",
+      "category": "core",
+      "total": 7,
+      "max": 4,
+      "functions": [
+        {
+          "name": "fromSvg",
+          "line": 16,
+          "column": 3,
+          "complexity": 4
+        },
+        {
+          "name": "definition",
+          "line": 26,
+          "column": 3,
+          "complexity": 2
+        },
+        {
+          "name": "create",
+          "line": 31,
+          "column": 3,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/domain/factory/TextDefinition.ts",
+      "category": "plugins",
+      "total": 3,
+      "max": 2,
+      "functions": [
+        {
+          "name": "fromSvg",
+          "line": 5,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "create",
+          "line": 8,
+          "column": 3,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "path": "src/domain/model/Canvas.ts",
+      "category": "core",
+      "total": 7,
+      "max": 1,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 7,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "tag",
+          "line": 12,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "width",
+          "line": 13,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "height",
+          "line": 14,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "resize",
+          "line": 15,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "emit",
+          "line": 19,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "clone",
+          "line": 24,
+          "column": 3,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/domain/model/Circle.ts",
+      "category": "plugins",
+      "total": 10,
+      "max": 4,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 7,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "tag",
+          "line": 13,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "move",
+          "line": 14,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "scale",
+          "line": 21,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "geometry",
+          "line": 30,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "setOwnAttribute",
+          "line": 33,
+          "column": 3,
+          "complexity": 4
+        },
+        {
+          "name": "clone",
+          "line": 39,
+          "column": 3,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/domain/model/ContainerShape.ts",
+      "category": "core",
+      "total": 36,
+      "max": 8,
+      "functions": [
+        {
+          "name": "insertOwned",
+          "line": 9,
+          "column": 3,
+          "complexity": 8
+        },
+        {
+          "name": "removeOwned",
+          "line": 16,
+          "column": 3,
+          "complexity": 2
+        },
+        {
+          "name": "<anonymous>",
+          "line": 17,
+          "column": 44,
+          "complexity": 1
+        },
+        {
+          "name": "indexOf",
+          "line": 23,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 23,
+          "column": 65,
+          "complexity": 1
+        },
+        {
+          "name": "visitOwned",
+          "line": 25,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "containsIdentity",
+          "line": 26,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 27,
+          "column": 32,
+          "complexity": 3
+        },
+        {
+          "name": "move",
+          "line": 29,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 31,
+          "column": 37,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 32,
+          "column": 18,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 33,
+          "column": 28,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 34,
+          "column": 18,
+          "complexity": 1
+        },
+        {
+          "name": "scale",
+          "line": 37,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 39,
+          "column": 37,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 40,
+          "column": 18,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 41,
+          "column": 28,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 42,
+          "column": 18,
+          "complexity": 1
+        },
+        {
+          "name": "geometry",
+          "line": 45,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "setOwnAttribute",
+          "line": 46,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "childViews",
+          "line": 47,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 47,
+          "column": 99,
+          "complexity": 1
+        },
+        {
+          "name": "emitChildren",
+          "line": 48,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 48,
+          "column": 83,
+          "complexity": 1
+        },
+        {
+          "name": "copyChildrenTo",
+          "line": 49,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 50,
+          "column": 28,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/domain/model/DocumentMemento.ts",
+      "category": "core",
+      "total": 2,
+      "max": 1,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 4,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "restore",
+          "line": 5,
+          "column": 3,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/domain/model/Ellipse.ts",
+      "category": "plugins",
+      "total": 11,
+      "max": 5,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 8,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "tag",
+          "line": 15,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "move",
+          "line": 16,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "scale",
+          "line": 23,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "geometry",
+          "line": 34,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "setOwnAttribute",
+          "line": 37,
+          "column": 3,
+          "complexity": 5
+        },
+        {
+          "name": "clone",
+          "line": 44,
+          "column": 3,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/domain/model/Group.ts",
+      "category": "plugins",
+      "total": 3,
+      "max": 1,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 3,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "tag",
+          "line": 4,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "clone",
+          "line": 5,
+          "column": 3,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/domain/model/GroupingPlan.ts",
+      "category": "core",
+      "total": 17,
+      "max": 4,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 10,
+          "column": 3,
+          "complexity": 4
+        },
+        {
+          "name": "<anonymous>",
+          "line": 21,
+          "column": 19,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 21,
+          "column": 77,
+          "complexity": 3
+        },
+        {
+          "name": "<anonymous>",
+          "line": 27,
+          "column": 23,
+          "complexity": 3
+        },
+        {
+          "name": "<anonymous>",
+          "line": 37,
+          "column": 35,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 37,
+          "column": 57,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 38,
+          "column": 43,
+          "complexity": 2
+        },
+        {
+          "name": "apply",
+          "line": 44,
+          "column": 3,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "path": "src/domain/model/Line.ts",
+      "category": "plugins",
+      "total": 11,
+      "max": 5,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 8,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "tag",
+          "line": 15,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "move",
+          "line": 16,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "scale",
+          "line": 27,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "geometry",
+          "line": 38,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "setOwnAttribute",
+          "line": 41,
+          "column": 3,
+          "complexity": 5
+        },
+        {
+          "name": "clone",
+          "line": 48,
+          "column": 3,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/domain/model/Numbers.ts",
+      "category": "core",
+      "total": 12,
+      "max": 3,
+      "functions": [
+        {
+          "name": "finite",
+          "line": 2,
+          "column": 3,
+          "complexity": 3
+        },
+        {
+          "name": "nonNegative",
+          "line": 6,
+          "column": 3,
+          "complexity": 2
+        },
+        {
+          "name": "positive",
+          "line": 11,
+          "column": 3,
+          "complexity": 2
+        },
+        {
+          "name": "factor",
+          "line": 16,
+          "column": 3,
+          "complexity": 3
+        },
+        {
+          "name": "parse",
+          "line": 20,
+          "column": 3,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "path": "src/domain/model/Rectangle.ts",
+      "category": "plugins",
+      "total": 11,
+      "max": 5,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 8,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "tag",
+          "line": 15,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "move",
+          "line": 16,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "scale",
+          "line": 23,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "geometry",
+          "line": 34,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "setOwnAttribute",
+          "line": 37,
+          "column": 3,
+          "complexity": 5
+        },
+        {
+          "name": "clone",
+          "line": 44,
+          "column": 3,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/domain/model/Shape.ts",
+      "category": "core",
+      "total": 15,
+      "max": 3,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 7,
+          "column": 3,
+          "complexity": 3
+        },
+        {
+          "name": "id",
+          "line": 11,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "content",
+          "line": 18,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "setAttribute",
+          "line": 19,
+          "column": 3,
+          "complexity": 3
+        },
+        {
+          "name": "copyStyleTo",
+          "line": 24,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "childViews",
+          "line": 25,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "describe",
+          "line": 26,
+          "column": 3,
+          "complexity": 2
+        },
+        {
+          "name": "emit",
+          "line": 32,
+          "column": 3,
+          "complexity": 2
+        },
+        {
+          "name": "emitChildren",
+          "line": 39,
+          "column": 3,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/domain/model/ShapeView.ts",
+      "category": "core",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "src/domain/model/Style.ts",
+      "category": "core",
+      "total": 7,
+      "max": 5,
+      "functions": [
+        {
+          "name": "set",
+          "line": 4,
+          "column": 3,
+          "complexity": 5
+        },
+        {
+          "name": "attributes",
+          "line": 10,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "clone",
+          "line": 11,
+          "column": 3,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/domain/model/SvgDocument.ts",
+      "category": "core",
+      "total": 59,
+      "max": 5,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 12,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "width",
+          "line": 13,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "height",
+          "line": 14,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "size",
+          "line": 15,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "has",
+          "line": 16,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "describe",
+          "line": 17,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "tree",
+          "line": 18,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "parentId",
+          "line": 19,
+          "column": 3,
+          "complexity": 2
+        },
+        {
+          "name": "resize",
+          "line": 24,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "add",
+          "line": 25,
+          "column": 3,
+          "complexity": 2
+        },
+        {
+          "name": "<anonymous>",
+          "line": 27,
+          "column": 17,
+          "complexity": 2
+        },
+        {
+          "name": "move",
+          "line": 32,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 32,
+          "column": 64,
+          "complexity": 1
+        },
+        {
+          "name": "scale",
+          "line": 33,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 33,
+          "column": 57,
+          "complexity": 1
+        },
+        {
+          "name": "setAttribute",
+          "line": 34,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 35,
+          "column": 17,
+          "complexity": 1
+        },
+        {
+          "name": "delete",
+          "line": 37,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 38,
+          "column": 17,
+          "complexity": 1
+        },
+        {
+          "name": "addTo",
+          "line": 40,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 41,
+          "column": 17,
+          "complexity": 4
+        },
+        {
+          "name": "group",
+          "line": 53,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 54,
+          "column": 17,
+          "complexity": 4
+        },
+        {
+          "name": "<anonymous>",
+          "line": 59,
+          "column": 29,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 60,
+          "column": 59,
+          "complexity": 1
+        },
+        {
+          "name": "ungroup",
+          "line": 64,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 65,
+          "column": 17,
+          "complexity": 2
+        },
+        {
+          "name": "<anonymous>",
+          "line": 71,
+          "column": 24,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 73,
+          "column": 24,
+          "complexity": 1
+        },
+        {
+          "name": "front",
+          "line": 79,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "back",
+          "line": 80,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "reorder",
+          "line": 81,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 82,
+          "column": 17,
+          "complexity": 2
+        },
+        {
+          "name": "emit",
+          "line": 89,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "clone",
+          "line": 90,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "reindex",
+          "line": 97,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 101,
+          "column": 19,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 102,
+          "column": 25,
+          "complexity": 5
+        },
+        {
+          "name": "mutate",
+          "line": 113,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "require",
+          "line": 119,
+          "column": 3,
+          "complexity": 2
+        },
+        {
+          "name": "container",
+          "line": 124,
+          "column": 3,
+          "complexity": 3
+        }
+      ]
+    },
+    {
+      "path": "src/domain/model/TextShape.ts",
+      "category": "plugins",
+      "total": 11,
+      "max": 4,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 7,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "tag",
+          "line": 13,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "move",
+          "line": 14,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "scale",
+          "line": 21,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "geometry",
+          "line": 28,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "setOwnAttribute",
+          "line": 31,
+          "column": 3,
+          "complexity": 4
+        },
+        {
+          "name": "content",
+          "line": 37,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "clone",
+          "line": 38,
+          "column": 3,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/domain/ports/ShapeSink.ts",
+      "category": "core",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "src/infrastructure/NodeDocumentStore.ts",
+      "category": "assembly",
+      "total": 5,
+      "max": 3,
+      "functions": [
+        {
+          "name": "read",
+          "line": 6,
+          "column": 3,
+          "complexity": 2
+        },
+        {
+          "name": "write",
+          "line": 10,
+          "column": 3,
+          "complexity": 3
+        }
+      ]
+    },
+    {
+      "path": "src/infrastructure/SvgCodec.ts",
+      "category": "core",
+      "total": 39,
+      "max": 14,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 11,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "encode",
+          "line": 12,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "decode",
+          "line": 15,
+          "column": 3,
+          "complexity": 14
+        },
+        {
+          "name": "<anonymous>",
+          "line": 24,
+          "column": 63,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 29,
+          "column": 18,
+          "complexity": 4
+        },
+        {
+          "name": "<anonymous>",
+          "line": 39,
+          "column": 19,
+          "complexity": 7
+        },
+        {
+          "name": "<anonymous>",
+          "line": 50,
+          "column": 61,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 54,
+          "column": 29,
+          "complexity": 1
+        },
+        {
+          "name": "parse",
+          "line": 57,
+          "column": 3,
+          "complexity": 2
+        },
+        {
+          "name": "<anonymous>",
+          "line": 61,
+          "column": 24,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 62,
+          "column": 26,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 63,
+          "column": 40,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 64,
+          "column": 26,
+          "complexity": 2
+        },
+        {
+          "name": "<anonymous>",
+          "line": 70,
+          "column": 20,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 72,
+          "column": 27,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/infrastructure/XmlElement.ts",
+      "category": "core",
+      "total": 7,
+      "max": 1,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 6,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "name",
+          "line": 9,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "attributes",
+          "line": 10,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "text",
+          "line": 11,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "children",
+          "line": 12,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "append",
+          "line": 13,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "appendText",
+          "line": 14,
+          "column": 3,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/infrastructure/XmlShapeSink.ts",
+      "category": "core",
+      "total": 7,
+      "max": 2,
+      "functions": [
+        {
+          "name": "begin",
+          "line": 4,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 5,
+          "column": 65,
+          "complexity": 1
+        },
+        {
+          "name": "text",
+          "line": 7,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "end",
+          "line": 8,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "result",
+          "line": 9,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "escape",
+          "line": 10,
+          "column": 3,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "path": "src/presentation/CommandLineParser.ts",
+      "category": "core",
+      "total": 17,
+      "max": 17,
+      "functions": [
+        {
+          "name": "parse",
+          "line": 3,
+          "column": 3,
+          "complexity": 17
+        }
+      ]
+    },
+    {
+      "path": "src/presentation/ErrorFormatter.ts",
+      "category": "core",
+      "total": 2,
+      "max": 2,
+      "functions": [
+        {
+          "name": "format",
+          "line": 2,
+          "column": 3,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "path": "src/presentation/Repl.ts",
+      "category": "core",
+      "total": 3,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 8,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "evaluate",
+          "line": 9,
+          "column": 3,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "path": "src/presentation/ShapeFormatter.ts",
+      "category": "core",
+      "total": 4,
+      "max": 3,
+      "functions": [
+        {
+          "name": "format",
+          "line": 3,
+          "column": 3,
+          "complexity": 3
+        },
+        {
+          "name": "<anonymous>",
+          "line": 4,
+          "column": 60,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/presentation/ShowRenderer.ts",
+      "category": "core",
+      "total": 4,
+      "max": 3,
+      "functions": [
+        {
+          "name": "render",
+          "line": 3,
+          "column": 3,
+          "complexity": 3
+        },
+        {
+          "name": "<anonymous>",
+          "line": 7,
+          "column": 46,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/presentation/TextDocumentDisplay.ts",
+      "category": "core",
+      "total": 2,
+      "max": 1,
+      "functions": [
+        {
+          "name": "tree",
+          "line": 8,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "show",
+          "line": 9,
+          "column": 3,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "src/presentation/TreeRenderer.ts",
+      "category": "core",
+      "total": 8,
+      "max": 4,
+      "functions": [
+        {
+          "name": "render",
+          "line": 6,
+          "column": 3,
+          "complexity": 4
+        },
+        {
+          "name": "children",
+          "line": 12,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 13,
+          "column": 19,
+          "complexity": 3
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "path": "examples/plugins/box-code.mjs",
+      "category": "assembly",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "examples/plugins/dir-code.mjs",
+      "category": "assembly",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "examples/plugins/modified-star-code.mjs",
+      "category": "assembly",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "examples/plugins/stats-code.mjs",
+      "category": "assembly",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "packages/builtins/src/BuiltinCommands.ts",
+      "category": "plugins",
+      "total": 38,
+      "max": 1,
+      "functions": [
+        {
+          "name": "register",
+          "line": 23,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 24,
+          "column": 95,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 24,
+          "column": 132,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 25,
+          "column": 94,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 25,
+          "column": 131,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 26,
+          "column": 93,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 26,
+          "column": 132,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 27,
+          "column": 92,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 27,
+          "column": 129,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 28,
+          "column": 123,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 29,
+          "column": 94,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 29,
+          "column": 131,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 30,
+          "column": 95,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 30,
+          "column": 133,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 31,
+          "column": 97,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 31,
+          "column": 133,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 32,
+          "column": 88,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 32,
+          "column": 127,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 33,
+          "column": 103,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 33,
+          "column": 141,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 34,
+          "column": 91,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 34,
+          "column": 131,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 35,
+          "column": 92,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 35,
+          "column": 130,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 36,
+          "column": 86,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 36,
+          "column": 124,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 37,
+          "column": 84,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 37,
+          "column": 121,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 38,
+          "column": 82,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 38,
+          "column": 119,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 39,
+          "column": 82,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 39,
+          "column": 119,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 40,
+          "column": 85,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 40,
+          "column": 122,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 41,
+          "column": 85,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 41,
+          "column": 122,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 42,
+          "column": 81,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 42,
+          "column": 118,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/builtins/src/BuiltinShapes.ts",
+      "category": "plugins",
+      "total": 1,
+      "max": 1,
+      "functions": [
+        {
+          "name": "register",
+          "line": 9,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/builtins/src/CommandRegistration.ts",
+      "category": "plugins",
+      "total": 6,
+      "max": 1,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 3,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "name",
+          "line": 5,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "syntax",
+          "line": 8,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "effect",
+          "line": 11,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "requiresDocument",
+          "line": 14,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "prepare",
+          "line": 17,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/builtins/src/commands/AddToCommand.ts",
+      "category": "plugins",
+      "total": 3,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 6,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "apply",
+          "line": 14,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/builtins/src/commands/BackCommand.ts",
+      "category": "plugins",
+      "total": 3,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 5,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "apply",
+          "line": 12,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/builtins/src/commands/CanvasCommand.ts",
+      "category": "plugins",
+      "total": 6,
+      "max": 5,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 7,
+          "column": 5,
+          "complexity": 5
+        },
+        {
+          "name": "execute",
+          "line": 14,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/builtins/src/commands/CreateCommand.ts",
+      "category": "plugins",
+      "total": 7,
+      "max": 4,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 9,
+          "column": 5,
+          "complexity": 4
+        },
+        {
+          "name": "<anonymous>",
+          "line": 20,
+          "column": 85,
+          "complexity": 1
+        },
+        {
+          "name": "apply",
+          "line": 22,
+          "column": 5,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "path": "packages/builtins/src/commands/DeleteCommand.ts",
+      "category": "plugins",
+      "total": 3,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 5,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "apply",
+          "line": 12,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/builtins/src/commands/FrontCommand.ts",
+      "category": "plugins",
+      "total": 3,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 5,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "apply",
+          "line": 12,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/builtins/src/commands/GroupCommand.ts",
+      "category": "plugins",
+      "total": 3,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 6,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "apply",
+          "line": 14,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/builtins/src/commands/HelpCommand.ts",
+      "category": "plugins",
+      "total": 3,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 4,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "execute",
+          "line": 10,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/builtins/src/commands/InitCommand.ts",
+      "category": "plugins",
+      "total": 5,
+      "max": 4,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 7,
+          "column": 5,
+          "complexity": 4
+        },
+        {
+          "name": "execute",
+          "line": 14,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/builtins/src/commands/MoveCommand.ts",
+      "category": "plugins",
+      "total": 3,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 8,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "apply",
+          "line": 17,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/builtins/src/commands/ReadCommand.ts",
+      "category": "plugins",
+      "total": 5,
+      "max": 4,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 5,
+          "column": 5,
+          "complexity": 4
+        },
+        {
+          "name": "execute",
+          "line": 11,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/builtins/src/commands/RedoCommand.ts",
+      "category": "plugins",
+      "total": 3,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 4,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "execute",
+          "line": 9,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/builtins/src/commands/SaveCommand.ts",
+      "category": "plugins",
+      "total": 5,
+      "max": 4,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 5,
+          "column": 5,
+          "complexity": 4
+        },
+        {
+          "name": "execute",
+          "line": 11,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/builtins/src/commands/ScaleCommand.ts",
+      "category": "plugins",
+      "total": 3,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 7,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "apply",
+          "line": 15,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/builtins/src/commands/SetCommand.ts",
+      "category": "plugins",
+      "total": 3,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 7,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "apply",
+          "line": 16,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/builtins/src/commands/ShowCommand.ts",
+      "category": "plugins",
+      "total": 4,
+      "max": 3,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 7,
+          "column": 5,
+          "complexity": 3
+        },
+        {
+          "name": "execute",
+          "line": 14,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/builtins/src/commands/TreeCommand.ts",
+      "category": "plugins",
+      "total": 4,
+      "max": 3,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 7,
+          "column": 5,
+          "complexity": 3
+        },
+        {
+          "name": "execute",
+          "line": 14,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/builtins/src/commands/UndoCommand.ts",
+      "category": "plugins",
+      "total": 3,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 4,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "execute",
+          "line": 9,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/builtins/src/commands/UngroupCommand.ts",
+      "category": "plugins",
+      "total": 3,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 5,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "apply",
+          "line": 12,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/builtins/src/domain/Circle.ts",
+      "category": "plugins",
+      "total": 10,
+      "max": 4,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 7,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "tag",
+          "line": 13,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "move",
+          "line": 16,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "scale",
+          "line": 24,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "geometry",
+          "line": 33,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "setOwnAttribute",
+          "line": 36,
+          "column": 5,
+          "complexity": 4
+        },
+        {
+          "name": "clone",
+          "line": 51,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/builtins/src/domain/Ellipse.ts",
+      "category": "plugins",
+      "total": 11,
+      "max": 5,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 8,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "tag",
+          "line": 15,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "move",
+          "line": 18,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "scale",
+          "line": 26,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "geometry",
+          "line": 37,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "setOwnAttribute",
+          "line": 40,
+          "column": 5,
+          "complexity": 5
+        },
+        {
+          "name": "clone",
+          "line": 59,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/builtins/src/domain/Group.ts",
+      "category": "plugins",
+      "total": 3,
+      "max": 1,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 3,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "tag",
+          "line": 6,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "clone",
+          "line": 9,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/builtins/src/domain/Line.ts",
+      "category": "plugins",
+      "total": 11,
+      "max": 5,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 8,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "tag",
+          "line": 15,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "move",
+          "line": 18,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "scale",
+          "line": 30,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "geometry",
+          "line": 41,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "setOwnAttribute",
+          "line": 44,
+          "column": 5,
+          "complexity": 5
+        },
+        {
+          "name": "clone",
+          "line": 63,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/builtins/src/domain/Rectangle.ts",
+      "category": "plugins",
+      "total": 11,
+      "max": 5,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 8,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "tag",
+          "line": 15,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "move",
+          "line": 18,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "scale",
+          "line": 26,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "geometry",
+          "line": 37,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "setOwnAttribute",
+          "line": 40,
+          "column": 5,
+          "complexity": 5
+        },
+        {
+          "name": "clone",
+          "line": 59,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/builtins/src/domain/TextShape.ts",
+      "category": "plugins",
+      "total": 11,
+      "max": 4,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 7,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "tag",
+          "line": 13,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "move",
+          "line": 16,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "scale",
+          "line": 24,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "geometry",
+          "line": 31,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "setOwnAttribute",
+          "line": 34,
+          "column": 5,
+          "complexity": 4
+        },
+        {
+          "name": "content",
+          "line": 49,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "clone",
+          "line": 52,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/builtins/src/index.ts",
+      "category": "plugins",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "packages/builtins/src/shapes/BuiltinShapeProvider.ts",
+      "category": "plugins",
+      "total": 8,
+      "max": 7,
+      "functions": [
+        {
+          "name": "read",
+          "line": 8,
+          "column": 5,
+          "complexity": 7
+        },
+        {
+          "name": "<anonymous>",
+          "line": 23,
+          "column": 38,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/builtins/src/shapes/CircleDefinition.ts",
+      "category": "plugins",
+      "total": 8,
+      "max": 4,
+      "functions": [
+        {
+          "name": "name",
+          "line": 6,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "syntax",
+          "line": 9,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "fromSvg",
+          "line": 12,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "create",
+          "line": 18,
+          "column": 5,
+          "complexity": 4
+        }
+      ]
+    },
+    {
+      "path": "packages/builtins/src/shapes/EllipseDefinition.ts",
+      "category": "plugins",
+      "total": 8,
+      "max": 4,
+      "functions": [
+        {
+          "name": "name",
+          "line": 6,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "syntax",
+          "line": 9,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "fromSvg",
+          "line": 12,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "create",
+          "line": 18,
+          "column": 5,
+          "complexity": 4
+        }
+      ]
+    },
+    {
+      "path": "packages/builtins/src/shapes/GroupDefinition.ts",
+      "category": "plugins",
+      "total": 6,
+      "max": 2,
+      "functions": [
+        {
+          "name": "name",
+          "line": 5,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "syntax",
+          "line": 8,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "fromSvg",
+          "line": 11,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "create",
+          "line": 17,
+          "column": 5,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "path": "packages/builtins/src/shapes/LineDefinition.ts",
+      "category": "plugins",
+      "total": 8,
+      "max": 4,
+      "functions": [
+        {
+          "name": "name",
+          "line": 6,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "syntax",
+          "line": 9,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "fromSvg",
+          "line": 12,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "create",
+          "line": 18,
+          "column": 5,
+          "complexity": 4
+        }
+      ]
+    },
+    {
+      "path": "packages/builtins/src/shapes/RectangleDefinition.ts",
+      "category": "plugins",
+      "total": 8,
+      "max": 4,
+      "functions": [
+        {
+          "name": "name",
+          "line": 6,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "syntax",
+          "line": 9,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "fromSvg",
+          "line": 12,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "create",
+          "line": 18,
+          "column": 5,
+          "complexity": 4
+        }
+      ]
+    },
+    {
+      "path": "packages/builtins/src/shapes/TextDefinition.ts",
+      "category": "plugins",
+      "total": 5,
+      "max": 2,
+      "functions": [
+        {
+          "name": "name",
+          "line": 6,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "syntax",
+          "line": 9,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "fromSvg",
+          "line": 12,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "create",
+          "line": 15,
+          "column": 5,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "path": "packages/core/src/codec/SvgCodec.ts",
+      "category": "core",
+      "total": 36,
+      "max": 14,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 11,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "encode",
+          "line": 13,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "decode",
+          "line": 18,
+          "column": 5,
+          "complexity": 14
+        },
+        {
+          "name": "<anonymous>",
+          "line": 37,
+          "column": 69,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 46,
+          "column": 22,
+          "complexity": 4
+        },
+        {
+          "name": "<anonymous>",
+          "line": 58,
+          "column": 23,
+          "complexity": 4
+        },
+        {
+          "name": "<anonymous>",
+          "line": 70,
+          "column": 222,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 73,
+          "column": 33,
+          "complexity": 1
+        },
+        {
+          "name": "parse",
+          "line": 76,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "<anonymous>",
+          "line": 80,
+          "column": 28,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 83,
+          "column": 30,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 86,
+          "column": 44,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 89,
+          "column": 30,
+          "complexity": 2
+        },
+        {
+          "name": "<anonymous>",
+          "line": 100,
+          "column": 24,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 105,
+          "column": 31,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/core/src/codec/XmlElement.ts",
+      "category": "core",
+      "total": 7,
+      "max": 1,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 6,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "name",
+          "line": 10,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "attributes",
+          "line": 13,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "text",
+          "line": 16,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "children",
+          "line": 19,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "append",
+          "line": 22,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "appendText",
+          "line": 25,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/core/src/codec/XmlShapeSink.ts",
+      "category": "core",
+      "total": 7,
+      "max": 2,
+      "functions": [
+        {
+          "name": "begin",
+          "line": 4,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 5,
+          "column": 69,
+          "complexity": 1
+        },
+        {
+          "name": "text",
+          "line": 7,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "end",
+          "line": 10,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "result",
+          "line": 13,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "escape",
+          "line": 16,
+          "column": 5,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "path": "packages/core/src/domain/Canvas.ts",
+      "category": "core",
+      "total": 7,
+      "max": 1,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 7,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "tag",
+          "line": 12,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "width",
+          "line": 15,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "height",
+          "line": 18,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "resize",
+          "line": 21,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "emit",
+          "line": 27,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "clone",
+          "line": 32,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/core/src/domain/ContainerShape.ts",
+      "category": "core",
+      "total": 37,
+      "max": 8,
+      "functions": [
+        {
+          "name": "isContainer",
+          "line": 8,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "insertOwned",
+          "line": 12,
+          "column": 5,
+          "complexity": 8
+        },
+        {
+          "name": "removeOwned",
+          "line": 25,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "<anonymous>",
+          "line": 26,
+          "column": 48,
+          "complexity": 1
+        },
+        {
+          "name": "indexOf",
+          "line": 34,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 35,
+          "column": 41,
+          "complexity": 1
+        },
+        {
+          "name": "visitOwned",
+          "line": 38,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "containsIdentity",
+          "line": 41,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 42,
+          "column": 36,
+          "complexity": 3
+        },
+        {
+          "name": "move",
+          "line": 44,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 47,
+          "column": 41,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 48,
+          "column": 22,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 49,
+          "column": 32,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 50,
+          "column": 22,
+          "complexity": 1
+        },
+        {
+          "name": "scale",
+          "line": 53,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 55,
+          "column": 41,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 56,
+          "column": 22,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 57,
+          "column": 32,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 58,
+          "column": 22,
+          "complexity": 1
+        },
+        {
+          "name": "geometry",
+          "line": 61,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "setOwnAttribute",
+          "line": 64,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "childViews",
+          "line": 67,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 68,
+          "column": 49,
+          "complexity": 1
+        },
+        {
+          "name": "emitChildren",
+          "line": 70,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 71,
+          "column": 32,
+          "complexity": 1
+        },
+        {
+          "name": "copyChildrenTo",
+          "line": 73,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 74,
+          "column": 32,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/core/src/domain/DocumentMemento.ts",
+      "category": "core",
+      "total": 2,
+      "max": 1,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 4,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "restore",
+          "line": 7,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/core/src/domain/DocumentReadContext.ts",
+      "category": "core",
+      "total": 10,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 6,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 7,
+          "column": 23,
+          "complexity": 2
+        },
+        {
+          "name": "width",
+          "line": 16,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "height",
+          "line": 19,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "tree",
+          "line": 22,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "has",
+          "line": 25,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "describe",
+          "line": 28,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "parentId",
+          "line": 35,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/core/src/domain/GroupingPlan.ts",
+      "category": "core",
+      "total": 17,
+      "max": 4,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 9,
+          "column": 5,
+          "complexity": 4
+        },
+        {
+          "name": "<anonymous>",
+          "line": 22,
+          "column": 23,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 22,
+          "column": 81,
+          "complexity": 3
+        },
+        {
+          "name": "<anonymous>",
+          "line": 32,
+          "column": 27,
+          "complexity": 3
+        },
+        {
+          "name": "<anonymous>",
+          "line": 44,
+          "column": 39,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 44,
+          "column": 61,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 45,
+          "column": 47,
+          "complexity": 2
+        },
+        {
+          "name": "apply",
+          "line": 52,
+          "column": 5,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "path": "packages/core/src/domain/Numbers.ts",
+      "category": "core",
+      "total": 12,
+      "max": 3,
+      "functions": [
+        {
+          "name": "finite",
+          "line": 2,
+          "column": 5,
+          "complexity": 3
+        },
+        {
+          "name": "nonNegative",
+          "line": 8,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "positive",
+          "line": 15,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "factor",
+          "line": 22,
+          "column": 5,
+          "complexity": 3
+        },
+        {
+          "name": "parse",
+          "line": 28,
+          "column": 5,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "path": "packages/core/src/domain/Shape.ts",
+      "category": "core",
+      "total": 25,
+      "max": 4,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 9,
+          "column": 5,
+          "complexity": 3
+        },
+        {
+          "name": "id",
+          "line": 15,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "kind",
+          "line": 19,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "isContainer",
+          "line": 22,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "canUngroup",
+          "line": 25,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "validateStructure",
+          "line": 28,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "setSourceKind",
+          "line": 30,
+          "column": 5,
+          "complexity": 3
+        },
+        {
+          "name": "content",
+          "line": 41,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "setAttribute",
+          "line": 44,
+          "column": 5,
+          "complexity": 3
+        },
+        {
+          "name": "copyStyleTo",
+          "line": 49,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "childViews",
+          "line": 53,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "describe",
+          "line": 56,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "emit",
+          "line": 62,
+          "column": 5,
+          "complexity": 4
+        },
+        {
+          "name": "emitChildren",
+          "line": 71,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/core/src/domain/ShapeView.ts",
+      "category": "core",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "packages/core/src/domain/Style.ts",
+      "category": "core",
+      "total": 7,
+      "max": 5,
+      "functions": [
+        {
+          "name": "set",
+          "line": 4,
+          "column": 5,
+          "complexity": 5
+        },
+        {
+          "name": "attributes",
+          "line": 12,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "clone",
+          "line": 15,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/core/src/domain/SvgDocument.ts",
+      "category": "core",
+      "total": 68,
+      "max": 5,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 14,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "width",
+          "line": 17,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "height",
+          "line": 20,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "size",
+          "line": 23,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "has",
+          "line": 26,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "describe",
+          "line": 29,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "tree",
+          "line": 32,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "parentId",
+          "line": 35,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "resize",
+          "line": 40,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "add",
+          "line": 43,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "<anonymous>",
+          "line": 47,
+          "column": 21,
+          "complexity": 2
+        },
+        {
+          "name": "move",
+          "line": 52,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 53,
+          "column": 21,
+          "complexity": 1
+        },
+        {
+          "name": "scale",
+          "line": 55,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 56,
+          "column": 21,
+          "complexity": 1
+        },
+        {
+          "name": "setAttribute",
+          "line": 58,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 59,
+          "column": 21,
+          "complexity": 2
+        },
+        {
+          "name": "setDefaultAttribute",
+          "line": 68,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 69,
+          "column": 21,
+          "complexity": 1
+        },
+        {
+          "name": "transaction",
+          "line": 71,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "validate",
+          "line": 82,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "delete",
+          "line": 85,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 86,
+          "column": 21,
+          "complexity": 1
+        },
+        {
+          "name": "addTo",
+          "line": 91,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 92,
+          "column": 21,
+          "complexity": 4
+        },
+        {
+          "name": "group",
+          "line": 106,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 107,
+          "column": 21,
+          "complexity": 5
+        },
+        {
+          "name": "<anonymous>",
+          "line": 121,
+          "column": 35,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 122,
+          "column": 65,
+          "complexity": 1
+        },
+        {
+          "name": "ungroup",
+          "line": 126,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 127,
+          "column": 21,
+          "complexity": 3
+        },
+        {
+          "name": "<anonymous>",
+          "line": 138,
+          "column": 30,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 140,
+          "column": 30,
+          "complexity": 1
+        },
+        {
+          "name": "front",
+          "line": 146,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "back",
+          "line": 149,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "reorder",
+          "line": 152,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 153,
+          "column": 21,
+          "complexity": 2
+        },
+        {
+          "name": "emit",
+          "line": 160,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "clone",
+          "line": 163,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "reindex",
+          "line": 171,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "<anonymous>",
+          "line": 175,
+          "column": 23,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 176,
+          "column": 31,
+          "complexity": 5
+        },
+        {
+          "name": "<anonymous>",
+          "line": 199,
+          "column": 27,
+          "complexity": 1
+        },
+        {
+          "name": "mutate",
+          "line": 202,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "require",
+          "line": 210,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "container",
+          "line": 217,
+          "column": 5,
+          "complexity": 3
+        }
+      ]
+    },
+    {
+      "path": "packages/core/src/public/AttributeHandler.ts",
+      "category": "core",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "packages/core/src/public/Command.ts",
+      "category": "core",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "packages/core/src/public/DocumentCodec.ts",
+      "category": "core",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "packages/core/src/public/DocumentDisplay.ts",
+      "category": "core",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "packages/core/src/public/DocumentEvent.ts",
+      "category": "core",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "packages/core/src/public/DocumentServices.ts",
+      "category": "core",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "packages/core/src/public/DocumentSnapshot.ts",
+      "category": "core",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "packages/core/src/public/DocumentStore.ts",
+      "category": "core",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "packages/core/src/public/JsonValue.ts",
+      "category": "core",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "packages/core/src/public/Plugin.ts",
+      "category": "core",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "packages/core/src/public/PluginActivationContext.ts",
+      "category": "core",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "packages/core/src/public/PreparedCommand.ts",
+      "category": "core",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "packages/core/src/public/RegistrationContext.ts",
+      "category": "core",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "packages/core/src/public/ShapeBuildContext.ts",
+      "category": "core",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "packages/core/src/public/ShapeProvider.ts",
+      "category": "core",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "packages/core/src/public/ShapeReadRequest.ts",
+      "category": "core",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "packages/core/src/public/ShapeSink.ts",
+      "category": "core",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "packages/core/src/public/TreeDecorator.ts",
+      "category": "core",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "packages/core/src/public/TreeLine.ts",
+      "category": "core",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "packages/core/src/public/index.ts",
+      "category": "core",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "packages/core/src/render/CommandLineParser.ts",
+      "category": "core",
+      "total": 17,
+      "max": 17,
+      "functions": [
+        {
+          "name": "parse",
+          "line": 3,
+          "column": 5,
+          "complexity": 17
+        }
+      ]
+    },
+    {
+      "path": "packages/core/src/render/ErrorFormatter.ts",
+      "category": "core",
+      "total": 2,
+      "max": 2,
+      "functions": [
+        {
+          "name": "format",
+          "line": 2,
+          "column": 5,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "path": "packages/core/src/render/ShapeFormatter.ts",
+      "category": "core",
+      "total": 4,
+      "max": 3,
+      "functions": [
+        {
+          "name": "format",
+          "line": 3,
+          "column": 5,
+          "complexity": 3
+        },
+        {
+          "name": "<anonymous>",
+          "line": 4,
+          "column": 64,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/core/src/render/ShowRenderer.ts",
+      "category": "core",
+      "total": 4,
+      "max": 3,
+      "functions": [
+        {
+          "name": "render",
+          "line": 3,
+          "column": 5,
+          "complexity": 3
+        },
+        {
+          "name": "<anonymous>",
+          "line": 7,
+          "column": 52,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/core/src/render/TextDocumentDisplay.ts",
+      "category": "core",
+      "total": 3,
+      "max": 1,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 8,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "tree",
+          "line": 12,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "show",
+          "line": 15,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/core/src/render/TreeRenderer.ts",
+      "category": "core",
+      "total": 17,
+      "max": 8,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 9,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "render",
+          "line": 12,
+          "column": 5,
+          "complexity": 4
+        },
+        {
+          "name": "decorate",
+          "line": 19,
+          "column": 5,
+          "complexity": 8
+        },
+        {
+          "name": "children",
+          "line": 37,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 38,
+          "column": 23,
+          "complexity": 3
+        }
+      ]
+    },
+    {
+      "path": "packages/core/src/runtime/AttributeEditContext.ts",
+      "category": "core",
+      "total": 6,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 5,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "describe",
+          "line": 7,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "setDefaultAttribute",
+          "line": 11,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "close",
+          "line": 15,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "check",
+          "line": 18,
+          "column": 5,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "path": "packages/core/src/runtime/AttributeRouter.ts",
+      "category": "core",
+      "total": 9,
+      "max": 5,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 6,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "set",
+          "line": 8,
+          "column": 5,
+          "complexity": 5
+        },
+        {
+          "name": "<anonymous>",
+          "line": 10,
+          "column": 60,
+          "complexity": 3
+        }
+      ]
+    },
+    {
+      "path": "packages/core/src/runtime/CommandContext.ts",
+      "category": "core",
+      "total": 18,
+      "max": 3,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 9,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "cwd",
+          "line": 11,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "document",
+          "line": 15,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "executeEdit",
+          "line": 19,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "initialize",
+          "line": 23,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "read",
+          "line": 27,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "save",
+          "line": 31,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "canvas",
+          "line": 35,
+          "column": 5,
+          "complexity": 3
+        },
+        {
+          "name": "undo",
+          "line": 44,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "redo",
+          "line": 48,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "close",
+          "line": 52,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "check",
+          "line": 55,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "allow",
+          "line": 60,
+          "column": 5,
+          "complexity": 3
+        }
+      ]
+    },
+    {
+      "path": "packages/core/src/runtime/CommandDispatcher.ts",
+      "category": "core",
+      "total": 13,
+      "max": 8,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 7,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "dispatch",
+          "line": 9,
+          "column": 5,
+          "complexity": 8
+        },
+        {
+          "name": "<anonymous>",
+          "line": 26,
+          "column": 47,
+          "complexity": 1
+        },
+        {
+          "name": "help",
+          "line": 36,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 37,
+          "column": 72,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 38,
+          "column": 85,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/core/src/runtime/CommandToken.ts",
+      "category": "core",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "packages/core/src/runtime/DocumentEvents.ts",
+      "category": "core",
+      "total": 8,
+      "max": 6,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 8,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "snapshot",
+          "line": 10,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "publish",
+          "line": 13,
+          "column": 5,
+          "complexity": 6
+        }
+      ]
+    },
+    {
+      "path": "packages/core/src/runtime/EditCommand.ts",
+      "category": "core",
+      "total": 1,
+      "max": 1,
+      "functions": [
+        {
+          "name": "execute",
+          "line": 5,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/core/src/runtime/EditorSession.ts",
+      "category": "core",
+      "total": 41,
+      "max": 7,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 23,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "drainDiagnostics",
+          "line": 25,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "snapshot",
+          "line": 30,
+          "column": 5,
+          "complexity": 3
+        },
+        {
+          "name": "notify",
+          "line": 33,
+          "column": 5,
+          "complexity": 4
+        },
+        {
+          "name": "runCommand",
+          "line": 44,
+          "column": 5,
+          "complexity": 7
+        },
+        {
+          "name": "read",
+          "line": 74,
+          "column": 5,
+          "complexity": 5
+        },
+        {
+          "name": "save",
+          "line": 95,
+          "column": 5,
+          "complexity": 5
+        },
+        {
+          "name": "canvas",
+          "line": 113,
+          "column": 5,
+          "complexity": 5
+        },
+        {
+          "name": "initialize",
+          "line": 130,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "document",
+          "line": 139,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "executeEdit",
+          "line": 145,
+          "column": 5,
+          "complexity": 3
+        },
+        {
+          "name": "<anonymous>",
+          "line": 149,
+          "column": 47,
+          "complexity": 1
+        },
+        {
+          "name": "undo",
+          "line": 160,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "redo",
+          "line": 164,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "publish",
+          "line": 168,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/core/src/runtime/ExtensionRegistry.ts",
+      "category": "core",
+      "total": 39,
+      "max": 9,
+      "functions": [
+        {
+          "name": "stage",
+          "line": 14,
+          "column": 5,
+          "complexity": 4
+        },
+        {
+          "name": "<anonymous>",
+          "line": 20,
+          "column": 23,
+          "complexity": 3
+        },
+        {
+          "name": "<anonymous>",
+          "line": 35,
+          "column": 21,
+          "complexity": 9
+        },
+        {
+          "name": "<anonymous>",
+          "line": 54,
+          "column": 20,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 54,
+          "column": 52,
+          "complexity": 2
+        },
+        {
+          "name": "<anonymous>",
+          "line": 60,
+          "column": 22,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 60,
+          "column": 48,
+          "complexity": 5
+        },
+        {
+          "name": "<anonymous>",
+          "line": 66,
+          "column": 24,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 66,
+          "column": 59,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 67,
+          "column": 24,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 67,
+          "column": 56,
+          "complexity": 3
+        },
+        {
+          "name": "shape",
+          "line": 92,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "command",
+          "line": 95,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "shapes",
+          "line": 98,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "commands",
+          "line": 101,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "attributes",
+          "line": 104,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "decorators",
+          "line": 107,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 108,
+          "column": 54,
+          "complexity": 1
+        },
+        {
+          "name": "disableDecorator",
+          "line": 110,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/core/src/runtime/History.ts",
+      "category": "core",
+      "total": 9,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 7,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "barrier",
+          "line": 12,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "record",
+          "line": 15,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "undo",
+          "line": 18,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "redo",
+          "line": 26,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "checkBarrier",
+          "line": 34,
+          "column": 5,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "path": "packages/core/src/runtime/HistoryEntry.ts",
+      "category": "core",
+      "total": 4,
+      "max": 1,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 7,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "restoreBefore",
+          "line": 12,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "restoreAfter",
+          "line": 15,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "summary",
+          "line": 18,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/core/src/runtime/HistoryTransition.ts",
+      "category": "core",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "packages/core/src/runtime/ShapeRegistry.ts",
+      "category": "core",
+      "total": 26,
+      "max": 13,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 8,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "create",
+          "line": 10,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "read",
+          "line": 17,
+          "column": 5,
+          "complexity": 13
+        },
+        {
+          "name": "checked",
+          "line": 34,
+          "column": 5,
+          "complexity": 10
+        }
+      ]
+    },
+    {
+      "path": "packages/core/src/runtime/SyncContract.ts",
+      "category": "core",
+      "total": 4,
+      "max": 3,
+      "functions": [
+        {
+          "name": "isPromise",
+          "line": 3,
+          "column": 5,
+          "complexity": 3
+        },
+        {
+          "name": "<anonymous>",
+          "line": 7,
+          "column": 47,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/host/src/CodeAssembly.ts",
+      "category": "assembly",
+      "total": 5,
+      "max": 4,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 5,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "load",
+          "line": 7,
+          "column": 5,
+          "complexity": 4
+        }
+      ]
+    },
+    {
+      "path": "packages/host/src/CodePlugin.ts",
+      "category": "assembly",
+      "total": 4,
+      "max": 1,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 4,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "manifestFile",
+          "line": 6,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "implementation",
+          "line": 9,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "options",
+          "line": 12,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/host/src/ConfigAssembly.ts",
+      "category": "assembly",
+      "total": 6,
+      "max": 5,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 7,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "load",
+          "line": 10,
+          "column": 5,
+          "complexity": 5
+        }
+      ]
+    },
+    {
+      "path": "packages/host/src/ContributionSet.ts",
+      "category": "assembly",
+      "total": 20,
+      "max": 12,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 4,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "categories",
+          "line": 8,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "declared",
+          "line": 11,
+          "column": 5,
+          "complexity": 12
+        },
+        {
+          "name": "add",
+          "line": 32,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "label",
+          "line": 39,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 40,
+          "column": 83,
+          "complexity": 1
+        },
+        {
+          "name": "equals",
+          "line": 42,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/host/src/FrozenOptions.ts",
+      "category": "assembly",
+      "total": 19,
+      "max": 15,
+      "functions": [
+        {
+          "name": "copy",
+          "line": 3,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "visit",
+          "line": 6,
+          "column": 5,
+          "complexity": 15
+        },
+        {
+          "name": "<anonymous>",
+          "line": 19,
+          "column": 91,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 22,
+          "column": 48,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 27,
+          "column": 79,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/host/src/Main.ts",
+      "category": "assembly",
+      "total": 10,
+      "max": 7,
+      "functions": [
+        {
+          "name": "run",
+          "line": 12,
+          "column": 5,
+          "complexity": 7
+        },
+        {
+          "name": "<anonymous>",
+          "line": 35,
+          "column": 26,
+          "complexity": 2
+        },
+        {
+          "name": "<anonymous>",
+          "line": 42,
+          "column": 27,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/host/src/NodeDocumentStore.ts",
+      "category": "assembly",
+      "total": 5,
+      "max": 3,
+      "functions": [
+        {
+          "name": "read",
+          "line": 6,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "write",
+          "line": 14,
+          "column": 5,
+          "complexity": 3
+        }
+      ]
+    },
+    {
+      "path": "packages/host/src/PluginConfig.ts",
+      "category": "assembly",
+      "total": 24,
+      "max": 12,
+      "functions": [
+        {
+          "name": "read",
+          "line": 10,
+          "column": 5,
+          "complexity": 10
+        },
+        {
+          "name": "<anonymous>",
+          "line": 27,
+          "column": 40,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 30,
+          "column": 51,
+          "complexity": 12
+        },
+        {
+          "name": "<anonymous>",
+          "line": 35,
+          "column": 45,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/host/src/PluginLoader.ts",
+      "category": "assembly",
+      "total": 6,
+      "max": 5,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 8,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "load",
+          "line": 10,
+          "column": 5,
+          "complexity": 5
+        }
+      ]
+    },
+    {
+      "path": "packages/host/src/PluginManager.ts",
+      "category": "assembly",
+      "total": 33,
+      "max": 8,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 9,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "reason",
+          "line": 11,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "failure",
+          "line": 14,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "activate",
+          "line": 17,
+          "column": 5,
+          "complexity": 6
+        },
+        {
+          "name": "<anonymous>",
+          "line": 25,
+          "column": 33,
+          "complexity": 8
+        },
+        {
+          "name": "<anonymous>",
+          "line": 27,
+          "column": 32,
+          "complexity": 3
+        },
+        {
+          "name": "<anonymous>",
+          "line": 41,
+          "column": 28,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 42,
+          "column": 30,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 43,
+          "column": 32,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 44,
+          "column": 32,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 52,
+          "column": 60,
+          "complexity": 1
+        },
+        {
+          "name": "instance",
+          "line": 87,
+          "column": 5,
+          "complexity": 6
+        },
+        {
+          "name": "<anonymous>",
+          "line": 92,
+          "column": 50,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/host/src/PluginManifest.ts",
+      "category": "assembly",
+      "total": 11,
+      "max": 7,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 5,
+          "column": 5,
+          "complexity": 7
+        },
+        {
+          "name": "name",
+          "line": 16,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "declared",
+          "line": 19,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "declaredLabel",
+          "line": 22,
+          "column": 5,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "path": "packages/host/src/PluginNotFoundError.ts",
+      "category": "assembly",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "packages/host/src/PluginResolver.ts",
+      "category": "assembly",
+      "total": 19,
+      "max": 19,
+      "functions": [
+        {
+          "name": "resolve",
+          "line": 10,
+          "column": 5,
+          "complexity": 19
+        }
+      ]
+    },
+    {
+      "path": "packages/host/src/Repl.ts",
+      "category": "assembly",
+      "total": 3,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 8,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "evaluate",
+          "line": 10,
+          "column": 5,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "path": "packages/host/src/ResolvedPlugin.ts",
+      "category": "assembly",
+      "total": 3,
+      "max": 1,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 2,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "entryUrl",
+          "line": 4,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "manifestFile",
+          "line": 7,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/host/src/Runtime.ts",
+      "category": "assembly",
+      "total": 11,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 13,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 15,
+          "column": 26,
+          "complexity": 2
+        },
+        {
+          "name": "<anonymous>",
+          "line": 22,
+          "column": 27,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 27,
+          "column": 30,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 29,
+          "column": 70,
+          "complexity": 1
+        },
+        {
+          "name": "registry",
+          "line": 33,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "shapes",
+          "line": 36,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "codec",
+          "line": 39,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "dispatcher",
+          "line": 42,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "session",
+          "line": 45,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "packages/host/src/index.ts",
+      "category": "assembly",
+      "total": 4,
+      "max": 1,
+      "functions": [
+        {
+          "name": "createShapes",
+          "line": 7,
+          "column": 1,
+          "complexity": 1
+        },
+        {
+          "name": "createCodec",
+          "line": 10,
+          "column": 1,
+          "complexity": 1
+        },
+        {
+          "name": "createSession",
+          "line": 13,
+          "column": 1,
+          "complexity": 1
+        },
+        {
+          "name": "createDispatcher",
+          "line": 16,
+          "column": 1,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "plugins/box/src/BoxAttributes.ts",
+      "category": "plugins",
+      "total": 7,
+      "max": 3,
+      "functions": [
+        {
+          "name": "name",
+          "line": 5,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "handles",
+          "line": 9,
+          "column": 5,
+          "complexity": 3
+        },
+        {
+          "name": "apply",
+          "line": 13,
+          "column": 5,
+          "complexity": 3
+        }
+      ]
+    },
+    {
+      "path": "plugins/box/src/BoxPlugin.ts",
+      "category": "plugins",
+      "total": 1,
+      "max": 1,
+      "functions": [
+        {
+          "name": "activate",
+          "line": 7,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "plugins/box/src/BoxProvider.ts",
+      "category": "plugins",
+      "total": 10,
+      "max": 6,
+      "functions": [
+        {
+          "name": "name",
+          "line": 6,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "syntax",
+          "line": 10,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "create",
+          "line": 14,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "read",
+          "line": 29,
+          "column": 5,
+          "complexity": 6
+        }
+      ]
+    },
+    {
+      "path": "plugins/box/src/BoxShape.ts",
+      "category": "plugins",
+      "total": 17,
+      "max": 5,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 5,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "rectangleId",
+          "line": 9,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "labelId",
+          "line": 13,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "fromParts",
+          "line": 17,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 19,
+          "column": 26,
+          "complexity": 1
+        },
+        {
+          "name": "tag",
+          "line": 24,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "kind",
+          "line": 28,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "canUngroup",
+          "line": 32,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "clone",
+          "line": 36,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "validateStructure",
+          "line": 42,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "requirePart",
+          "line": 47,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "<anonymous>",
+          "line": 49,
+          "column": 25,
+          "complexity": 5
+        }
+      ]
+    },
+    {
+      "path": "plugins/box/src/BoxTypeLabel.ts",
+      "category": "plugins",
+      "total": 3,
+      "max": 2,
+      "functions": [
+        {
+          "name": "name",
+          "line": 4,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "decorate",
+          "line": 8,
+          "column": 5,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "path": "plugins/box/src/index.ts",
+      "category": "plugins",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "plugins/dir/src/DirCommand.ts",
+      "category": "plugins",
+      "total": 7,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 5,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "name",
+          "line": 6,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "syntax",
+          "line": 7,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "effect",
+          "line": 8,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "requiresDocument",
+          "line": 9,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "prepare",
+          "line": 10,
+          "column": 5,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "path": "plugins/dir/src/DirPlugin.ts",
+      "category": "plugins",
+      "total": 2,
+      "max": 1,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 6,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "activate",
+          "line": 7,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "plugins/dir/src/DirectoryEntry.ts",
+      "category": "plugins",
+      "total": 3,
+      "max": 1,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 3,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "name",
+          "line": 4,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "kind",
+          "line": 5,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "plugins/dir/src/DirectoryListing.ts",
+      "category": "plugins",
+      "total": 9,
+      "max": 4,
+      "functions": [
+        {
+          "name": "format",
+          "line": 3,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "<anonymous>",
+          "line": 6,
+          "column": 39,
+          "complexity": 2
+        },
+        {
+          "name": "<anonymous>",
+          "line": 6,
+          "column": 104,
+          "complexity": 4
+        },
+        {
+          "name": "<anonymous>",
+          "line": 8,
+          "column": 43,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "plugins/dir/src/DirectoryReader.ts",
+      "category": "plugins",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "plugins/dir/src/NodeDirectoryReader.ts",
+      "category": "plugins",
+      "total": 5,
+      "max": 4,
+      "functions": [
+        {
+          "name": "read",
+          "line": 5,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 6,
+          "column": 75,
+          "complexity": 4
+        }
+      ]
+    },
+    {
+      "path": "plugins/dir/src/PreparedDirCommand.ts",
+      "category": "plugins",
+      "total": 3,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 5,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "execute",
+          "line": 6,
+          "column": 5,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "path": "plugins/dir/src/index.ts",
+      "category": "plugins",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "plugins/stats/src/PreparedStatsCommand.ts",
+      "category": "plugins",
+      "total": 2,
+      "max": 1,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 4,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "execute",
+          "line": 5,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "plugins/stats/src/ShapeStatistics.ts",
+      "category": "plugins",
+      "total": 9,
+      "max": 4,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 7,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "leafCount",
+          "line": 8,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "containerCount",
+          "line": 9,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "entries",
+          "line": 10,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 11,
+          "column": 54,
+          "complexity": 1
+        },
+        {
+          "name": "visit",
+          "line": 13,
+          "column": 5,
+          "complexity": 4
+        }
+      ]
+    },
+    {
+      "path": "plugins/stats/src/StatsCommand.ts",
+      "category": "plugins",
+      "total": 7,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 5,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "name",
+          "line": 6,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "syntax",
+          "line": 7,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "effect",
+          "line": 8,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "requiresDocument",
+          "line": 9,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "prepare",
+          "line": 10,
+          "column": 5,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "path": "plugins/stats/src/StatsFormatter.ts",
+      "category": "plugins",
+      "total": 2,
+      "max": 1,
+      "functions": [
+        {
+          "name": "format",
+          "line": 3,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 4,
+          "column": 41,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "plugins/stats/src/StatsPlugin.ts",
+      "category": "plugins",
+      "total": 2,
+      "max": 1,
+      "functions": [
+        {
+          "name": "activate",
+          "line": 5,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 7,
+          "column": 42,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "plugins/stats/src/index.ts",
+      "category": "plugins",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "plugins/tree-star/src/DocumentSavepoint.ts",
+      "category": "plugins",
+      "total": 16,
+      "max": 3,
+      "functions": [
+        {
+          "name": "nodeContent",
+          "line": 4,
+          "column": 1,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 5,
+          "column": 64,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 7,
+          "column": 27,
+          "complexity": 1
+        },
+        {
+          "name": "canvasContent",
+          "line": 10,
+          "column": 1,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 11,
+          "column": 80,
+          "complexity": 1
+        },
+        {
+          "name": "constructor",
+          "line": 19,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 21,
+          "column": 23,
+          "complexity": 1
+        },
+        {
+          "name": "isDirty",
+          "line": 28,
+          "column": 5,
+          "complexity": 2
+        },
+        {
+          "name": "compare",
+          "line": 37,
+          "column": 5,
+          "complexity": 3
+        },
+        {
+          "name": "<anonymous>",
+          "line": 39,
+          "column": 23,
+          "complexity": 3
+        },
+        {
+          "name": "<anonymous>",
+          "line": 41,
+          "column": 86,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "plugins/tree-star/src/ModifiedStar.ts",
+      "category": "plugins",
+      "total": 9,
+      "max": 4,
+      "functions": [
+        {
+          "name": "name",
+          "line": 7,
+          "column": 5,
+          "complexity": 1
+        },
+        {
+          "name": "onDocumentEvent",
+          "line": 11,
+          "column": 5,
+          "complexity": 4
+        },
+        {
+          "name": "decorate",
+          "line": 17,
+          "column": 5,
+          "complexity": 4
+        }
+      ]
+    },
+    {
+      "path": "plugins/tree-star/src/ModifiedStarPlugin.ts",
+      "category": "plugins",
+      "total": 1,
+      "max": 1,
+      "functions": [
+        {
+          "name": "activate",
+          "line": 5,
+          "column": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "plugins/tree-star/src/index.ts",
+      "category": "plugins",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "src/bootstrap/Main.ts",
+      "category": "assembly",
+      "total": 0,
+      "max": 0,
+      "functions": []
+    },
+    {
+      "path": "vscode-extension/src/DocumentSymbolAdapter.ts",
+      "category": "vscode",
+      "total": 2,
+      "max": 1,
+      "functions": [
+        {
+          "name": "convert",
+          "line": 5,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 6,
+          "column": 22,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "vscode-extension/src/Extension.ts",
+      "category": "vscode",
+      "total": 5,
+      "max": 1,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 8,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 14,
+          "column": 88,
+          "complexity": 1
+        },
+        {
+          "name": "dispose",
+          "line": 19,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 20,
+          "column": 53,
+          "complexity": 1
+        },
+        {
+          "name": "activate",
+          "line": 24,
+          "column": 1,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "vscode-extension/src/SvgDocumentSymbolProvider.ts",
+      "category": "vscode",
+      "total": 9,
+      "max": 8,
+      "functions": [
+        {
+          "name": "provideDocumentSymbols",
+          "line": 8,
+          "column": 3,
+          "complexity": 8
+        },
+        {
+          "name": "<anonymous>",
+          "line": 12,
+          "column": 60,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "vscode-extension/src/SvgFileDecorationProvider.ts",
+      "category": "vscode",
+      "total": 15,
+      "max": 9,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 11,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 14,
+          "column": 21,
+          "complexity": 2
+        },
+        {
+          "name": "provideFileDecoration",
+          "line": 22,
+          "column": 3,
+          "complexity": 9
+        },
+        {
+          "name": "dispose",
+          "line": 38,
+          "column": 3,
+          "complexity": 2
+        },
+        {
+          "name": "<anonymous>",
+          "line": 41,
+          "column": 43,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "path": "vscode-extension/src/SvgOutlineNode.ts",
+      "category": "vscode",
+      "total": 12,
+      "max": 2,
+      "functions": [
+        {
+          "name": "constructor",
+          "line": 10,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "tag",
+          "line": 15,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "name",
+          "line": 16,
+          "column": 3,
+          "complexity": 2
+        },
+        {
+          "name": "start",
+          "line": 17,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "end",
+          "line": 18,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "selectionStart",
+          "line": 19,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "selectionEnd",
+          "line": 20,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "children",
+          "line": 21,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "append",
+          "line": 22,
+          "column": 3,
+          "complexity": 1
+        },
+        {
+          "name": "close",
+          "line": 23,
+          "column": 3,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "path": "vscode-extension/src/SvgOutlineParser.ts",
+      "category": "vscode",
+      "total": 13,
+      "max": 5,
+      "functions": [
+        {
+          "name": "parse",
+          "line": 6,
+          "column": 3,
+          "complexity": 5
+        },
+        {
+          "name": "<anonymous>",
+          "line": 6,
+          "column": 52,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 11,
+          "column": 24,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 12,
+          "column": 26,
+          "complexity": 1
+        },
+        {
+          "name": "<anonymous>",
+          "line": 13,
+          "column": 31,
+          "complexity": 2
+        },
+        {
+          "name": "<anonymous>",
+          "line": 19,
+          "column": 26,
+          "complexity": 2
+        },
+        {
+          "name": "<anonymous>",
+          "line": 25,
+          "column": 27,
+          "complexity": 1
+        }
+      ]
+    }
+  ]
+}

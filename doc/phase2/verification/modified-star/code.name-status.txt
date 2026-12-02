@@ -1,0 +1,17 @@
+M	doc/phase2/adr/003-dirty-tags.md
+M	doc/phase2/architecture.md
+A	doc/transcript/modified-star.txt
+A	examples/plugins/modified-star-code.mjs
+M	package-lock.json
+M	package.json
+A	plugins/tree-star/package.json
+A	plugins/tree-star/src/DocumentSavepoint.ts
+A	plugins/tree-star/src/ModifiedStar.ts
+A	plugins/tree-star/src/ModifiedStarPlugin.ts
+A	plugins/tree-star/src/index.ts
+A	plugins/tree-star/tests/modified-star.test.mjs
+A	plugins/tree-star/tsconfig.json
+M	scripts/phase2/file-responsibilities.json
+M	scripts/phase2/metrics.mjs
+M	scripts/phase2/metrics.test.mjs
+A	tests/integration/modified-star.test.ts

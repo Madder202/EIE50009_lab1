@@ -534,3 +534,15 @@ A/B实际进程在同一固定内容目录运行，配置/SVG/日志均在其外
 **合并过程。** 两个接入提交对根构建和测试脚本的修改相同，A 还对其专用入口增加类型检查。Git 在 `package.json` 报告文本冲突，核对三个版本后保留主线的检查命令。A、B 和合并提交的 `plugins/box` 树对象均为 `ce41c7fa1ffe5a344a66ed5a45c2c39f8d37346d`。合并后的根配置只登记一次 box。[合并相对第一父提交的差异](phase2/verification/box-config/merge-name-status.txt)
 
 **干净回归。** B 的提交通过 94/94 项测试，合并提交通过 102/102 项。多出的 8 项来自 A 的宿主测试及版本 B 回放。两份源码快照均通过 `npm run check`。在合并快照的根目录直接启动 CLI，省略 `--config`，实际得到目录列表、`g#p (box)` 和总数为两片叶子、一个容器的统计结果。[B 回归](phase2/verification/box-config/regression/config/manifest.json) · [主线回归](phase2/verification/box-config/regression/merged/manifest.json) · [默认启动输出](phase2/verification/box-config/regression/merged/default.stdout.log)
+
+## modified-star 保存点与树标签
+
+`@svgframe/plugin-tree-star` 只注册一个树装饰器。编辑标题后，文字、所属 box 和画布根行带星，矩形与未变化的兄弟节点仍然干净。保存或读回成功后以当前内容为基线。undo 回到该内容时消星，redo 后按恢复出的内容重新判断。新节点创建后立即带星，删除或移动子节点通过父级的有序子 ID 传播到祖先。独立用例还覆盖修改候选后抛错、读不到文件、XML 无效、写文件失败、空画布、同名 ID 的不同会话，以及内容相同但属性键顺序不同。[算法与决策](phase2/adr/003-dirty-tags.md) · [独立测试](../plugins/tree-star/tests/modified-star.test.mjs)
+
+默认先激活 box，再激活 star，修改后的 box 树行显示 `g#n (box) *`。反向注册则显示 `g#n * (box)`。配置的 `enabled` 作用于整个包。程序化宿主可调用既有的 `registry.disableDecorator(name)` 单独关闭 `modified-star` 或 `box-type-label`，同时保留 box 类型和属性处理器。两种装配均验证启停组合及正反顺序。全关后，宿主测试直接比较一棵树与 `final` 原始记录中的对应字节。[宿主测试](../tests/integration/modified-star.test.ts) · [扩展点清单](phase2/architecture.md#modified-star-与-box-类型标签)
+
+**接入差异。** 方式 A 的 `9a9f5d0` 与方式 B 的 `86c543c` 均直接以 `75ebdc7` 为父提交。A 新增顶层代码入口，B 向根配置追加一个包。两者使用同一份插件目录，对照前先检查保护路径和 Git 对象。内核、树渲染器、事件发布器、加载器和既有插件的差异均为 0 字节。合并 `d4865ec` 时，保留 A 对新代码入口的类型检查；相对 A 只改变了根配置。[边界与完整哈希](phase2/verification/modified-star/boundary.json) · [A 文件差异](phase2/verification/modified-star/code.name-status.txt) · [B 文件差异](phase2/verification/modified-star/config.name-status.txt)
+
+**真实回放。** 分别干净构建两个提交，从同一空目录运行同一份输入。九次 `tree` 跨越创建、保存、编辑、撤销、重做、三次预期失败、删除和读回。A/B 的 stdout 均为 2,559 字节，stderr 为空，保存的 SVG 均为 356 字节，原始内容分别逐字节一致。显式禁用全部可选插件后，三份冻结的 Phase 1 会话再次通过 stdout、stderr、SVG 的字节比较。[回放清单与哈希](phase2/verification/modified-star/replays/manifest.json) · [完整输出](phase2/verification/modified-star/replays/config.stdout.log)
+
+**质量与指标。** 从整合提交的干净归档执行 npm ci 后，先单独运行 tree-star 的 5 项测试，此时 host、builtins 及其他业务插件均无构建产物。全量 `npm test` 的 114 项全部通过，无跳过，`npm run check` 通过。相对 `75ebdc7`，内核与 VSCode 的生产 LOC 和圈复杂度增量均为零；插件新增 4 个生产文件、81 个物理行，圈复杂度总和增加 26。装配新增 1 个入口、13 个物理行。累计和阶段报告分别重复生成，两组共 10 份文件的原始字节相同。[重复生成的 SHA-256](phase2/verification/modified-star/metrics-repeat.json) · [干净验证](phase2/verification/modified-star/clean/manifest.json) · [本阶段增量](../docs/metrics/modified-star-increment/README.md) · [相对 final 的累计指标](../docs/metrics/modified-star/README.md)

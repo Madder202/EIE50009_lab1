@@ -1,7 +1,7 @@
 # EIE50009 Lab1
 项目地址：https://github.com/Madder202/EIE50009_lab1
 
-TypeScript 面向对象 CLI SVG 编辑器。内置六种图形和 19 条命令。仓库根配置另外启用 stats、dir 和 box，可统计叶子与容器、列出工作目录、创建带标题的矩形框。
+TypeScript 面向对象 CLI SVG 编辑器。内置六种图形和 19 条命令。仓库根配置另外启用 stats、dir、box 和 modified-star，可统计图形、列出目录、创建带标题的矩形框，并在树上标出相对保存点有变化的节点。
 
 ## 启动
 
@@ -113,7 +113,7 @@ read 对缺失或空 ID 自动分配标签名加序号，先预留所有显式 I
 
 ## CLI 插件装配（阶段3）
 
-`npm run cli`默认读cwd下可选的plugins.config.json，根配置按 stats、dir、box 的顺序加载；也可`npm run cli -- --config <文件>`。无配置仍是六图形/19命令。代码和配置装配共用清单核验及回滚；详细格式、代码入口和测试插件体验见 [装配说明](doc/phase2/assembly.md)。
+`npm run cli`默认读cwd下可选的plugins.config.json，根配置按 stats、dir、box、modified-star 的顺序加载；也可`npm run cli -- --config <文件>`。无配置仍是六图形/19命令。代码和配置装配共用清单核验及回滚；详细格式、代码入口和测试插件体验见 [装配说明](doc/phase2/assembly.md)。
 
 验证仍为`npm test`和`npm run check`，包含独立测试插件。代码装配演示可运行`node tests/plugins/code-entry.mjs`（先构建）；该演示只加载fixture，不含正式业务插件。再次保存A/B真实输出：`node scripts/phase2/capture-assembly-evidence.mjs .phase2-work/my-assembly-evidence`。
 
@@ -127,7 +127,7 @@ read 对缺失或空 ID 自动分配标签名加序号，先预留所有显式 I
 
 ## 运行 box 的两种装配
 
-在仓库根运行 `npm ci` 安装依赖。方式 B 直接运行 `npm run cli`，它会编译并读取根目录的 `plugins.config.json`。方式 A 使用下面的独立代码入口。两个入口都按 stats、dir、box 的顺序加载。
+在仓库根运行 `npm ci` 安装依赖。方式 B 直接运行 `npm run cli`，它会编译并读取根目录的 `plugins.config.json`。方式 A 使用下面的独立代码入口。该代码入口复现仅加载 stats、dir、box 的接入会话。根配置还启用 modified-star。
 
 ```sh
 npm run build
@@ -147,3 +147,21 @@ save my-box.svg
 ```
 
 浏览器可以直接打开保存的 SVG。也可查看 [两节点流程图 SVG](doc/phase2/verification/box-code/flowchart-box.svg)、[版本 B 命令](doc/transcript/section6_1b.txt) 和 [实际终端输出](doc/phase2/verification/box-code/stdout.log)。
+
+## 体验保存点与树标签
+
+在仓库根运行 `npm run cli`，或构建后运行代码装配入口 `node examples/plugins/modified-star-code.mjs`。在一个新目录中保存示例，或为 `save` 指定自己的文件名。
+
+```text
+init
+create box n 10 10 120 48 "初稿"
+save star-demo.svg
+set n label "定稿"
+tree
+undo
+tree
+redo
+tree
+```
+
+修改标题后，`text#n-label`、`g#n (box)` 和画布根行带星。一次 undo 回到保存内容，这三行都消星；redo 后星号恢复。若要保留 box 类型标签并关闭星号，在根配置的 `@svgframe/plugin-tree-star` 条目设置 `"enabled": false` 后重启。完整输入含三个故意失败的命令，用来观察失败前后的树。[会话输入](doc/transcript/modified-star.txt) · [实际输出](doc/phase2/verification/modified-star/replays/config.stdout.log)

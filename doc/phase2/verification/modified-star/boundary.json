@@ -1,0 +1,87 @@
+{
+  "commonBase": "75ebdc7e69e4255683023b09546b622a9ea13b0c",
+  "implementationTree": "a4ab4fbb790e625342d00daa2f30756d4a04edff",
+  "baseHadNoStarPackageOrEntry": true,
+  "configurationCommitHasNoNewCodeEntry": true,
+  "existingPathsWithIdenticalOidsAtAllFourCommits": {
+    "packages/core": "be0bfeb0454a40f66479b4d804cbb378c5523946",
+    "packages/core/src/render/TreeRenderer.ts": "abf89b19264f5e043abe472971a0fef82b94bd5f",
+    "packages/core/src/runtime/DocumentEvents.ts": "1e615eed73c519495fa45c080508b20f5baf4b91",
+    "packages/core/src/runtime/ExtensionRegistry.ts": "b0142bbbc1132518b72ddc513362b269e61aa179",
+    "packages/host": "1f60a0ec6a02840b005a7146e7244b059839f91e",
+    "packages/builtins": "5a0e3e48b9e42fd86427fc3b3e9bad48c855f4a7",
+    "src": "ea69dbc4a23e97da9c45c44b5edf910ad96b3c5a",
+    "tests/plugins": "d566b01d628dd085c34be6b9ee39af93258bba73",
+    "vscode-extension": "f7c844fbe27c443dbfcd7febbec0c603cc91b928",
+    "examples/plugins/box-code.mjs": "f319d21ed269080cf23b5bd7e0e728b681fe6fc5",
+    "examples/plugins/dir-code.mjs": "5148333c12c7e60e462f0e1a11bc08aaab313a86",
+    "examples/plugins/stats-code.mjs": "4d57633a2d5cded7d17d24ccb0907e8d25c0cc6f",
+    "plugins/box": "ce41c7fa1ffe5a344a66ed5a45c2c39f8d37346d",
+    "plugins/dir": "c909f068cbaae541fe1c933a5c6dead83708ea92",
+    "plugins/stats": "5cf80c1f200518442abe42c0a3588fd00869a277"
+  },
+  "comparisons": {
+    "code": {
+      "commit": "9a9f5d0d34ef73fe5e387cdb1bfef6f308147bca",
+      "protectedDiffArgv": [
+        "git",
+        "diff",
+        "--exit-code",
+        "75ebdc7e69e4255683023b09546b622a9ea13b0c",
+        "9a9f5d0d34ef73fe5e387cdb1bfef6f308147bca",
+        "--",
+        "src",
+        "packages",
+        "plugins",
+        ":(exclude)plugins/tree-star/**",
+        "tests/plugins",
+        "examples/plugins",
+        ":(exclude)examples/plugins/modified-star-code.mjs",
+        "vscode-extension"
+      ],
+      "protectedDiffBytes": 0
+    },
+    "config": {
+      "commit": "86c543c3b68f563a252c50d9d716a0be74cfbf58",
+      "protectedDiffArgv": [
+        "git",
+        "diff",
+        "--exit-code",
+        "75ebdc7e69e4255683023b09546b622a9ea13b0c",
+        "86c543c3b68f563a252c50d9d716a0be74cfbf58",
+        "--",
+        "src",
+        "packages",
+        "plugins",
+        ":(exclude)plugins/tree-star/**",
+        "tests/plugins",
+        "examples/plugins",
+        ":(exclude)examples/plugins/modified-star-code.mjs",
+        "vscode-extension"
+      ],
+      "protectedDiffBytes": 0
+    },
+    "merged": {
+      "commit": "d4865ec9499eab70ebbf0e1e4dc3b76738e96bc6",
+      "protectedDiffArgv": [
+        "git",
+        "diff",
+        "--exit-code",
+        "75ebdc7e69e4255683023b09546b622a9ea13b0c",
+        "d4865ec9499eab70ebbf0e1e4dc3b76738e96bc6",
+        "--",
+        "src",
+        "packages",
+        "plugins",
+        ":(exclude)plugins/tree-star/**",
+        "tests/plugins",
+        "examples/plugins",
+        ":(exclude)examples/plugins/modified-star-code.mjs",
+        "vscode-extension"
+      ],
+      "protectedDiffBytes": 0
+    }
+  },
+  "mergeFirstParentDelta": "M\tplugins.config.json",
+  "finalTagOid": "58194e665fcb186a19f8a2ca1e9875fb6db48f34"
+}

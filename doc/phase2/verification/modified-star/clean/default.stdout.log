@@ -1,0 +1,7 @@
+svg-editor 0.1 — type 'help' for commands
+svg> canvas 800x600 created
+svg> g#b created
+svg> g#b (box) *
+├── rect#b-rect  x=0 y=0 width=40 height=24 fill=#4a90d9 *
+└── text#b-label  x=5 y=14 "hi" *
+svg> 

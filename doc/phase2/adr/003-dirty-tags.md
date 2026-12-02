@@ -10,7 +10,7 @@ modified-star 实例私有保存基线。视图包含 own 属性/文本、类型
 
 采用成功文档生命周期事件更新基线，失败命令/read/save 不通知；onDocumentEvent 事件为只读，禁止修改活动文档。事件回调/渲染插件失败的隔离边界见 ADR-006。
 
-需验证：init→create→save→edit→undo 到保存点→redo；新建/删除/改序、祖先星、canvas、读写失败、多个实例隔离、标签顺序以及无标签 tree 原始字节。
+独立状态机和宿主验收覆盖 init→create→save→edit→undo 到保存点→redo，以及新建、删除、改序、祖先传播、画布大小、读写失败、实例隔离、标签顺序和无标签 tree 字节。[验收记录](../../README.md#modified-star-保存点与树标签)
 
 ### 实现
 

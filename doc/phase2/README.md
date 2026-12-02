@@ -1,4 +1,4 @@
-> 当前根配置依次启用 stats、dir、box。box 的两个接入提交共享同一父提交，逐项验收见[代码与配置装配记录](../README.md#box-配置装配与主线整合)。
+> 当前根配置依次启用 stats、dir、box、modified-star。标签语义及验证见 [保存点与树标签](../README.md#modified-star-保存点与树标签)。box 的两个接入提交共享同一父提交，逐项验收见[代码与配置装配记录](../README.md#box-配置装配与主线整合)。
 
 # CLI 插件式重构：阶段 1—3
 

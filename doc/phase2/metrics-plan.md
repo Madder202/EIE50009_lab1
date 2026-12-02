@@ -4,7 +4,7 @@
 
 ## 文件范围、分类与职责
 
-历史侧 git ls-tree -r --name-only <ref> 列出所有 tracked 文件，源码只纳入 .ts/.mts/.cts；排除 .d.ts、tests、scripts、依赖和 dist/coverage/构建缓存。VSCode 的 src 单独报告，不混入 CLI。测试/文档/元数据仍在全文件清单记录类别和排除原因。
+历史侧 git ls-tree -r --name-only <ref> 列出所有 tracked 文件，源码纳入 .ts/.mts/.cts 及 examples/plugins 下以 -code.mjs 结尾的可执行装配入口；排除 .d.ts、tests、scripts、依赖和 dist/coverage/构建缓存。VSCode 的 src 单独报告，不混入 CLI。测试/文档/元数据仍在全文件清单记录类别和排除原因。
 
 Phase 1 分类：src/bootstrap 与 src/infrastructure/NodeDocumentStore 属 assembly（宿主）；src/application/commands 下具体命令（不含 Command、EditCommand）及六个具体图形 Rectangle/Circle/Ellipse/Line/TextShape/Group、factory 六个 Definition 属 plugins（内置实现）；剩余 src 为 core。虽然旧代码路径混合，按职责映射并在报告明确历史分类理由，ShapeFactory/Dispatcher 的硬编码装配债务额外列出，不能靠改分类隐藏。
 

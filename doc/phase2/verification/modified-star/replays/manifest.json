@@ -1,0 +1,250 @@
+{
+  "node": "v24.12.0",
+  "base": "75ebdc7e69e4255683023b09546b622a9ea13b0c",
+  "builds": {
+    "code": {
+      "commit": "9a9f5d0d34ef73fe5e387cdb1bfef6f308147bca",
+      "tree": "ba02cf2b772b187f2f1f6b8ef5ab978bed8cccd3",
+      "archiveRoot": "C:\\Users\\sakura\\Desktop\\高级软件开发\\EIE50009_lab1\\.phase2-work\\star-replay-l5i2v2ft\\code",
+      "workspaceLinks": {
+        "@svgframe/core": "packages/core",
+        "@svgframe/builtins": "packages/builtins",
+        "@svgframe/host": "packages/host",
+        "@svgframe/plugin-stats": "plugins/stats",
+        "@svgframe/plugin-dir": "plugins/dir",
+        "@svgframe/plugin-shape-box": "plugins/box",
+        "@svgframe/plugin-tree-star": "plugins/tree-star"
+      },
+      "steps": [
+        {
+          "argv": [
+            "npm",
+            "ci",
+            "--offline",
+            "--no-fund",
+            "--no-audit"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "npm",
+            "run",
+            "build"
+          ],
+          "exitCode": 0
+        }
+      ]
+    },
+    "config": {
+      "commit": "86c543c3b68f563a252c50d9d716a0be74cfbf58",
+      "tree": "8c6730be03c65896b78183206a22724081f4e191",
+      "archiveRoot": "C:\\Users\\sakura\\Desktop\\高级软件开发\\EIE50009_lab1\\.phase2-work\\star-replay-l5i2v2ft\\config",
+      "workspaceLinks": {
+        "@svgframe/core": "packages/core",
+        "@svgframe/builtins": "packages/builtins",
+        "@svgframe/host": "packages/host",
+        "@svgframe/plugin-stats": "plugins/stats",
+        "@svgframe/plugin-dir": "plugins/dir",
+        "@svgframe/plugin-shape-box": "plugins/box",
+        "@svgframe/plugin-tree-star": "plugins/tree-star"
+      },
+      "steps": [
+        {
+          "argv": [
+            "npm",
+            "ci",
+            "--offline",
+            "--no-fund",
+            "--no-audit"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "npm",
+            "run",
+            "build"
+          ],
+          "exitCode": 0
+        }
+      ]
+    }
+  },
+  "commands": {
+    "code": [
+      "node",
+      "C:\\Users\\sakura\\Desktop\\高级软件开发\\EIE50009_lab1\\.phase2-work\\star-replay-l5i2v2ft\\code\\examples\\plugins\\modified-star-code.mjs"
+    ],
+    "config": [
+      "node",
+      "C:\\Users\\sakura\\Desktop\\高级软件开发\\EIE50009_lab1\\.phase2-work\\star-replay-l5i2v2ft\\config\\dist\\src\\bootstrap\\Main.js",
+      "--config",
+      "C:\\Users\\sakura\\Desktop\\高级软件开发\\EIE50009_lab1\\.phase2-work\\star-replay-l5i2v2ft\\config\\plugins.config.json"
+    ]
+  },
+  "cwd": "C:\\Users\\sakura\\Desktop\\高级软件开发\\EIE50009_lab1\\.phase2-work\\star-replay-l5i2v2ft\\cwd",
+  "initialContents": [],
+  "pluginsConfig": {
+    "plugins": [
+      {
+        "module": "@svgframe/plugin-stats"
+      },
+      {
+        "module": "@svgframe/plugin-dir"
+      },
+      {
+        "module": "@svgframe/plugin-shape-box"
+      },
+      {
+        "module": "@svgframe/plugin-tree-star"
+      }
+    ]
+  },
+  "input": {
+    "bytes": 302,
+    "sha256": "dbe8a92fd636b1e34f043369914756d366d3aeec3979902a768ad5186457e7cf"
+  },
+  "rawBytesEqual": {
+    "stdout.log": {
+      "bytes": 2559,
+      "sha256": "dd0e7a130ffb73382e683a5da587dd9cb9e93c2f12e5bc995beb1a3c2f60ddf7"
+    },
+    "stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "saved.svg": {
+      "bytes": 356,
+      "sha256": "76126fd6d2dc360da84e663004ed582b958cfab70ea21f9495e4a2ee53c8b036"
+    }
+  },
+  "expectedErrors": [
+    "error: unknown attribute: label",
+    "error: cannot read file: missing.svg",
+    "error: cannot write file: missing/out.svg"
+  ],
+  "starredRowsPerTree": [
+    [
+      "svg",
+      "scene",
+      "n",
+      "n-rect",
+      "n-label",
+      "keep"
+    ],
+    [],
+    [
+      "svg",
+      "scene",
+      "n",
+      "n-label"
+    ],
+    [],
+    [
+      "svg",
+      "scene",
+      "n",
+      "n-label"
+    ],
+    [
+      "svg",
+      "scene",
+      "n",
+      "n-label"
+    ],
+    [
+      "svg",
+      "scene"
+    ],
+    [],
+    []
+  ],
+  "disabled": {
+    "argv": [
+      "node",
+      "C:\\Users\\sakura\\Desktop\\高级软件开发\\EIE50009_lab1\\.phase2-work\\star-replay-l5i2v2ft\\config\\dist\\src\\bootstrap\\Main.js",
+      "--config",
+      "C:\\Users\\sakura\\Desktop\\高级软件开发\\EIE50009_lab1\\.phase2-work\\star-replay-l5i2v2ft\\config\\disabled.config.json"
+    ],
+    "final": "565584a3e4bc025920c0ed82414e4cb1a9ab8638",
+    "config": "disabled.config.json",
+    "sessions": {
+      "section6": {
+        "cwd": "C:\\Users\\sakura\\Desktop\\高级软件开发\\EIE50009_lab1\\.phase2-work\\star-replay-l5i2v2ft\\final-section6",
+        "input": {
+          "bytes": 334,
+          "sha256": "8442e13d47aa08c2d4aad76f06765718ca38f1eef43b6a11ebf67dfc11260317"
+        },
+        "initialOtherSvg": {
+          "bytes": 464,
+          "sha256": "40e5573dc8b0be334d258c46969299300ecec5d7778ea9573f396d0957d81ec9"
+        },
+        "identicalToFinal": {
+          "stdout.log": {
+            "bytes": 1275,
+            "sha256": "a12b7de8044d25de92851a52dc4552e820de2c3c8a4a17dc9ae731d76272b9b5"
+          },
+          "stderr.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "demo.svg": {
+            "bytes": 410,
+            "sha256": "9c11dd34f4e2454415d1f28b49cd2b4daf3bb8381e211a345f5c9545130a565e"
+          }
+        }
+      },
+      "section6_1a": {
+        "cwd": "C:\\Users\\sakura\\Desktop\\高级软件开发\\EIE50009_lab1\\.phase2-work\\star-replay-l5i2v2ft\\final-section6_1a",
+        "input": {
+          "bytes": 453,
+          "sha256": "3bb885af661bbec328f3cd6b7908fd4986711bebeef94563ae2c670b8838c5ec"
+        },
+        "initialOtherSvg": {
+          "bytes": 464,
+          "sha256": "40e5573dc8b0be334d258c46969299300ecec5d7778ea9573f396d0957d81ec9"
+        },
+        "identicalToFinal": {
+          "stdout.log": {
+            "bytes": 971,
+            "sha256": "837e02a53a45a9a8d9933e9a0174bec656990ca48402336695bcb3668cc0bc5c"
+          },
+          "stderr.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "flowchart.svg": {
+            "bytes": 542,
+            "sha256": "35db59cc2687df30e1a43fa8cf87377a90f3000789a36c13759f9846d522e0a0"
+          }
+        }
+      },
+      "all-commands": {
+        "cwd": "C:\\Users\\sakura\\Desktop\\高级软件开发\\EIE50009_lab1\\.phase2-work\\star-replay-l5i2v2ft\\final-all-commands",
+        "input": {
+          "bytes": 721,
+          "sha256": "08a53618addd122d02538ae8d2bcfbb285c4ca708e30bf0800d89a89b645f83c"
+        },
+        "initialOtherSvg": {
+          "bytes": 464,
+          "sha256": "40e5573dc8b0be334d258c46969299300ecec5d7778ea9573f396d0957d81ec9"
+        },
+        "identicalToFinal": {
+          "stdout.log": {
+            "bytes": 2868,
+            "sha256": "0f3199994a089f173db83665a01264e8c4fad55a67627bd4b3de81ca039ce76e"
+          },
+          "stderr.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "saved.svg": {
+            "bytes": 465,
+            "sha256": "8741ad7a3a14f5abbcedfceaaa0cbc210de45cb3e7e0778cf743adaa076d9d60"
+          }
+        }
+      }
+    }
+  }
+}

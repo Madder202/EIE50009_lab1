@@ -1,0 +1,49 @@
+{
+  "target": "d4865ec9499eab70ebbf0e1e4dc3b76738e96bc6",
+  "reports": {
+    "modified-star": {
+      "README.md": {
+        "bytes": 1777,
+        "sha256": "4a405cb771ba2f85804b3961b6d6699afe67df3e2bcd6feb3dd66b67d4a79361"
+      },
+      "complexity.json": {
+        "bytes": 139632,
+        "sha256": "c2971f8d7856f4a95cc025b3ca3ab18d2e82be9d538bfba3bdd96f36fcf70c75"
+      },
+      "delta.json": {
+        "bytes": 1263,
+        "sha256": "a9a9e9d6ca531c44ceb0a09102f323bbd180fc838088c887f8d153d3aa13000d"
+      },
+      "loc.json": {
+        "bytes": 1881,
+        "sha256": "8fbe481cf5083e51dc950277c204c21ddfa9967f77b00c34b1a3622a88d5cc4f"
+      },
+      "tracked-files.json": {
+        "bytes": 140826,
+        "sha256": "7e9d9fd950382baa8a00b32d1a7e46f54bda866f8bce80173ec3761932322d3d"
+      }
+    },
+    "modified-star-increment": {
+      "README.md": {
+        "bytes": 1768,
+        "sha256": "df7d11e10bcee721aab7936b28f3574f869d6d803c2340c178bfbd17ee37012f"
+      },
+      "complexity.json": {
+        "bytes": 181538,
+        "sha256": "3dd3927091c5f018c449daa63abf58cfdce7f9b05019f62e466980776694c7c1"
+      },
+      "delta.json": {
+        "bytes": 1237,
+        "sha256": "d35a250e03e55effcac76958a624b7f4db066afef89141a758d4c9694a9ca1c6"
+      },
+      "loc.json": {
+        "bytes": 1898,
+        "sha256": "0c493d2fe517c4a9d8f00fdc4b856905c2756d88b43f73276675889447b4f188"
+      },
+      "tracked-files.json": {
+        "bytes": 218270,
+        "sha256": "a33205c7e58e4b6adb43be3d06d2392e3913d06273113759cc85f08ce413a0bf"
+      }
+    }
+  }
+}

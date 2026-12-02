@@ -1,0 +1,68 @@
+svg-editor 0.1 — type 'help' for commands
+svg> canvas 320x120 created
+svg> g#scene created
+svg> g#n created in g#scene
+svg> circle#keep created in g#scene
+svg> svg (320x120) *
+└── g#scene *
+    ├── g#n (box) *
+    │   ├── rect#n-rect  x=10 y=10 width=120 height=48 fill=#4a90d9 *
+    │   └── text#n-label  x=25 y=38 "初稿" *
+    └── circle#keep  cx=220 cy=38 r=10 *
+svg> saved to saved.svg (5 elements)
+svg> svg (320x120)
+└── g#scene
+    ├── g#n (box)
+    │   ├── rect#n-rect  x=10 y=10 width=120 height=48 fill=#4a90d9
+    │   └── text#n-label  x=25 y=38 "初稿"
+    └── circle#keep  cx=220 cy=38 r=10
+svg> g#n updated: label="定稿"
+svg> svg (320x120) *
+└── g#scene *
+    ├── g#n (box) *
+    │   ├── rect#n-rect  x=10 y=10 width=120 height=48 fill=#4a90d9
+    │   └── text#n-label  x=25 y=38 "定稿" *
+    └── circle#keep  cx=220 cy=38 r=10
+svg> undone: g#n updated: label="定稿"
+svg> svg (320x120)
+└── g#scene
+    ├── g#n (box)
+    │   ├── rect#n-rect  x=10 y=10 width=120 height=48 fill=#4a90d9
+    │   └── text#n-label  x=25 y=38 "初稿"
+    └── circle#keep  cx=220 cy=38 r=10
+svg> redone: g#n updated: label="定稿"
+svg> svg (320x120) *
+└── g#scene *
+    ├── g#n (box) *
+    │   ├── rect#n-rect  x=10 y=10 width=120 height=48 fill=#4a90d9
+    │   └── text#n-label  x=25 y=38 "定稿" *
+    └── circle#keep  cx=220 cy=38 r=10
+svg> error: unknown attribute: label
+svg> error: cannot read file: missing.svg
+svg> error: cannot write file: missing/out.svg
+svg> svg (320x120) *
+└── g#scene *
+    ├── g#n (box) *
+    │   ├── rect#n-rect  x=10 y=10 width=120 height=48 fill=#4a90d9
+    │   └── text#n-label  x=25 y=38 "定稿" *
+    └── circle#keep  cx=220 cy=38 r=10
+svg> undone: g#n updated: label="定稿"
+svg> g#n deleted
+svg> svg (320x120) *
+└── g#scene *
+    └── circle#keep  cx=220 cy=38 r=10
+svg> undone: g#n deleted
+svg> svg (320x120)
+└── g#scene
+    ├── g#n (box)
+    │   ├── rect#n-rect  x=10 y=10 width=120 height=48 fill=#4a90d9
+    │   └── text#n-label  x=25 y=38 "初稿"
+    └── circle#keep  cx=220 cy=38 r=10
+svg> read saved.svg (5 elements)
+svg> svg (320x120)
+└── g#scene
+    ├── g#n (box)
+    │   ├── rect#n-rect  x=10 y=10 width=120 height=48 fill=#4a90d9
+    │   └── text#n-label  x=25 y=38 "初稿"
+    └── circle#keep  cx=220 cy=38 r=10
+svg> 
