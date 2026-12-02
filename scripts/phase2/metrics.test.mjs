@@ -1,6 +1,18 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { functions,lineCounts,classify } from './metrics.mjs';
+test('metrics: executable plugin composition roots count as assembly; fixtures, tests and reports stay out', () => {
+ for (const name of ['stats', 'dir', 'box', 'modified-star']) {
+    assert.equal(classify(`examples/plugins/${name}-code.mjs`).category, 'assembly');
+ }
+ assert.equal(classify('plugins/tree-star/src/index.ts').category, 'plugins');
+ for (const path of ['tests/plugins/code-entry.mjs', 'plugins/tree-star/tests/star.test.mjs',
+                     'scripts/phase2/metrics.mjs', 'doc/phase2/verification/fixture.ts',
+                     'vscode-extension/src/tests/fake.ts', 'plugins/tree-star/dist/index.d.mts']) {
+    assert.equal(classify(path).category, 'excluded', path);
+ }
+ assert.deepEqual(functions('await Main.run([], []);', 'demo-code.mjs'), []);
+});
 test('metrics: nested functions are separate; all declared branches counted; interface has zero CC',()=>{
  const source=`interface Q { f(x:boolean):void; }
  function outer(a,b,c) {

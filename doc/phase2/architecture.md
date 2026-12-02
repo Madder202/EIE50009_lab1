@@ -55,10 +55,10 @@ interface TreeDecorator {
 
 | 扩展点 | 实际内核调用 | 当前实现 | 缺省/契约失败 |
 |---|---|---|---|
-| ShapeProvider | runtime/ShapeRegistry.create、read；codec/SvgCodec.decode 调用 read | builtins 六 Definition；测试 SampleProvider + GuardedCluster | 未知类型沿用 Phase 1 错误；拒绝非 Shape、错误ID、自身克隆、类/kind 退化、错误恢复 tag、不合法子树 |
-| Command | runtime/CommandDispatcher.dispatch、help → registration.prepare → PreparedCommand.execute | builtins/CommandRegistration + 19命令；SampleCommand | 无匹配 unknown command；参数错误在执行前；非法 prepared/result、越权或多次修改请求拒绝并回滚 |
-| AttributeHandler | domain/SvgDocument.setAttribute → 注入服务 → runtime/AttributeRouter.set | 当前无正式处理器；SampleHandler 测试 | 零命中默认白名单；多命中拒绝；handles 须返回 boolean；apply 须返回 void；故障不回落 |
-| TreeDecorator | render/TreeRenderer.decorate；runtime/DocumentEvents.publish | 当前无正式装饰器；SampleDecorator 测试 | 零实现输出逐字节保持；后缀按注册顺序；查询抛错/非字符串/换行清空整个查询结果；通知错误隔离并停用该实例 |
+| ShapeProvider | runtime/ShapeRegistry.create、read；codec/SvgCodec.decode 调用 read | builtins 的六个 Definition、box 的 BoxProvider；测试 SampleProvider 与 GuardedCluster | 未知类型沿用 Phase 1 错误；拒绝非 Shape、错误ID、自身克隆、类/kind 退化、错误恢复 tag、不合法子树 |
+| Command | runtime/CommandDispatcher.dispatch、help → registration.prepare → PreparedCommand.execute | builtins 的 19 条原命令、StatsCommand、DirCommand；测试 SampleCommand | 无匹配 unknown command；参数错误在执行前；非法 prepared/result、越权或多次修改请求拒绝并回滚 |
+| AttributeHandler | domain/SvgDocument.setAttribute → 注入服务 → runtime/AttributeRouter.set | box 的 BoxAttributes；测试 SampleHandler | 零命中默认白名单；多命中拒绝；handles 须返回 boolean；apply 须返回 void；故障不回落 |
+| TreeDecorator | render/TreeRenderer.decorate；runtime/DocumentEvents.publish | box-type-label、modified-star；测试 SampleDecorator | 零实现输出逐字节保持；后缀按注册顺序；查询抛错/非字符串/换行清空整个查询结果；通知错误隔离并停用该实例 |
 
 ExtensionRegistry.stage 在四个 Map 的副本上暂存，校验接口方法、命令元数据及同类重复名后整体发布；跨类别可同名。抛错、重复、非法契约或返回 Promise 均不发布任何本次注册。保留先前成功项。暂存 RegistrationContext 用后关闭。禁止嵌套注册事务，插件即使捕获某次注册异常，本次事务也不会发布。同步接口误返回Promise时报告契约错误并观察拒绝，避免未处理拒绝使进程退出。这里已由阶段3的PluginManager共用；manifest/contributes对账、options、动态解析、配置恢复和测试插件A/B字节一致均已验证，具体调用与错误表见assembly.md。
 
@@ -122,3 +122,14 @@ Command新增@svgframe/plugin-dir，DirPlugin.activate注册DirCommand，既有D
 | `shapes/box` | `ShapeRegistry.create/read` 调用 `BoxProvider`。创建走注册表请求 rect、text。读回按 XML 的实际子树构造 `BoxShape`，其 `validateStructure` 也参与后续文档编辑的候选树校验。 |
 | `attributes/box-attributes` | `AttributeRouter.set` 在原有 `set` 命令的事务中调用 `BoxAttributes.handles/apply`。处理器通过 `AttributeEditContext.setDefaultAttribute` 修改对应子件。冲突与回滚见 ADR-001。 |
 | `decorators/box-type-label` | `TreeRenderer` 为每行调用 `BoxTypeLabel.decorate`，box 行获后缀 ` (box)`。无此注册时仍由通用树渲染器输出节点。 |
+
+## modified-star 与 box 类型标签
+
+| 调用位置 | 公开契约与实际行为 |
+|---|---|
+| `plugins/tree-star/src/ModifiedStarPlugin.ts` 的 `activate` | 通过 `PluginActivationContext.decorator` 注册一个名为 `modified-star` 的新实例；清单只声明这一项。包依赖仅有公开 core SDK。 |
+| `packages/core/src/runtime/DocumentEvents.ts` 的 `publish` | 成功命令提交后把只读事件交给 `ModifiedStar.onDocumentEvent`。init、read、save 设置保存点，edit、undo、redo、canvas 继续使用原保存点。失败操作不发布事件。 |
+| `packages/core/src/render/TreeRenderer.ts` 的 `decorate` | 对根及节点行依成功注册顺序调用装饰器，并拼接返回值。星号装饰器返回 `" *"` 或 `undefined`。按 box、star 注册时，已修改的 box 行结尾是 ` (box) *`。 |
+| 无装饰器或装饰器违反契约 | 无后缀时保留原树字节。非法后缀报 `error: invalid tree decoration: <name>`；装饰调用抛错报 `error: tree decorator failed: <name> (<reason>)`；通知抛错报 `error: document observer failed: <name> (<reason>)` 并停用故障装饰器。 |
+
+`DocumentSavepoint` 的节点比较、删除、重排和祖先传播规则见 [ADR-003](adr/003-dirty-tags.md)。

@@ -30,11 +30,13 @@ export function functions(source,path='fixture.ts') {
  visit(ast);return result;
 }
 export function classify(path) {
+ if(/^docs?\//.test(path))return {category:'excluded',reason:'documentation, evidence or prior metrics'};
  if(path.startsWith('vscode-extension/examples/'))return {category:'excluded',reason:'VSCode demonstration fixture, not extension production'};
- if(path.endsWith('.d.ts'))return {category:'excluded',reason:'declaration only'};
+ if(/\.d\.(ts|mts|cts)$/.test(path))return {category:'excluded',reason:'declaration only'};
+ if(/(^|\/)(tests?|scripts|node_modules|dist|coverage|\.vscode-test)\//.test(path))return {category:'excluded',reason:'test, tooling, dependency or generated file'};
+ if(/^examples\/plugins\/[^/]+-code\.mjs$/.test(path))return {category:'assembly',reason:'executable ESM plugin composition root'};
  if(/^vscode-extension\/src\/.*\.(ts|mts|cts)$/.test(path))return {category:'vscode',reason:'VSCode production, separate from CLI'};
  if(!/\.(ts|mts|cts)$/.test(path))return {category:'excluded',reason:'documentation, metadata, evidence or other non-TypeScript'};
- if(/(^|\/)(tests?|scripts|node_modules|dist|coverage|\.vscode-test)\//.test(path))return {category:'excluded',reason:'test, tooling, dependency or generated file'};
  if(path.startsWith('packages/core/src/'))return {category:'core',reason:'generic CLI kernel'};
  if(path.startsWith('packages/host/src/'))return {category:'assembly',reason:'host and composition'};
  if(path.startsWith('packages/builtins/src/')||/^plugins\/[^/]+\/src\//.test(path))return {category:'plugins',reason:'registered implementation'};
@@ -69,7 +71,8 @@ export function generate(base,target,out) {
  const responsibilities=JSON.parse(mappingBytes.toString('utf8'));
  const before=snapshot(baseCommit,responsibilities),after=snapshot(targetCommit,responsibilities);
  const delta={};for(const category of Object.keys(after.loc)){delta[category]={};for(const key of Object.keys(after.loc[category]))delta[category][key]=after.loc[category][key]-before.loc[category][key];}
- const provenance={base:baseCommit,target:targetCommit,toolSha256:hash(readFileSync(fileURLToPath(import.meta.url))),responsibilitiesSha256:hash(mappingBytes),node:process.version,typescript:ts.version,source:'git ls-tree/git show of resolved commits only',beforeHash:before.productionHash,afterHash:after.productionHash};
+ const toolSource=readFileSync(fileURLToPath(import.meta.url),'utf8').replaceAll('\r\n','\n');
+ const provenance={base:baseCommit,target:targetCommit,toolSha256:hash(toolSource),toolHashLineEndings:'LF',responsibilitiesSha256:hash(mappingBytes),node:process.version,typescript:ts.version,source:'git ls-tree/git show of resolved commits only',beforeHash:before.productionHash,afterHash:after.productionHash};
  mkdirSync(out,{recursive:true});
  const write=(name,data)=>writeFileSync(resolve(out,name),JSON.stringify(data,null,2)+'\n','utf8');
  write('tracked-files.json',{provenance,before:before.tracked,after:after.tracked});write('loc.json',{provenance,before:before.loc,after:after.loc});write('complexity.json',{provenance,before:before.complexity,after:after.complexity});write('delta.json',{provenance,delta});
