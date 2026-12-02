@@ -1,7 +1,7 @@
 # EIE50009 Lab1
 项目地址：https://github.com/Madder202/EIE50009_lab1
 
-TypeScript 面向对象 CLI SVG 编辑器。当前支持 read、save、canvas、init、create（六种类型及 in）、move、scale、set、delete、group、ungroup、addto、front、back、undo、redo、tree、show、help。
+TypeScript 面向对象 CLI SVG 编辑器。内置六种图形和 19 条命令。仓库根配置另外启用 stats、dir 和 box，可统计叶子与容器、列出工作目录、创建带标题的矩形框。
 
 ## 启动
 
@@ -107,13 +107,13 @@ read 对缺失或空 ID 自动分配标签名加序号，先预留所有显式 I
 
 在项目根运行 `npm ci`、`npm test`、`npm run cli`。workspaces 会链接并依次编译 core、builtins、host；不需要分别安装三个包。VSCode 扩展仍按其独立 README 安装和启动。
 
-当前 CLI 默认只注册六种图形和19条原命令，未加载正式 box/stats/dir 或标签插件，输入 stats/dir 会报 unknown command。体验命令及SVG预览步骤继续适用。实现职责、公开接口、事务及后续范围见 [架构](doc/phase2/architecture.md)，真实测试与首次历史指标见 [阶段2记录](doc/phase2/stage2-report.md)。
+阶段 2 骨架只注册六种图形和 19 条原命令。体验命令及SVG预览步骤继续适用。实现职责、公开接口、事务及后续范围见 [架构](doc/phase2/architecture.md)，真实测试与首次历史指标见 [阶段2记录](doc/phase2/stage2-report.md)。
 
 复验：`python scripts/phase2/verify-stage2.py .phase2-work/my-stage2-check`；该脚本从 `npm ci` 开始，保存原始测试和类型检查日志，已有输出目录会拒绝覆盖。`npm test` 包括原45项回归、扩展契约和逐字节基线比较，以及metrics工具测试。
 
 ## CLI 插件装配（阶段3）
 
-`npm run cli`默认读cwd下可选的plugins.config.json，当前已启用stats（阶段3时为空）；也可`npm run cli -- --config <文件>`。无配置仍是六图形/19命令。代码和配置装配共用清单核验及回滚；详细格式、代码入口和测试插件体验见 [装配说明](doc/phase2/assembly.md)。
+`npm run cli`默认读cwd下可选的plugins.config.json，根配置按 stats、dir、box 的顺序加载；也可`npm run cli -- --config <文件>`。无配置仍是六图形/19命令。代码和配置装配共用清单核验及回滚；详细格式、代码入口和测试插件体验见 [装配说明](doc/phase2/assembly.md)。
 
 验证仍为`npm test`和`npm run check`，包含独立测试插件。代码装配演示可运行`node tests/plugins/code-entry.mjs`（先构建）；该演示只加载fixture，不含正式业务插件。再次保存A/B真实输出：`node scripts/phase2/capture-assembly-evidence.mjs .phase2-work/my-assembly-evidence`。
 
@@ -123,14 +123,13 @@ read 对缺失或空 ID 自动分配标签名加序号，先预留所有显式 I
 
 ## dir已接入
 
-`npm run cli`后可以直接输入`dir`，无需init。默认配置同时启用stats与dir，可分别设enabled:false。代码装配演示：构建后`node examples/plugins/dir-code.mjs`。端口/Adapter、排序、特殊项及独立测试见 [dir说明](plugins/dir/README.md)。
+`npm run cli`后可以直接输入`dir`，无需init。可在根配置中对单个插件设置 `enabled: false`。代码装配演示：构建后`node examples/plugins/dir-code.mjs`。端口/Adapter、排序、特殊项及独立测试见 [dir说明](plugins/dir/README.md)。
 
-## 运行 box 代码装配演示
+## 运行 box 的两种装配
 
-在仓库根执行以下命令。这个入口依次装入 stats、dir、box。默认的 `npm run cli` 仍读取现有配置。
+在仓库根运行 `npm ci` 安装依赖。方式 B 直接运行 `npm run cli`，它会编译并读取根目录的 `plugins.config.json`。方式 A 使用下面的独立代码入口。两个入口都按 stats、dir、box 的顺序加载。
 
 ```sh
-npm ci
 npm run build
 node examples/plugins/box-code.mjs
 ```

@@ -1,0 +1,27 @@
+{
+  "resolved": {
+    "@svgframe/core": "C:\\Users\\sakura\\Desktop\\高级软件开发\\EIE50009_lab1\\.phase2-work\\box-ab-h4ty4846\\code\\packages\\core\\dist\\public\\index.js",
+    "@svgframe/builtins": "C:\\Users\\sakura\\Desktop\\高级软件开发\\EIE50009_lab1\\.phase2-work\\box-ab-h4ty4846\\code\\packages\\builtins\\dist\\index.js",
+    "@svgframe/host": "C:\\Users\\sakura\\Desktop\\高级软件开发\\EIE50009_lab1\\.phase2-work\\box-ab-h4ty4846\\code\\packages\\host\\dist\\index.js",
+    "@svgframe/plugin-stats": "C:\\Users\\sakura\\Desktop\\高级软件开发\\EIE50009_lab1\\.phase2-work\\box-ab-h4ty4846\\code\\plugins\\stats\\dist\\index.js",
+    "@svgframe/plugin-dir": "C:\\Users\\sakura\\Desktop\\高级软件开发\\EIE50009_lab1\\.phase2-work\\box-ab-h4ty4846\\code\\plugins\\dir\\dist\\index.js",
+    "@svgframe/plugin-shape-box": "C:\\Users\\sakura\\Desktop\\高级软件开发\\EIE50009_lab1\\.phase2-work\\box-ab-h4ty4846\\code\\plugins\\box\\dist\\index.js"
+  },
+  "activations": [
+    {
+      "name": "@svgframe/plugin-stats",
+      "options": {},
+      "error": null
+    },
+    {
+      "name": "@svgframe/plugin-dir",
+      "options": {},
+      "error": null
+    },
+    {
+      "name": "@svgframe/plugin-shape-box",
+      "options": {},
+      "error": null
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # 阶段3：代码装配与配置装配（已实现）
 
-2026-11-30。原文§6要求两种方式共用注册/清单校验/回滚；四条加载诊断和重复注册文本、配置顺序、禁用跳过、options、配置目录相对解析是明确要求。下面的默认发现、严格schema、JSON冻结、诊断集合顺序等是设计决策，见ADR-004/007。没有正式业务插件。
+2026-11-30。原文§6要求两种方式共用注册/清单校验/回滚；四条加载诊断和重复注册文本、配置顺序、禁用跳过、options、配置目录相对解析是明确要求。下面的默认发现、严格schema、JSON冻结、诊断集合顺序等是设计决策，见ADR-004/007。阶段 3 使用测试插件验收加载器。正式业务插件的接入记录见[双装配验收](../README.md#box-配置装配与主线整合)。
 
 ## 运行与两个入口
 
@@ -11,7 +11,7 @@ npm run cli
 npm run cli -- --config plugins.config.json
 ```
 
-默认根配置已提交为 `{"plugins":[]}`，故默认仍是六类型/19命令。没有参数且代码条目为空时，寻找启动cwd下的plugins.config.json；缺失不报错，存在但非法报错后启动默认内置CLI。显式--config路径缺失也报配置非法。相对--config从cwd定位，插件相对路径再从该配置文件目录定位。没有改变进程cwd，read/save也不改变它。
+阶段 3 提交的根配置是 `{"plugins":[]}`。现在项目根的 `plugins.config.json` 依次启用 stats、dir、box。没有参数且代码条目为空时，寻找启动cwd下的plugins.config.json；缺失不报错，存在但非法报错后启动默认内置CLI。显式--config路径缺失也报配置非法。相对--config从cwd定位，插件相对路径再从该配置文件目录定位。没有改变进程cwd，read/save也不改变它。
 
 代码方式使用 `Main.run([], [new CodePlugin(packageJsonFile, PluginClassOrInstance, options)])`；CodePlugin引用实际package.json文件，CodeAssembly.load读取清单，不能直接裸调用activate绕过事务。完整实际入口在tests/plugins/code-entry.mjs，静态导入同一测试插件类。Main在无参数且提供代码条目时选A；显式--config总选B；不隐式混合两套集合。这样未来A接入只需一个顶层装配文件，B只需新增插件及配置；本轮还未做正式业务接入提交的C^→C差异证明。
 

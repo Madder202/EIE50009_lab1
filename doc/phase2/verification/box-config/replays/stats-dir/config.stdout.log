@@ -1,0 +1,22 @@
+svg-editor 0.1 — type 'help' for commands
+svg> [DIR]  docs
+[FILE]  .hidden
+[FILE]  z.txt
+svg> canvas 800x600 created
+svg> (total 0, containers 0)
+svg> g#one created
+svg> circle#end created
+svg> g#two created in g#one
+svg> svg (800x600)
+├── g#one (box)
+│   ├── rect#one-rect  x=0 y=0 width=160 height=60 fill=#4a90d9
+│   ├── text#one-label  x=20 y=35 "first"
+│   └── g#two (box)
+│       ├── rect#two-rect  x=20 y=30 width=160 height=60 fill=#4a90d9
+│       └── text#two-label  x=40 y=65 "second"
+└── circle#end  cx=200 cy=30 r=8
+svg> rect: 2  text: 2  circle: 1  (total 5, containers 2)
+svg> [DIR]  docs
+[FILE]  .hidden
+[FILE]  z.txt
+svg> 

@@ -1,0 +1,12 @@
+M	package-lock.json
+M	package.json
+M	plugins.config.json
+A	plugins/box/package.json
+A	plugins/box/src/BoxAttributes.ts
+A	plugins/box/src/BoxPlugin.ts
+A	plugins/box/src/BoxProvider.ts
+A	plugins/box/src/BoxShape.ts
+A	plugins/box/src/BoxTypeLabel.ts
+A	plugins/box/src/index.ts
+A	plugins/box/tests/box.test.mjs
+A	plugins/box/tsconfig.json

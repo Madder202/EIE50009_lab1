@@ -1,0 +1,32 @@
+svg-editor 0.1 — type 'help' for commands
+svg> [DIR]  .io-test-BAYz75
+[DIR]  .io-test-SnMeZ6
+[DIR]  .io-test-cQeSpY
+[DIR]  .io-test-psoDpm
+[DIR]  .phase2-work
+[DIR]  dist
+[DIR]  doc
+[DIR]  docs
+[DIR]  examples
+[DIR]  node_modules
+[DIR]  packages
+[DIR]  plugins
+[DIR]  scripts
+[DIR]  src
+[DIR]  tests
+[DIR]  vscode-extension
+[FILE]  .gitattributes
+[FILE]  .gitignore
+[FILE]  README.md
+[FILE]  package-lock.json
+[FILE]  package.json
+[FILE]  plugins.config.json
+[FILE]  tsconfig.json
+svg> canvas 800x600 created
+svg> g#p created
+svg> svg (800x600)
+└── g#p (box)
+    ├── rect#p-rect  x=1 y=2 width=20 height=10 fill=#4a90d9
+    └── text#p-label  x=3.5 y=7.833333333333334 "probe"
+svg> rect: 1  text: 1  (total 2, containers 1)
+svg> 

@@ -1,0 +1,5 @@
+dir
+init
+create box p 1 2 20 10 "probe"
+tree
+stats

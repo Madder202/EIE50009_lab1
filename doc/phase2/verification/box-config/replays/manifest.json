@@ -1,0 +1,128 @@
+{
+  "base": "959e3edffcd5bebe52b00231369d784a6706e7d2",
+  "builds": {
+    "code": {
+      "commit": "7c0c7ba7ecf33db54c49a03c0b9a660305fe39b8",
+      "tree": "0256bbe9068af6e83b294fd7405c43b2a76a3b20",
+      "archiveRoot": "C:\\Users\\sakura\\Desktop\\高级软件开发\\EIE50009_lab1\\.phase2-work\\box-ab-h4ty4846\\code",
+      "steps": {
+        "install": {
+          "argv": [
+            "npm",
+            "ci",
+            "--no-audit",
+            "--no-fund"
+          ],
+          "exitCode": 0
+        },
+        "build": {
+          "argv": [
+            "npm",
+            "run",
+            "build"
+          ],
+          "exitCode": 0
+        }
+      }
+    },
+    "config": {
+      "commit": "8e562073d10315d0fe50861501711b5466b25d2d",
+      "tree": "80c4a9590734e56939aac941e8a217abd1e638a2",
+      "archiveRoot": "C:\\Users\\sakura\\Desktop\\高级软件开发\\EIE50009_lab1\\.phase2-work\\box-ab-h4ty4846\\config",
+      "steps": {
+        "install": {
+          "argv": [
+            "npm",
+            "ci",
+            "--no-audit",
+            "--no-fund"
+          ],
+          "exitCode": 0
+        },
+        "build": {
+          "argv": [
+            "npm",
+            "run",
+            "build"
+          ],
+          "exitCode": 0
+        }
+      }
+    }
+  },
+  "argv": {
+    "code": [
+      "node",
+      "C:\\Users\\sakura\\Desktop\\高级软件开发\\EIE50009_lab1\\.phase2-work\\box-ab-h4ty4846\\code\\examples\\plugins\\box-code.mjs"
+    ],
+    "config": [
+      "node",
+      "C:\\Users\\sakura\\Desktop\\高级软件开发\\EIE50009_lab1\\.phase2-work\\box-ab-h4ty4846\\config\\dist\\src\\bootstrap\\Main.js",
+      "--config",
+      "C:\\Users\\sakura\\Desktop\\高级软件开发\\EIE50009_lab1\\.phase2-work\\box-ab-h4ty4846\\config\\plugins.config.json"
+    ]
+  },
+  "sessions": {
+    "section6": {
+      "cwd": "C:\\Users\\sakura\\Desktop\\高级软件开发\\EIE50009_lab1\\.phase2-work\\box-ab-h4ty4846\\section6",
+      "initialContents": {
+        "other.svg": "40e5573dc8b0be334d258c46969299300ecec5d7778ea9573f396d0957d81ec9"
+      },
+      "inputSha256": "8442e13d47aa08c2d4aad76f06765718ca38f1eef43b6a11ebf67dfc11260317",
+      "equalBytes": {
+        "stdout.log": {
+          "size": 1275,
+          "sha256": "a12b7de8044d25de92851a52dc4552e820de2c3c8a4a17dc9ae731d76272b9b5"
+        },
+        "stderr.log": {
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "demo.svg": {
+          "size": 410,
+          "sha256": "9c11dd34f4e2454415d1f28b49cd2b4daf3bb8381e211a345f5c9545130a565e"
+        }
+      }
+    },
+    "section6_1b": {
+      "cwd": "C:\\Users\\sakura\\Desktop\\高级软件开发\\EIE50009_lab1\\.phase2-work\\box-ab-h4ty4846\\section6_1b",
+      "initialContents": {},
+      "inputSha256": "ad28ba7b05f70e998a57530fc8cf84ac91492a776dcce708942f4284486b7d07",
+      "equalBytes": {
+        "stdout.log": {
+          "size": 850,
+          "sha256": "cd4a9ad4cca5a8fe9f3c1c849e22897c765a02371b55ab33c7c88d7c8faed055"
+        },
+        "stderr.log": {
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "flowchart-box.svg": {
+          "size": 559,
+          "sha256": "29cf4d3804a7a1753907a14c07e25f43e6067da23e383e9c05867cffa20ddee7"
+        }
+      }
+    },
+    "stats-dir": {
+      "cwd": "C:\\Users\\sakura\\Desktop\\高级软件开发\\EIE50009_lab1\\.phase2-work\\box-ab-h4ty4846\\stats-dir",
+      "initialContents": {
+        ".hidden": "e084a3683ef795d1cdbf5e9b253f2ca1f783ae0d0d6e47e419acbbc4fc80bbfa",
+        "docs": "directory",
+        "docs/nested.txt": "370a8c04b8a65bb4494275eec227f1b694db04c76da6b0b8ae88ed1ab19790a3",
+        "z.txt": "8b911a8716b94442f9ca3dff20584048536e4c2f47b8b5bb9096cbd43c3432d5"
+      },
+      "inputSha256": "0ed4f66e3635f2a71aca8f5884307ffbad6138e5259ac526cfb2c3d5343bcccc",
+      "equalBytes": {
+        "stdout.log": {
+          "size": 693,
+          "sha256": "8bc87c8508295e68aaf711fa1e470b5faa64a299a6750a8aaa0e63cfdee5eca4"
+        },
+        "stderr.log": {
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  },
+  "node": "v24.12.0"
+}

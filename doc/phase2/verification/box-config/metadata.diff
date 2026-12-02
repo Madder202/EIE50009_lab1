@@ -1,0 +1,59 @@
+diff --git a/package-lock.json b/package-lock.json
+index 6e2dc55..a893458 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -264,6 +264,10 @@
+       "resolved": "plugins/dir",
+       "link": true
+     },
++    "node_modules/@svgframe/plugin-shape-box": {
++      "resolved": "plugins/box",
++      "link": true
++    },
+     "node_modules/@svgframe/plugin-stats": {
+       "resolved": "plugins/stats",
+       "link": true
+@@ -350,6 +354,13 @@
+         "import-meta-resolve": "4.2.0"
+       }
+     },
++    "plugins/box": {
++      "name": "@svgframe/plugin-shape-box",
++      "version": "0.1.0",
++      "dependencies": {
++        "@svgframe/core": "0.2.0"
++      }
++    },
+     "plugins/dir": {
+       "name": "@svgframe/plugin-dir",
+       "version": "0.1.0",
+diff --git a/package.json b/package.json
+index 64bbabc..dc75e7f 100644
+--- a/package.json
++++ b/package.json
+@@ -4,9 +4,9 @@
+   "private": true,
+   "type": "module",
+   "scripts": {
+-    "build": "npm run build --workspace @svgframe/core && npm run build --workspace @svgframe/builtins && npm run build --workspace @svgframe/host && npm run build --workspace @svgframe/plugin-stats && npm run build --workspace @svgframe/plugin-dir && tsc -p tsconfig.json",
++    "build": "npm run build --workspace @svgframe/core && npm run build --workspace @svgframe/builtins && npm run build --workspace @svgframe/host && npm run build --workspace @svgframe/plugin-stats && npm run build --workspace @svgframe/plugin-dir && npm run build --workspace @svgframe/plugin-shape-box && tsc -p tsconfig.json",
+     "check": "npm run build && tsc -p tsconfig.json --noEmit",
+-    "test": "npm run build && node --test dist/tests/domain/*.test.js dist/tests/integration/*.test.js && node --test scripts/phase2/metrics.test.mjs && node --test tests/plugins/sample/standalone.test.mjs && node --test plugins/stats/tests/*.test.mjs && node --test plugins/dir/tests/*.test.mjs",
++    "test": "npm run build && node --test dist/tests/domain/*.test.js dist/tests/integration/*.test.js && node --test scripts/phase2/metrics.test.mjs && node --test tests/plugins/sample/standalone.test.mjs && node --test plugins/stats/tests/*.test.mjs && node --test plugins/dir/tests/*.test.mjs && node --test plugins/box/tests/*.test.mjs",
+     "cli": "npm run build --silent && node dist/src/bootstrap/Main.js",
+     "metrics": "node scripts/phase2/metrics.mjs"
+   },
+diff --git a/plugins.config.json b/plugins.config.json
+index 62c0636..cb3e3ef 100644
+--- a/plugins.config.json
++++ b/plugins.config.json
+@@ -5,6 +5,9 @@
+     },
+     {
+       "module": "@svgframe/plugin-dir"
++    },
++    {
++      "module": "@svgframe/plugin-shape-box"
+     }
+   ]
+ }

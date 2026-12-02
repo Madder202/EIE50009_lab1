@@ -1,0 +1,59 @@
+{
+  "commit": "c12a5fbe655d2dc4b61b558260af5d9a1ad89202",
+  "tree": "6d654c600bad5489722ce7640bb1ccf996b37034",
+  "node": "v24.12.0",
+  "npm": "11.6.2",
+  "steps": [
+    {
+      "command": [
+        "npm",
+        "ci",
+        "--offline",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "npm",
+        "test"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "dist/src/bootstrap/Main.js"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "resolvedWorkspaceLinksRelativeToArchiveRoot": {
+    "@svgframe/core": "packages/core",
+    "@svgframe/builtins": "packages/builtins",
+    "@svgframe/host": "packages/host",
+    "@svgframe/plugin-dir": "plugins/dir",
+    "@svgframe/plugin-stats": "plugins/stats",
+    "@svgframe/plugin-shape-box": "plugins/box"
+  },
+  "passedPerTestInvocation": [
+    85,
+    2,
+    1,
+    4,
+    3,
+    7
+  ],
+  "totalPassed": 102,
+  "failed": 0,
+  "skipped": 0
+}

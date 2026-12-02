@@ -1,0 +1,9 @@
+dir
+init 800 600
+stats
+create box one 0 0 160 60 "first"
+create circle end 200 30 8
+create box two 20 30 160 60 "second" in one
+tree
+stats
+dir

@@ -496,7 +496,7 @@ A/B实际进程在同一固定内容目录运行，配置/SVG/日志均在其外
 
 ## box 插件与代码装配
 
-为方式 A 和后续方式 B 固定共同父提交 `proof/box-base`（`959e3ed`）。本轮的代码入口静态组合 stats、dir、box，沿用原有清单校验与事务注册。根配置仍启用 stats、dir。根 package.json 只增加新工作区的构建、测试及代码入口类型检查，锁文件记录新工作区及其 core 依赖。[扩展点与实现职责](phase2/architecture.md#box-代码装配的扩展点)
+为方式 A 和后续方式 B 固定共同父提交 `proof/box-base`（`959e3ed`）。本轮的代码入口静态组合 stats、dir、box，沿用原有清单校验与事务注册。方式 A 的提交保留基点的根配置，只启用 stats、dir。根 package.json 只增加新工作区的构建、测试及代码入口类型检查，锁文件记录新工作区及其 core 依赖。[扩展点与实现职责](phase2/architecture.md#box-代码装配的扩展点)
 
 对嵌套 box 执行 move 和 scale 时，同一棵树中的矩形、标题及额外子节点都会参与变换。直接删除、移走或重新编组必要部件会被拒绝。删除整个 box 或其祖先后，一次 undo 可以恢复子树及其顺序。坏模板会使整次读入失败。未安装时，带有 `data-kind="box"` 的 g 按普通分组读入并产生警告，再次保存仍保留标记。[结构与读回决策](phase2/adr/002-box-invariants.md)
 
@@ -509,3 +509,28 @@ A/B实际进程在同一固定内容目录运行，配置/SVG/日志均在其外
 `proof/box-code` 指向实现提交 `7c0c7ba`，其直接父提交是 `proof/box-base`。在提交后运行 `git diff --name-status proof/box-code^ proof/box-code`。插件自身以外的运行代码只新增一个顶层文件 `examples/plugins/box-code.mjs`。逐一核对原有目录与文件在两个提交中的 Git 对象 ID，覆盖 core、builtins、host、原启动入口、stats、dir、原代码装配示例、框架测试插件、根配置和 VSCode。排除新增插件和新增入口后的受保护路径 diff 为 0 字节。[实际文件差异](phase2/verification/box-code/name-status.txt) · [路径、对象 ID 与复核命令](phase2/verification/box-code/boundary.json)
 
 从实现提交对应的 Git 树导出干净副本后，依次执行依赖安装、box 独立测试、全量测试、类型检查。独立测试 7/7 通过，运行后 builtins、host、stats、dir 都还没有构建产物。全量测试 102/102 通过，含 7 项 box 宿主测试、1 项版本 B 进程回放以及原有的 final 字节回归。`npm run check` 包含对代码装配入口的静态类型检查。[独立测试日志](phase2/verification/box-code/checks/standalone.stdout.log) · [全量日志](phase2/verification/box-code/checks/regression.stdout.log) · [类型检查](phase2/verification/box-code/checks/typecheck.stdout.log)
+
+## box 配置装配与主线整合
+
+| 角色 | Git 提交 | 接入差异 |
+|---|---|---|
+| 共同基点 `proof/box-base` | `959e3edffcd5bebe52b00231369d784a6706e7d2` | 已有 stats、dir，尚无 box 工作区。 |
+| 代码装配 `proof/box-code` | `7c0c7ba7ecf33db54c49a03c0b9a660305fe39b8` | 静态代码入口装入三个插件。根配置保留基点内容。 |
+| 配置装配 `proof/box-config` | `8e562073d10315d0fe50861501711b5466b25d2d` | 根配置追加 box。已有启动入口通过原加载器装入。 |
+| 主线合并 | `c12a5fbe655d2dc4b61b558260af5d9a1ad89202` | A、B 均为其祖先，相对第一父提交只改变 `plugins.config.json`。 |
+
+**接入边界。** A、B 的直接父提交都是共同基点。B 从基点的 Git 树构建提交，加入 A 的完整 box 工作区，包括包内测试。B 的根 `package.json` 增加 box 编译及测试步骤，锁文件登记工作区链接与 core 依赖。B 中没有 A 的专用启动文件。对基点与 B 逐个解析内核、加载器、启动入口及既有插件等路径的 Git 对象，确认路径存在且对象 ID 相同。排除新增包后的受保护路径差异为 0 字节。[实际文件列表](phase2/verification/box-config/name-status.txt) · [元数据逐行差异](phase2/verification/box-config/metadata.diff) · [检查命令及对象 ID](phase2/verification/box-config/boundary.json)
+
+**双装配回放。** 分别从 A 和 B 的提交导出源码，独立安装和编译。单独的启动探针记录到两侧依次激活 stats、dir、box，每项 options 都是 `{}`，六个工作区包均解析到各自的归档。随后用普通 Node 进程运行各自入口。每组两次运行使用同一物理目录、相同输入字节和相同初始文件。读取产生的 SVG 后还原目录，日志写在目录之外。[A 的激活记录](phase2/verification/box-config/replays/build/code/activation.json) · [B 的激活记录](phase2/verification/box-config/replays/build/config/activation.json)
+
+| 会话 | 两侧相同的 stdout | 其他核对 |
+|---|---:|---|
+| Phase 1 第 6 节 | 1,275 字节 | 原文预期的错误和读回警告均保留，`demo.svg` 为 410 字节。 |
+| 第 6.1 节版本 B | 850 字节 | 与先前验收的会话及 559 字节的流程图 SVG 完全一致。 |
+| stats 与 dir | 693 字节 | 两个嵌套 box 的内部叶子计入 total 5、containers 2。前后两次 dir 列表一致，隐藏文件和目录的位置正确。 |
+
+三组 stderr 均为空，直接比较原始字节通过。清单同时记录输入、起始目录、各项 SHA-256 和启动参数。保留 Git 历史的检出可运行 `python scripts/phase2/verify-box-assemblies.py .phase2-work/box-recheck`，输出目录须为新路径。[回放清单](phase2/verification/box-config/replays/manifest.json) · [版本 B 输出 SVG](phase2/verification/box-config/replays/section6_1b/config.flowchart-box.svg)
+
+**合并过程。** 两个接入提交对根构建和测试脚本的修改相同，A 还对其专用入口增加类型检查。Git 在 `package.json` 报告文本冲突，核对三个版本后保留主线的检查命令。A、B 和合并提交的 `plugins/box` 树对象均为 `ce41c7fa1ffe5a344a66ed5a45c2c39f8d37346d`。合并后的根配置只登记一次 box。[合并相对第一父提交的差异](phase2/verification/box-config/merge-name-status.txt)
+
+**干净回归。** B 的提交通过 94/94 项测试，合并提交通过 102/102 项。多出的 8 项来自 A 的宿主测试及版本 B 回放。两份源码快照均通过 `npm run check`。在合并快照的根目录直接启动 CLI，省略 `--config`，实际得到目录列表、`g#p (box)` 和总数为两片叶子、一个容器的统计结果。[B 回归](phase2/verification/box-config/regression/config/manifest.json) · [主线回归](phase2/verification/box-config/regression/merged/manifest.json) · [默认启动输出](phase2/verification/box-config/regression/merged/default.stdout.log)

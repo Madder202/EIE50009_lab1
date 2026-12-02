@@ -1,0 +1,60 @@
+{
+  "base": "959e3edffcd5bebe52b00231369d784a6706e7d2",
+  "code": "7c0c7ba7ecf33db54c49a03c0b9a660305fe39b8",
+  "config": "8e562073d10315d0fe50861501711b5466b25d2d",
+  "sharedDirectParent": "959e3edffcd5bebe52b00231369d784a6706e7d2",
+  "refs": {
+    "base": "proof/box-base",
+    "code": "proof/box-code",
+    "config": "proof/box-config"
+  },
+  "boxTreeIdenticalInCodeAndConfig": "ce41c7fa1ffe5a344a66ed5a45c2c39f8d37346d",
+  "boxAbsentAtBase": true,
+  "codeAssemblyEntryAbsentInConfigCommit": true,
+  "existingPathsWithIdenticalObjectIdAtBaseAndConfig": {
+    "packages/core": "be0bfeb0454a40f66479b4d804cbb378c5523946",
+    "packages/builtins": "5a0e3e48b9e42fd86427fc3b3e9bad48c855f4a7",
+    "packages/host": "1f60a0ec6a02840b005a7146e7244b059839f91e",
+    "packages/host/src/PluginLoader.ts": "24694678667b6ac5b02908899f845114fda783da",
+    "packages/host/src/PluginResolver.ts": "525b104c6c3b8b617eed772a62b659259418b944",
+    "packages/host/src/ConfigAssembly.ts": "4c352329942ee4efa1950e02c18300ebd0708c43",
+    "src": "ea69dbc4a23e97da9c45c44b5edf910ad96b3c5a",
+    "examples/plugins": "b0d9f03e3f9d8df4efb7f61927d1e777062964fc",
+    "tests": "96f2299b2224898aa058cfa05428d65116925fe4",
+    "vscode-extension": "f7c844fbe27c443dbfcd7febbec0c603cc91b928",
+    "plugins/dir": "c909f068cbaae541fe1c933a5c6dead83708ea92",
+    "plugins/stats": "5cf80c1f200518442abe42c0a3588fd00869a277"
+  },
+  "protectedDiffArgv": [
+    "git",
+    "diff",
+    "--exit-code",
+    "959e3edffcd5bebe52b00231369d784a6706e7d2",
+    "8e562073d10315d0fe50861501711b5466b25d2d",
+    "--",
+    "packages",
+    "src",
+    "examples/plugins",
+    "plugins",
+    ":(exclude)plugins/box/**",
+    "tests",
+    "vscode-extension"
+  ],
+  "protectedDiffBytes": 0,
+  "nameStatusArgv": [
+    "git",
+    "diff",
+    "--name-status",
+    "959e3edffcd5bebe52b00231369d784a6706e7d2",
+    "8e562073d10315d0fe50861501711b5466b25d2d"
+  ],
+  "merge": {
+    "commit": "c12a5fbe655d2dc4b61b558260af5d9a1ad89202",
+    "firstParent": "764ed188cad46f6e4b05e03d18cb70e230190e8f",
+    "secondParent": "8e562073d10315d0fe50861501711b5466b25d2d",
+    "bothDemoCommitsAreAncestors": true,
+    "boxTree": "ce41c7fa1ffe5a344a66ed5a45c2c39f8d37346d",
+    "configBlob": "cb3e3ef4df7de320b55fde57b3bfc76ca39f4811",
+    "firstParentDiffFile": "merge-name-status.txt"
+  }
+}
