@@ -546,3 +546,55 @@ A/B实际进程在同一固定内容目录运行，配置/SVG/日志均在其外
 **真实回放。** 分别干净构建两个提交，从同一空目录运行同一份输入。九次 `tree` 跨越创建、保存、编辑、撤销、重做、三次预期失败、删除和读回。A/B 的 stdout 均为 2,559 字节，stderr 为空，保存的 SVG 均为 356 字节，原始内容分别逐字节一致。显式禁用全部可选插件后，三份冻结的 Phase 1 会话再次通过 stdout、stderr、SVG 的字节比较。[回放清单与哈希](phase2/verification/modified-star/replays/manifest.json) · [完整输出](phase2/verification/modified-star/replays/config.stdout.log)
 
 **质量与指标。** 从整合提交的干净归档执行 npm ci 后，先单独运行 tree-star 的 5 项测试，此时 host、builtins 及其他业务插件均无构建产物。全量 `npm test` 的 114 项全部通过，无跳过，`npm run check` 通过。相对 `75ebdc7`，内核与 VSCode 的生产 LOC 和圈复杂度增量均为零；插件新增 4 个生产文件、81 个物理行，圈复杂度总和增加 26。装配新增 1 个入口、13 个物理行。累计和阶段报告分别重复生成，两组共 10 份文件的原始字节相同。[重复生成的 SHA-256](phase2/verification/modified-star/metrics-repeat.json) · [干净验证](phase2/verification/modified-star/clean/manifest.json) · [本阶段增量](../docs/metrics/modified-star-increment/README.md) · [相对 final 的累计指标](../docs/metrics/modified-star/README.md)
+
+## 第二部分候选验收（2026-12-07）
+
+候选提交为 `2d761d69883af2e2250a027940ca6ec8fd83385a`。分别在该提交的 Git 归档中对 CLI 和 vscode-extension 执行 npm ci。CLI 构建、114 项测试及类型检查通过。VSCode 编译、14 项测试与 1.149.0 Extension Development Host 的文件标记、大纲、编辑更新三个套件通过。本轮复用已有 A.3 截图，宿主报告记录的是这次自动化运行。[CLI 日志](phase2/verification/candidate/cli-test.log) · [宿主报告](phase2/verification/candidate/host-suite.json) · [原始截图](vscode/README.md)
+
+### 依赖图与实际扩展点
+
+Phase 1 的图形工厂和命令分派直接引用具体实现。候选版本将这些依赖移至内置注册与顶层装配。箭头由调用方指向所依赖模块。[重构前依赖图](phase2/diagrams/before.puml)
+
+```plantuml
+@startuml
+[代码装配入口] --> [CodeAssembly]
+[配置装配入口] --> [ConfigAssembly]
+[ConfigAssembly] --> [PluginLoader]
+[PluginLoader] --> [PluginResolver]
+[CodeAssembly] --> [PluginManager]
+[PluginLoader] --> [PluginManager]
+[PluginLoader] ..> [可选插件] : import(resolved.entryUrl)
+[代码装配入口] --> [可选插件]
+[PluginManager] --> [core] : registry.stage
+[Runtime] --> [builtins] : register defaults
+[Runtime] --> [core]
+[builtins] --> [core] : public SDK
+[可选插件] --> [core] : public SDK
+@enduml
+```
+
+| 扩展点 | 真实实现 | 内核调用位置 |
+|---|---|---|
+| ShapeProvider | BoxProvider | ShapeRegistry.create/read |
+| Command | StatsCommand、DirCommand | CommandDispatcher.dispatch/help |
+| AttributeHandler | BoxAttributes | AttributeRouter.set |
+| TreeDecorator | ModifiedStar、BoxTypeLabel | TreeRenderer.decorate；DocumentEvents.publish 通知订阅者 |
+
+### 逐项结论
+
+编号对应[原始 27 项清单](phase2/requirements.md)。P01–P26 中适用于 CLI 候选的功能和证据已通过，P27 完成本地提交节点。小组整体远程发布及 p2 标签另行办理。
+
+| 项 | 实际核验 |
+|---|---|
+| P01–P03 | 四类公开接口均有生产实现。禁用可选插件后保留六图形、19 条命令，三份冻结会话的 stdout、stderr 和 SVG 全部匹配。 |
+| P04–P08 | 各包测试分别运行。stats 核对 DFS 首现顺序、空画布及容器计数；dir 的端口替身和真实目录测试覆盖隐藏项、仅直接子项、排序、错误和查询状态保持。 |
+| P09–P11 | ADR-001 采用多命中拒绝。测试处理器修改两个部件后抛错，文档和既有 redo 保留；成功写入由一次 undo 整体恢复。 |
+| P12–P15 | ADR-002 要求直属派生部件。重复 ID、错误类型、移走或删除必要部件均拒绝；已装插件时坏模板使整次读取失败，未安装时普通 g 降级。 |
+| P16–P18 | ADR-003 按成功保存或读取的内容标星。撤销回保存点消星，删改传播至祖先，新建、失败读写、标签独立禁用和两种注册顺序均有断言。 |
+| P19–P22 | ADR-004 将清单对账放在暂存发布之前。复跑模块缺失、内部依赖失败、无默认导出、清单不符、激活失败、重复注册、非法配置和继续加载。 |
+| P23 | 重新解析 dir、box、modified-star 的六个接入提交及各自父提交。先验证受保护路径的 Git 对象相同，再排除新增插件检查空 diff；每对提交共享父提交和相同插件树。[真实路径与文件差异](phase2/verification/candidate/git.json) |
+| P24 | 从候选构建分别运行 modified-star-code 入口与原 CLI 加根配置。每组输入和初始文件相同，使用同一物理目录，移出生成的 SVG 后再跑第二次。三组原始输出均相等，两份 SVG 还与历史案例字节相同。dir 在内容固定的目录运行，日志另存。[字节数与哈希](phase2/verification/candidate/replays.json) |
+| P25 | 从 final 到本候选的 Git blob 计算物理行、非空行、文件职责和逐函数圈复杂度。函数基础为 1，分支、循环、catch 和指定逻辑运算递增，嵌套函数独立计数。依赖、生成物、工具、测试均排除，VSCode 单列。[分类与增量](../docs/metrics/candidate/README.md) |
+| P26–P27 | 核对装配入口、配置格式、上述四条 ADR、dir Adapter、A.3 证据及阶段提交。当前指标端点为候选提交。 |
+
+人工检查 PluginResolver.resolve 的分支，只按路径、目录、模块导出方式和解析错误类别选择入口。PluginLoader.load 读取真实清单并动态导入解析结果，随后调用与 CodeAssembly 共用的 PluginManager.activate。加载器中未发现具体业务包的静态导入、名称表或按插件名分派。原始 final 基线以只读输入参与测试。完整契约、缺省行为和错误格式见[扩展点清单](phase2/architecture.md)和[加载诊断](phase2/assembly.md)。

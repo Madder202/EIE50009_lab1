@@ -1,0 +1,9 @@
+
+> eie50009-svg-tools@0.1.0 test:host
+> powershell -NoProfile -File test/runHost.ps1
+
+
+> eie50009-svg-tools@0.1.0 compile
+> tsc -p .
+
+VSCode 1.149.0: fileDecorationHost, outlineHost, editingHost passed

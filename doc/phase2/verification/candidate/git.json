@@ -1,0 +1,179 @@
+{
+  "proof/dir-code": {
+    "commit": "eb981859c7cd0634338571b90a56fe5a847dce0a",
+    "parent": "9973cc403e2c815b4c2efdde33c8b1568ff1066a",
+    "protected": [
+      "packages/core",
+      "packages/host",
+      "packages/builtins",
+      "src",
+      "plugins/stats"
+    ],
+    "diff": [
+      "A\texamples/plugins/dir-code.mjs",
+      "M\tpackage-lock.json",
+      "M\tpackage.json",
+      "A\tplugins/dir/README.md",
+      "A\tplugins/dir/package.json",
+      "A\tplugins/dir/src/DirCommand.ts",
+      "A\tplugins/dir/src/DirPlugin.ts",
+      "A\tplugins/dir/src/DirectoryEntry.ts",
+      "A\tplugins/dir/src/DirectoryListing.ts",
+      "A\tplugins/dir/src/DirectoryReader.ts",
+      "A\tplugins/dir/src/NodeDirectoryReader.ts",
+      "A\tplugins/dir/src/PreparedDirCommand.ts",
+      "A\tplugins/dir/src/index.ts",
+      "A\tplugins/dir/tests/dir.test.mjs",
+      "A\tplugins/dir/tsconfig.json"
+    ]
+  },
+  "proof/dir-config": {
+    "commit": "00f286f547727d824535e27e190d9a4ab3765eea",
+    "parent": "9973cc403e2c815b4c2efdde33c8b1568ff1066a",
+    "protected": [
+      "packages/core",
+      "packages/host",
+      "packages/builtins",
+      "src",
+      "plugins/stats"
+    ],
+    "diff": [
+      "M\tpackage-lock.json",
+      "M\tpackage.json",
+      "M\tplugins.config.json",
+      "A\tplugins/dir/README.md",
+      "A\tplugins/dir/package.json",
+      "A\tplugins/dir/src/DirCommand.ts",
+      "A\tplugins/dir/src/DirPlugin.ts",
+      "A\tplugins/dir/src/DirectoryEntry.ts",
+      "A\tplugins/dir/src/DirectoryListing.ts",
+      "A\tplugins/dir/src/DirectoryReader.ts",
+      "A\tplugins/dir/src/NodeDirectoryReader.ts",
+      "A\tplugins/dir/src/PreparedDirCommand.ts",
+      "A\tplugins/dir/src/index.ts",
+      "A\tplugins/dir/tests/dir.test.mjs",
+      "A\tplugins/dir/tsconfig.json"
+    ]
+  },
+  "proof/box-code": {
+    "commit": "7c0c7ba7ecf33db54c49a03c0b9a660305fe39b8",
+    "parent": "959e3edffcd5bebe52b00231369d784a6706e7d2",
+    "protected": [
+      "packages/core",
+      "packages/host",
+      "packages/builtins",
+      "src",
+      "plugins/dir",
+      "plugins/stats"
+    ],
+    "diff": [
+      "M\tREADME.md",
+      "M\tdoc/README.md",
+      "M\tdoc/phase2/adr/001-attribute-transaction.md",
+      "M\tdoc/phase2/adr/002-box-invariants.md",
+      "M\tdoc/phase2/architecture.md",
+      "M\tdoc/phase2/requirements.md",
+      "A\tdoc/phase2/verification/box-code/flowchart-box.svg",
+      "A\tdoc/phase2/verification/box-code/stderr.log",
+      "A\tdoc/phase2/verification/box-code/stdout.log",
+      "A\tdoc/transcript/section6_1b.txt",
+      "A\texamples/plugins/box-code.mjs",
+      "M\tpackage-lock.json",
+      "M\tpackage.json",
+      "A\tplugins/box/package.json",
+      "A\tplugins/box/src/BoxAttributes.ts",
+      "A\tplugins/box/src/BoxPlugin.ts",
+      "A\tplugins/box/src/BoxProvider.ts",
+      "A\tplugins/box/src/BoxShape.ts",
+      "A\tplugins/box/src/BoxTypeLabel.ts",
+      "A\tplugins/box/src/index.ts",
+      "A\tplugins/box/tests/box.test.mjs",
+      "A\tplugins/box/tsconfig.json",
+      "A\ttests/integration/box-replay.test.ts",
+      "A\ttests/integration/box.test.ts"
+    ]
+  },
+  "proof/box-config": {
+    "commit": "8e562073d10315d0fe50861501711b5466b25d2d",
+    "parent": "959e3edffcd5bebe52b00231369d784a6706e7d2",
+    "protected": [
+      "packages/core",
+      "packages/host",
+      "packages/builtins",
+      "src",
+      "plugins/dir",
+      "plugins/stats"
+    ],
+    "diff": [
+      "M\tpackage-lock.json",
+      "M\tpackage.json",
+      "M\tplugins.config.json",
+      "A\tplugins/box/package.json",
+      "A\tplugins/box/src/BoxAttributes.ts",
+      "A\tplugins/box/src/BoxPlugin.ts",
+      "A\tplugins/box/src/BoxProvider.ts",
+      "A\tplugins/box/src/BoxShape.ts",
+      "A\tplugins/box/src/BoxTypeLabel.ts",
+      "A\tplugins/box/src/index.ts",
+      "A\tplugins/box/tests/box.test.mjs",
+      "A\tplugins/box/tsconfig.json"
+    ]
+  },
+  "proof/modified-star-code": {
+    "commit": "9a9f5d0d34ef73fe5e387cdb1bfef6f308147bca",
+    "parent": "75ebdc7e69e4255683023b09546b622a9ea13b0c",
+    "protected": [
+      "packages/core",
+      "packages/host",
+      "packages/builtins",
+      "src",
+      "plugins/box",
+      "plugins/dir",
+      "plugins/stats"
+    ],
+    "diff": [
+      "M\tdoc/phase2/adr/003-dirty-tags.md",
+      "M\tdoc/phase2/architecture.md",
+      "A\tdoc/transcript/modified-star.txt",
+      "A\texamples/plugins/modified-star-code.mjs",
+      "M\tpackage-lock.json",
+      "M\tpackage.json",
+      "A\tplugins/tree-star/package.json",
+      "A\tplugins/tree-star/src/DocumentSavepoint.ts",
+      "A\tplugins/tree-star/src/ModifiedStar.ts",
+      "A\tplugins/tree-star/src/ModifiedStarPlugin.ts",
+      "A\tplugins/tree-star/src/index.ts",
+      "A\tplugins/tree-star/tests/modified-star.test.mjs",
+      "A\tplugins/tree-star/tsconfig.json",
+      "M\tscripts/phase2/file-responsibilities.json",
+      "M\tscripts/phase2/metrics.mjs",
+      "M\tscripts/phase2/metrics.test.mjs",
+      "A\ttests/integration/modified-star.test.ts"
+    ]
+  },
+  "proof/modified-star-config": {
+    "commit": "86c543c3b68f563a252c50d9d716a0be74cfbf58",
+    "parent": "75ebdc7e69e4255683023b09546b622a9ea13b0c",
+    "protected": [
+      "packages/core",
+      "packages/host",
+      "packages/builtins",
+      "src",
+      "plugins/box",
+      "plugins/dir",
+      "plugins/stats"
+    ],
+    "diff": [
+      "M\tpackage-lock.json",
+      "M\tpackage.json",
+      "M\tplugins.config.json",
+      "A\tplugins/tree-star/package.json",
+      "A\tplugins/tree-star/src/DocumentSavepoint.ts",
+      "A\tplugins/tree-star/src/ModifiedStar.ts",
+      "A\tplugins/tree-star/src/ModifiedStarPlugin.ts",
+      "A\tplugins/tree-star/src/index.ts",
+      "A\tplugins/tree-star/tests/modified-star.test.mjs",
+      "A\tplugins/tree-star/tsconfig.json"
+    ]
+  }
+}

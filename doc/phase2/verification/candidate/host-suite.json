@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "vscode": "1.149.0",
+  "suites": [
+    "fileDecorationHost",
+    "outlineHost",
+    "editingHost"
+  ],
+  "visualInspection": false
+}

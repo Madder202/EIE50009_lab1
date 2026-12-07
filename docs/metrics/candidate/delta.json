@@ -1,0 +1,48 @@
+{
+  "provenance": {
+    "base": "565584a3e4bc025920c0ed82414e4cb1a9ab8638",
+    "target": "2d761d69883af2e2250a027940ca6ec8fd83385a",
+    "toolSha256": "f2a13293c0baad6ca0dfbe2ca8b654d6f2cfa9fa10556cd3dca8866d2b118953",
+    "toolHashLineEndings": "LF",
+    "responsibilitiesSha256": "40e277cfd5510d61da9d886cb62af2753888fd269426bf6cc90a677605eaa993",
+    "node": "v24.12.0",
+    "typescript": "5.9.3",
+    "source": "git ls-tree/git show of resolved commits only",
+    "beforeHash": "b1d681338aac5974dc30a6552dacb02cf260522448fc241dd7d013f8aa1eced8",
+    "afterHash": "3d1697518d998c6e1a3890366fa6f551a376c6ca634473b16ecdb157abde6e80"
+  },
+  "delta": {
+    "core": {
+      "files": 20,
+      "physical": 867,
+      "nonempty": 867,
+      "functions": 36,
+      "complexity": 125,
+      "max": 0
+    },
+    "assembly": {
+      "files": 20,
+      "physical": 591,
+      "nonempty": 589,
+      "functions": 63,
+      "complexity": 173,
+      "max": 16
+    },
+    "plugins": {
+      "files": 29,
+      "physical": 708,
+      "nonempty": 677,
+      "functions": 133,
+      "complexity": 180,
+      "max": 2
+    },
+    "vscode": {
+      "files": 6,
+      "physical": 167,
+      "nonempty": 158,
+      "functions": 31,
+      "complexity": 56,
+      "max": 9
+    }
+  }
+}

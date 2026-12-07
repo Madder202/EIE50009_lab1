@@ -1,0 +1,30 @@
+
+> eie50009-svg-tools@0.1.0 test
+> npm run compile && node --test test/*.test.cjs
+
+
+> eie50009-svg-tools@0.1.0 compile
+> tsc -p .
+
+✔ production classes keep private state, matching files and planned dependency direction (59.821ms)
+✔ F5 configuration resolves compile task, main/source maps and dedicated text-editor demo (61.479ms)
+✔ badge is file-only, nonpropagating and suffix matching is case insensitive (6.7614ms)
+✔ missing/denied files, cancellation and late async results never escape as errors (2.5521ms)
+✔ create/delete/rename invalidate decorations; disposal releases subscriptions and prevents events (8.406ms)
+✔ composition root registers provider once and releases host registration and provider (22.7531ms)
+✔ all elements retained with nested containers, absent IDs and non-CLI tags/attributes (6.8542ms)
+✔ UTF-16 offsets handle comments, CDATA, multiline tags, quotes, CRLF and astral characters (2.4159ms)
+✔ incomplete XML returns no partial outline and repaired XML recovers (1.5689ms)
+✔ node children list is a copy and IDs are preserved without automatic assignment (0.4138ms)
+✔ provider never parses non-SVG/cancelled requests and reads only current buffer (3.4156ms)
+✔ version changes or cancellation during parsing discard results before adapting (3.0538ms)
+✔ version changes or cancellation during range conversion discard all symbols (4.3664ms)
+✔ parser and adapter failure cannot escape provider; next request recovers (1.885ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 648.5733

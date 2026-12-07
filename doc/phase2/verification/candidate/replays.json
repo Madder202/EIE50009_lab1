@@ -1,0 +1,40 @@
+{
+  "section6": {
+    "demo.svg": {
+      "bytes": 410,
+      "sha256": "9c11dd34f4e2454415d1f28b49cd2b4daf3bb8381e211a345f5c9545130a565e"
+    },
+    "stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout.log": {
+      "bytes": 1287,
+      "sha256": "4c3f97c976db28445c849483e6101f83a571dbbb3be15b64fd3402408df719df"
+    }
+  },
+  "section6_1b": {
+    "flowchart-box.svg": {
+      "bytes": 559,
+      "sha256": "29cf4d3804a7a1753907a14c07e25f43e6067da23e383e9c05867cffa20ddee7"
+    },
+    "stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout.log": {
+      "bytes": 868,
+      "sha256": "4b374ba713e7509d49b897ccecd8247251ed48d19873da49c87998591cf0c3ab"
+    }
+  },
+  "stats-dir": {
+    "stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout.log": {
+      "bytes": 709,
+      "sha256": "a1ef50411cfdfcb8621ff0836118508797e46fd46f62f329b1de2798c5d01d67"
+    }
+  }
+}

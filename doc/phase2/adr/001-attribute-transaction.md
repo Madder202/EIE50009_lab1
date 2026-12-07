@@ -11,3 +11,5 @@ handles 接受冻结目标视图及属性，不拿可变文档；调用失败/�
 需验证：默认 rect fill 可改而 label 拒绝；box fill/label 单步撤销重做；两个处理器同时命中不执行；处理器改一部件后抛错完整回滚且 redo 保留；只读 handles 不能修改冻结视图。
 
 方式 A 已接入正式 `box-attributes`。它只命中 box 上的 fill 和 label，分别写入派生矩形的 fill 或文字的 text。独立测试与 CLI 集成测试从已有 redo 的状态触发冲突和写后异常，再实际执行 redo、undo 核对原有历史。集成故障注入先修改两个真实部件并读取候选值，随后抛错。两个候选修改均被丢弃。正常的 fill、label 分别只需一次 undo，各自可 redo。[独立测试](../../../plugins/box/tests/box.test.mjs) · [CLI 测试](../../../tests/integration/box.test.ts)
+
+候选复验覆盖处理器多命中、候选部件写入后抛错、成功操作的单步 undo/redo。[2d761d6 的实际测试输出](../verification/candidate/cli-test.log)
