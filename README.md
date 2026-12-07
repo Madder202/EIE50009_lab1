@@ -165,3 +165,20 @@ tree
 ```
 
 修改标题后，`text#n-label`、`g#n (box)` 和画布根行带星。一次 undo 回到保存内容，这三行都消星；redo 后星号恢复。若要保留 box 类型标签并关闭星号，在根配置的 `@svgframe/plugin-tree-star` 条目设置 `"enabled": false` 后重启。完整输入含三个故意失败的命令，用来观察失败前后的树。[会话输入](doc/transcript/modified-star.txt) · [实际输出](doc/phase2/verification/modified-star/replays/config.stdout.log)
+
+## CLI 插件式重构交付入口
+
+候选版本为 `2d761d6`。从仓库根执行 `npm ci` 和 `npm run cli` 可体验配置装配。代码装配使用 `npm run build` 后的 `node examples/plugins/modified-star-code.mjs`。在提示符中依次执行 `init`、`create box n 10 10 120 48 "开始"`、`tree`、`stats`、`dir`，可以看到两个树标签、子部件统计和当前目录列表。
+
+独立验证四个包时，先构建公共 SDK，再分别运行各包测试。
+
+```sh
+npm ci
+npm run build --workspace @svgframe/core
+npm test --workspace @svgframe/plugin-stats
+npm test --workspace @svgframe/plugin-dir
+npm test --workspace @svgframe/plugin-shape-box
+npm test --workspace @svgframe/plugin-tree-star
+```
+
+[逐项验收](doc/README.md#第二部分候选验收2026-12-07) · [双装配回放](doc/phase2/verification/candidate/replays.json) · [演示分支与提交差异](doc/phase2/verification/candidate/git.json) · [final 到候选提交的指标](docs/metrics/candidate/README.md)。复算命令为 `npm run metrics -- --base final --target 2d761d6 --out .phase2-work/recheck-metrics`。deepseek harness 由小组在独立仓库交付。
